@@ -85,12 +85,17 @@ const nextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net https://js.stripe.com",
+              // Google Analytics 4 + Google Ads conversion tags (gtag) + Stripe.js
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://*.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://pagead2.googlesyndication.com https://connect.facebook.net https://js.stripe.com",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com",
-              "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://images.unsplash.com https://placehold.co",
-              "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://api.stripe.com https://js.stripe.com",
-              "frame-src https://www.google.com https://td.doubleclick.net https://js.stripe.com https://hooks.stripe.com",
+              "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://*.stripe.com https://images.unsplash.com https://placehold.co",
+              // GA4 sends hits to *.google-analytics.com, analytics.google.com (a wildcard does NOT match the bare
+              // domain, so it is listed separately), stats.g.doubleclick.net (Google signals) and, for the
+              // Google Ads conversion linker, www.google.com/measurement + /ccm. Blocking them silently drops
+              // analytics and ad-conversion data (this was happening before).
+              "connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://api.stripe.com https://js.stripe.com https://m.stripe.network https://r.stripe.com https://q.stripe.com",
+              "frame-src https://www.google.com https://td.doubleclick.net https://www.googletagmanager.com https://js.stripe.com https://hooks.stripe.com https://m.stripe.network",
               "object-src 'none'",
               "base-uri 'self'",
               "form-action 'self'",

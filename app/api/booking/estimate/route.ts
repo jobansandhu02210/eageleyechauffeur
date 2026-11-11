@@ -1,15 +1,12 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { computeBookingEstimate } from '@/lib/booking-estimate-server';
 import { assertAllowedPlacesCaller } from '@/lib/places-request';
+import { rateLimitByIp } from '@/lib/rate-limit';
+import { invalidJson, readJsonObject, str } from '@/lib/api-utils';
 
 export const dynamic = 'force-dynamic';
 
 const SERVICES = new Set(['point-to-point', 'hourly', 'airport']);
-
-function str(v: unknown, max: number): string {
-  if (typeof v !== 'string') return '';
-  return v.trim().slice(0, max);
-}
 
 function num(v: unknown, min: number, max: number, fallback: number): number {
   const n = typeof v === 'number' ? v : parseInt(String(v), 10);
@@ -20,13 +17,11 @@ function num(v: unknown, min: number, max: number, fallback: number): number {
 export async function POST(request: NextRequest) {
   const denied = assertAllowedPlacesCaller(request);
   if (denied) return denied;
+  const limited = rateLimitByIp(request, 'estimate', 120, 60_000);
+  if (limited) return limited;
 
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
-  }
+  const body = await readJsonObject(request);
+  if (!body) return invalidJson();
 
   const service = str(body.service, 32);
   const vehicle = str(body.vehicle, 32);

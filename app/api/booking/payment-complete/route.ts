@@ -5,13 +5,11 @@ import { CONTACT_EMAIL_BOOKINGS, CONTACT_PHONE_DISPLAY } from '@/lib/contact';
 import { escapeHtml } from '@/lib/escape-html';
 import { assertAllowedPlacesCaller } from '@/lib/places-request';
 import { publicEmailSendError } from '@/lib/resend-user-error';
+import { rateLimitByIp } from '@/lib/rate-limit';
+import { invalidJson, readJsonObject, str } from '@/lib/api-utils';
+import { isWithinHours } from '@/lib/nyc-time';
 
 export const dynamic = 'force-dynamic';
-
-function str(v: unknown, max = 500): string {
-  if (typeof v !== 'string') return '';
-  return v.trim().slice(0, max);
-}
 
 /**
  * Called after the customer's card is saved via SetupIntent. Records the saved
@@ -21,18 +19,15 @@ function str(v: unknown, max = 500): string {
 export async function POST(request: NextRequest) {
   const denied = assertAllowedPlacesCaller(request);
   if (denied) return denied;
+  const limited = rateLimitByIp(request, 'payment-complete', 20, 15 * 60_000);
+  if (limited) return limited;
 
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
-  }
+  const body = await readJsonObject(request);
+  if (!body) return invalidJson();
 
   const setupIntentId = str(body.setupIntentId, 200);
-  const bookingId = str(body.bookingId, 200);
 
-  if (!setupIntentId) {
+  if (!setupIntentId.startsWith('seti_')) {
     return NextResponse.json({ error: 'setupIntentId is required.' }, { status: 400 });
   }
 
@@ -61,6 +56,21 @@ export async function POST(request: NextRequest) {
       ? setupIntent.customer
       : setupIntent.customer?.id ?? null;
   const meta = setupIntent.metadata ?? {};
+  // The booking id comes from what WE stored on the SetupIntent, not from the browser, so a caller
+  // cannot attach someone's card to a different booking.
+  const bookingId = meta.bookingId || '';
+
+  // Idempotency: the browser (or a script) may call this more than once for the same SetupIntent.
+  // Only the first call updates the booking and sends emails — otherwise anyone could re-send the
+  // confirmation to the customer's address over and over.
+  if (meta.completionHandled === '1') {
+    return NextResponse.json({ ok: true, emailSent: true, alreadyHandled: true });
+  }
+  try {
+    await stripe.setupIntents.update(setupIntentId, { metadata: { ...meta, completionHandled: '1' } });
+  } catch (err) {
+    console.warn('[payment-complete] could not mark SetupIntent as handled', err);
+  }
 
   // Set the saved card as the customer's default and record it on the booking.
   if (customerId && paymentMethodId) {
@@ -100,7 +110,8 @@ export async function POST(request: NextRequest) {
   const to = process.env.BOOKING_NOTIFY_TO?.trim() || CONTACT_EMAIL_BOOKINGS;
 
   const customerName = meta.customerName || str(body.customerName, 200);
-  const customerEmail = meta.customerEmail || str(body.customerEmail, 200);
+  // Recipient comes only from the SetupIntent metadata we stored — never from the request body.
+  const customerEmail = meta.customerEmail || '';
   const service = meta.service || str(body.service, 100);
   const vehicle = meta.vehicle || str(body.vehicle, 200);
   const date = meta.date || str(body.date, 50);
@@ -109,9 +120,7 @@ export async function POST(request: NextRequest) {
   const promoCode = meta.promoCode || str(body.promoCode, 64);
   const quoteAmount = meta.quoteAmount || str(body.quoteAmount, 20);
 
-  const pickupDatetime = new Date(`${date}T${time}`);
-  const twoHoursFromNow = new Date(Date.now() + 2 * 60 * 60 * 1000);
-  const isLastMinute = !isNaN(pickupDatetime.getTime()) && pickupDatetime < twoHoursFromNow;
+  const isLastMinute = isWithinHours(date, time, 2);
 
   const urgentBanner = isLastMinute
     ? `<div style="background:#dc2626;color:#fff;padding:14px 16px;font-size:15px;font-weight:700;margin-bottom:16px;border-radius:4px">⚠️ LAST-MINUTE BOOKING — pick-up is within 2 hours. Respond immediately.</div>`
@@ -135,7 +144,9 @@ export async function POST(request: NextRequest) {
 
   const subject = `${isLastMinute ? '⚠️ URGENT — ' : ''}New booking (card on file) — ${customerName} — ${service}`;
 
-  await resend.emails.send({ from, to: [to], replyTo: customerEmail, subject, html: businessHtml });
+  await resend.emails.send({ from, to: [to], replyTo: customerEmail || undefined, subject, html: businessHtml });
+
+  if (!customerEmail) return NextResponse.json({ ok: true, emailSent: false });
 
   // Confirm to customer
   const customerHtml = `<p>Hi ${escapeHtml(customerName)},</p>

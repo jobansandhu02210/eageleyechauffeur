@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { userFacingPlacesError } from '@/lib/places-api-errors';
 import { getPlacesServerApiKey } from '@/lib/places-env';
 import { assertAllowedPlacesCaller } from '@/lib/places-request';
+import { rateLimitByIp } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,6 +15,8 @@ type GoogleAutocompleteResponse = {
 export async function GET(request: NextRequest) {
   const denied = assertAllowedPlacesCaller(request);
   if (denied) return denied;
+  const limited = rateLimitByIp(request, 'places-autocomplete', 120, 60_000);
+  if (limited) return limited;
 
   const key = getPlacesServerApiKey();
   if (!key) {

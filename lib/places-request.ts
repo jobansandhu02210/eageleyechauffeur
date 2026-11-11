@@ -51,62 +51,40 @@ export function hostnameAllowed(hostname: string): boolean {
   return false;
 }
 
-/** Vercel / proxies: actual visitor-facing host */
-function requestHostname(request: NextRequest): string | null {
-  const forwarded = request.headers.get('x-forwarded-host');
-  if (forwarded) {
-    const first = forwarded.split(',')[0]?.trim()?.split(':')[0]?.toLowerCase();
-    if (first) return first;
+function headerHostname(request: NextRequest, name: 'origin' | 'referer'): string | null {
+  const value = request.headers.get(name);
+  if (!value) return null;
+  try {
+    return new URL(value).hostname.toLowerCase();
+  } catch {
+    return null;
   }
-  const host = request.headers.get('host')?.split(':')[0]?.toLowerCase();
-  return host || null;
-}
-
-function hostnameFromBrowserHeaders(request: NextRequest): string | null {
-  const referer = request.headers.get('referer');
-  const origin = request.headers.get('origin');
-  for (const u of [referer, origin]) {
-    if (!u) continue;
-    try {
-      return new URL(u).hostname;
-    } catch {
-      continue;
-    }
-  }
-  return null;
 }
 
 /**
- * Allows /api/places/*, /api/booking/notify, and /api/contact when:
- * - The browser marks the request same-origin / same-site (so booking & contact work on any custom
- *   domain without editing env), or
- * - Host / Referer / Origin matches the allowlist (Places + explicit domains).
+ * Guards the public API routes (/api/places/*, /api/booking/*, /api/contact, ...) so they are only
+ * usable from our own pages. A request passes when:
+ *  - the browser marks it same-origin / same-site (Sec-Fetch-Site — browsers set this and page
+ *    JavaScript cannot forge it), or
+ *  - its Origin header (sent on POSTs), or — when there is no Origin — its Referer, is an allowed host.
+ *
+ * NOTE: the previous version also allowed any request whose *Host* header matched this site. Every
+ * request to this site has that Host, so the guard allowed everything (curl, bots, other websites).
+ *
+ * This is a speed bump, not authentication: a script can still send a fake Origin header. It is
+ * combined with per-IP rate limiting (lib/rate-limit.ts) on every route that uses it.
  */
 export function assertAllowedPlacesCaller(request: NextRequest): NextResponse | null {
-  const reqHost = requestHostname(request);
-
   const secFetchSite = request.headers.get('sec-fetch-site');
-  if (
-    reqHost &&
-    (secFetchSite === 'same-origin' || secFetchSite === 'same-site')
-  ) {
-    return null;
+  if (secFetchSite === 'same-origin' || secFetchSite === 'same-site') return null;
+
+  const origin = headerHostname(request, 'origin');
+  if (origin) {
+    if (hostnameAllowed(origin)) return null;
+  } else {
+    const referer = headerHostname(request, 'referer');
+    if (referer && hostnameAllowed(referer)) return null;
   }
 
-  if (reqHost && hostnameAllowed(reqHost)) {
-    return null;
-  }
-
-  const fromRef = hostnameFromBrowserHeaders(request);
-  if (fromRef && hostnameAllowed(fromRef)) {
-    return null;
-  }
-
-  return NextResponse.json(
-    {
-      error:
-        'Request blocked (host check). Set NEXT_PUBLIC_SITE_URL in Vercel to your live URL, or open the site from an allowed domain.',
-    },
-    { status: 403 }
-  );
+  return NextResponse.json({ error: 'Request blocked.' }, { status: 403 });
 }

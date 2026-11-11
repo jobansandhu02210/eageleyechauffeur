@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import { loadStripe } from '@stripe/stripe-js';
 import {
@@ -11,6 +11,7 @@ import {
 } from '@stripe/react-stripe-js';
 import { GooglePlacesAutocomplete } from '@/components/GooglePlacesAutocomplete';
 import { PromoCodeField } from '@/components/PromoCodeField';
+import { trackLead } from '@/lib/analytics';
 import {
   CONTACT_EMAIL_BOOKINGS,
   CONTACT_PHONE_DISPLAY,
@@ -37,14 +38,14 @@ const VEHICLE_META: Record<VehicleType, { image: string; passengers: number; lug
   'business-sedan': { image: '/fleet-business-sedan.png', passengers: 3, luggage: 3, description: 'Perfect for solo & executive travel', hourlyRate: 110 },
   'first-suv':      { image: '/fleet-first-suv.png',     passengers: 6, luggage: 6, description: 'Room for groups, luggage & VIP travel', hourlyRate: 130 },
   'first-sedan':    { image: '/fleet-first-sedan.png',   passengers: 3, luggage: 3, description: 'Premium comfort with elegant style',  hourlyRate: 180 },
-  'sprinter':       { image: '/fleet-sprinter-executive.png', passengers: 14, luggage: 14, description: 'Group & event travel — choose your Sprinter', hourlyRate: 200 },
+  'sprinter':       { image: '/fleet-sprinter-executive.jpg', passengers: 14, luggage: 14, description: 'Group & event travel — choose your Sprinter', hourlyRate: 200 },
 };
 
 // Sprinter sub-options — same ride price, different cabin. Shown when "Sprinter Van" is picked.
 const SPRINTER_MODELS: { id: string; name: string; image: string; capacity: string; description: string }[] = [
-  { id: 'Executive Sprinter', name: 'Executive Sprinter', image: '/fleet-sprinter-executive.png', capacity: 'Up to 14 passengers', description: 'Forward-facing seating with generous luggage room — corporate groups, shuttles & roadshows.' },
-  { id: 'Limo Sprinter',      name: 'Limo Sprinter',      image: '/fleet-sprinter-limo.png',      capacity: 'Up to 18 passengers', description: 'Limo-style lounge with bar seating — nights out, bachelor/bachelorette parties & celebrations.' },
-  { id: 'Jet Sprinter',       name: 'Jet Sprinter',       image: '/fleet-sprinter-jet.png',       capacity: 'Up to 13 passengers', description: 'Private-jet-inspired lounge cabin — VIP travel, celebrity clients & special occasions.' },
+  { id: 'Executive Sprinter', name: 'Executive Sprinter', image: '/fleet-sprinter-executive.jpg', capacity: 'Up to 14 passengers', description: 'Forward-facing seating with generous luggage room — corporate groups, shuttles & roadshows.' },
+  { id: 'Limo Sprinter',      name: 'Limo Sprinter',      image: '/fleet-sprinter-limo.jpg',      capacity: 'Up to 18 passengers', description: 'Limo-style lounge with bar seating — nights out, bachelor/bachelorette parties & celebrations.' },
+  { id: 'Jet Sprinter',       name: 'Jet Sprinter',       image: '/fleet-sprinter-jet.jpg',       capacity: 'Up to 13 passengers', description: 'Private-jet-inspired lounge cabin — VIP travel, celebrity clients & special occasions.' },
 ];
 
 const AIRPORTS = ['JFK - John F. Kennedy', 'LGA - LaGuardia', 'EWR - Newark Liberty', 'HPN - Westchester County'];
@@ -385,7 +386,8 @@ export default function BookPage() {
   };
   const prev = () => setStep(Math.max(1, step - 1));
 
-  const bookingPayload = vehicle ? {
+  // Memoised so callbacks that depend on it (e.g. the payment-success handler) keep a stable identity.
+  const bookingPayload = useMemo(() => vehicle ? {
     service: SERVICE_LABELS[service],
     vehicle: VEHICLE_LABELS[vehicle] + (vehicle === 'sprinter' && sprinterModel ? ` — ${sprinterModel}` : ''),
     pickup,
@@ -411,7 +413,11 @@ export default function BookPage() {
     customerName: customerName.trim(),
     customerEmail: customerEmail.trim(),
     customerPhone: customerPhone.trim(),
-  } : null;
+  } : null, [
+    vehicle, service, sprinterModel, pickup, dropoff, airport, date, time, passengers, luggage, hours,
+    specialRequests, promoResolved, promoCode, quoteAmount, quoteReady, quoteLabel, tipAmount, tipPercent,
+    customerName, customerEmail, customerPhone,
+  ]);
 
   const proceedToPayment = async () => {
     if (!customerName.trim() || !emailOk || !vehicle) return;
@@ -488,6 +494,7 @@ export default function BookPage() {
           }),
         }).catch(() => {});
       }
+      trackLead('booking_request');
       setBookingSubmitted(true);
       setBookingStatus('idle');
     } catch {
@@ -510,6 +517,7 @@ export default function BookPage() {
         }),
       }).catch(() => {});
     }
+    trackLead('booking_card_saved');
     setBookingSubmitted(true);
   }, [promoResolved, promoCode, customerEmail, customerPhone, bookingPayload]);
 

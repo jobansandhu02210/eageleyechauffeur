@@ -6,6 +6,7 @@ import {
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_E164,
 } from '@/lib/contact';
+import { trackLead } from '@/lib/analytics';
 
 const benefits = [
   {
@@ -152,6 +153,7 @@ export default function CorporateAccountsPage() {
     const monthlyRides = String(fd.get('monthlyRides') || '').trim();
     const useCase = String(fd.get('useCase') || '').trim();
     const notes = String(fd.get('notes') || '').trim();
+    const website = String(fd.get('website') || ''); // honeypot — real visitors leave it empty
 
     try {
       const res = await fetch('/api/corporate-inquiry', {
@@ -167,6 +169,7 @@ export default function CorporateAccountsPage() {
           monthlyRides,
           useCase,
           notes,
+          website,
         }),
       });
 
@@ -180,6 +183,7 @@ export default function CorporateAccountsPage() {
         return;
       }
 
+      trackLead('corporate_inquiry');
       setStatus('sent');
       form.reset();
     } catch {
@@ -320,6 +324,10 @@ export default function CorporateAccountsPage() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="website">Leave this field empty</label>
+                <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="companyName" className="block text-sm font-medium text-brand-black mb-2">

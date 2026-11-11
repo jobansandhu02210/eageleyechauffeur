@@ -4,6 +4,9 @@ import { CONTACT_EMAIL_BOOKINGS, CONTACT_PHONE_DISPLAY } from '@/lib/contact';
 import { escapeHtml } from '@/lib/escape-html';
 import { assertAllowedPlacesCaller } from '@/lib/places-request';
 import { publicEmailSendError } from '@/lib/resend-user-error';
+import { isRateLimited, rateLimitByIp } from '@/lib/rate-limit';
+import { invalidJson, readJsonObject } from '@/lib/api-utils';
+import { isWithinHours } from '@/lib/nyc-time';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,6 +30,8 @@ function oneLine(s: string, max: number): string {
 export async function POST(request: NextRequest) {
   const denied = assertAllowedPlacesCaller(request);
   if (denied) return denied;
+  const limited = rateLimitByIp(request, 'booking-notify', 10, 15 * 60_000);
+  if (limited) return limited;
 
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) {
@@ -39,12 +44,8 @@ export async function POST(request: NextRequest) {
   const from = process.env.EMAIL_FROM?.trim() || 'Eagle Eye Chauffeur <onboarding@resend.dev>';
   const to = process.env.BOOKING_NOTIFY_TO?.trim() || CONTACT_EMAIL_BOOKINGS;
 
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
-  }
+  const body = await readJsonObject(request);
+  if (!body) return invalidJson();
 
   const customerName = str(body.customerName, 200);
   const customerEmail = str(body.customerEmail, 200);
@@ -73,10 +74,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Missing required booking fields.' }, { status: 400 });
   }
 
+  // Limit how many confirmation emails one address can be sent per hour (stops using this form to
+  // spam other people's inboxes).
+  if (isRateLimited(`booking-guest-email:${customerEmail.toLowerCase()}`, 3, 3_600_000)) {
+    return NextResponse.json({ error: 'Too many requests for this email address. Please call us to book.' }, { status: 429 });
+  }
+
   // Flag last-minute bookings (under 2 hours) — allow through but mark URGENT in the email.
-  const pickupDatetime = new Date(`${date}T${time}`);
-  const twoHoursFromNow = new Date(Date.now() + 2 * 60 * 60 * 1000);
-  const isLastMinute = !isNaN(pickupDatetime.getTime()) && pickupDatetime < twoHoursFromNow;
+  // Pick-up is New York local time, not the server's (UTC) time.
+  const isLastMinute = isWithinHours(date, time, 2);
 
   const promoDisplay =
     promoCode && promoDriverName

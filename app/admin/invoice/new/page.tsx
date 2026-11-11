@@ -72,6 +72,7 @@ export default function NewInvoicePage() {
     try {
       const res = await fetch('/api/invoice/create', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           customerName: customerName.trim(),

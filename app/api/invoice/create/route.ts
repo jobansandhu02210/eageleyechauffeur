@@ -3,6 +3,9 @@ import { Resend } from 'resend';
 import { prisma } from '@/lib/prisma';
 import { escapeHtml } from '@/lib/escape-html';
 import { CONTACT_EMAIL_BOOKINGS, CONTACT_PHONE_DISPLAY } from '@/lib/contact';
+import { assertAdmin } from '@/lib/admin-auth';
+import { getSiteUrl } from '@/lib/site';
+import { invalidJson, readJsonObject } from '@/lib/api-utils';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,13 +23,13 @@ function num(v: unknown, def = 0): number {
 export type LineItem = { label: string; amount: number };
 
 export async function POST(request: NextRequest) {
-  // Admin-only: protected by middleware HTTP Basic Auth
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
-  }
+  // Admin only. middleware.ts guards this path too, but it was previously missing from the
+  // middleware matcher, which left this endpoint open to the whole internet — so check here as well.
+  const denied = assertAdmin(request);
+  if (denied) return denied;
+
+  const body = await readJsonObject(request);
+  if (!body) return invalidJson();
 
   const customerName = str(body.customerName, 200);
   const customerEmail = str(body.customerEmail, 200);
@@ -54,11 +57,12 @@ export async function POST(request: NextRequest) {
   });
 
   // Send email to customer
+  let emailSent = false;
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (apiKey) {
     const resend = new Resend(apiKey);
     const from = process.env.EMAIL_FROM?.trim() || 'Eagle Eye Chauffeur <onboarding@resend.dev>';
-    const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://eagleeyechauffeur.com').replace(/\/$/, '');
+    const siteUrl = getSiteUrl();
     const invoiceUrl = `${siteUrl}/invoice/${invoice.token}`;
 
     const subtotal = lineItems.reduce((s, l) => s + l.amount, 0);
@@ -84,14 +88,25 @@ ${notes ? `<p style="font-size:13px;color:#555"><strong>Note:</strong> ${escapeH
 <p style="font-size:13px;color:#777">Questions? Call or text <strong>${escapeHtml(CONTACT_PHONE_DISPLAY)}</strong> or reply to this email.</p>
 <p>— Eagle Eye Chauffeur</p>`;
 
-    await resend.emails.send({
-      from,
-      to: [customerEmail],
-      replyTo: CONTACT_EMAIL_BOOKINGS,
-      subject: `Your Eagle Eye Chauffeur invoice${rideDate ? ` — ${rideDate}` : ''}`,
-      html,
-    });
+    try {
+      const { error } = await resend.emails.send({
+        from,
+        to: [customerEmail],
+        replyTo: CONTACT_EMAIL_BOOKINGS,
+        subject: `Your Eagle Eye Chauffeur invoice${rideDate ? ` — ${rideDate}` : ''}`,
+        html,
+      });
+      if (error) {
+        console.error('[invoice/create] email failed', error);
+        emailSent = false;
+      } else {
+        emailSent = true;
+      }
+    } catch (err) {
+      console.error('[invoice/create] email failed', err);
+      emailSent = false;
+    }
   }
 
-  return NextResponse.json({ ok: true, token: invoice.token, id: invoice.id });
+  return NextResponse.json({ ok: true, token: invoice.token, id: invoice.id, emailSent });
 }

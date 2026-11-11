@@ -125,7 +125,6 @@ export async function PATCH(request: NextRequest) {
   const id = str(body.id, 60);
   if (!id) return NextResponse.json({ error: 'Booking id is required.' }, { status: 400 });
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const data: Record<string, any> = {};
   const strFields = ['customerName', 'customerEmail', 'customerPhone', 'service', 'pickup', 'dropoff', 'airport', 'date', 'time', 'vehicle', 'specialRequests', 'assignedDriver', 'assignedChauffeurId'];
   for (const f of strFields) {

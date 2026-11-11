@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
+import { referralStats } from '@/lib/referrals';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -16,15 +16,11 @@ type Row = {
   bookings: number;
 };
 
+// Read straight from the database (this page is already behind the admin login). It used to call the
+// public /api/referrals/stats endpoint over HTTP, which exposed driver stats to everyone.
 async function getStats(): Promise<Row[]> {
-  const h = await headers();
-  const host = h.get('x-forwarded-host') ?? h.get('host') ?? '';
-  const proto = h.get('x-forwarded-proto') ?? 'https';
-  const base = host ? `${proto}://${host}` : (process.env.NEXT_PUBLIC_SITE_URL ?? '');
-
-  const res = await fetch(`${base}/api/referrals/stats`, { cache: 'no-store' });
-  const json = (await res.json()) as { ok: boolean; rows?: Row[] };
-  return json.rows ?? [];
+  const rows = await referralStats();
+  return rows.map((r) => ({ ...r, createdAt: r.createdAt.toISOString() }));
 }
 
 export default async function AdminReferralsPage() {

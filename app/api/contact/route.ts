@@ -4,6 +4,8 @@ import { CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
 import { escapeHtml } from '@/lib/escape-html';
 import { assertAllowedPlacesCaller } from '@/lib/places-request';
 import { publicEmailSendError } from '@/lib/resend-user-error';
+import { rateLimitByIp } from '@/lib/rate-limit';
+import { honeypotTripped, invalidJson, readJsonObject } from '@/lib/api-utils';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,6 +23,8 @@ function oneLine(s: string, max: number): string {
 export async function POST(request: NextRequest) {
   const denied = assertAllowedPlacesCaller(request);
   if (denied) return denied;
+  const limited = rateLimitByIp(request, 'contact', 5, 15 * 60_000);
+  if (limited) return limited;
 
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) {
@@ -33,12 +37,9 @@ export async function POST(request: NextRequest) {
   const from = process.env.EMAIL_FROM?.trim() || 'Eagle Eye Chauffeur <onboarding@resend.dev>';
   const to = process.env.BOOKING_NOTIFY_TO?.trim() || CONTACT_EMAIL_BOOKINGS;
 
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
-  }
+  const body = await readJsonObject(request);
+  if (!body) return invalidJson();
+  if (honeypotTripped(body)) return NextResponse.json({ ok: true });
 
   const name = str(body.name, 200);
   const email = str(body.email, 200);

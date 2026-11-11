@@ -1,21 +1,12 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { stripe } from '@/lib/stripe';
 import { assertAllowedPlacesCaller } from '@/lib/places-request';
+import { rateLimitByIp } from '@/lib/rate-limit';
+import { invalidJson, num, readJsonObject, str } from '@/lib/api-utils';
 
 export const dynamic = 'force-dynamic';
 
 const MAX = 4000;
-
-function str(v: unknown, max = 500): string {
-  if (typeof v !== 'string') return '';
-  return v.trim().slice(0, max);
-}
-
-function num(v: unknown, min: number, max: number, def: number): number {
-  const n = typeof v === 'number' ? v : parseFloat(String(v));
-  if (Number.isNaN(n)) return def;
-  return Math.min(max, Math.max(min, n));
-}
 
 /**
  * Card-on-file flow: this creates a Stripe SetupIntent (saves the customer's
@@ -25,13 +16,11 @@ function num(v: unknown, min: number, max: number, def: number): number {
 export async function POST(request: NextRequest) {
   const denied = assertAllowedPlacesCaller(request);
   if (denied) return denied;
+  const limited = rateLimitByIp(request, 'create-intent', 10, 15 * 60_000);
+  if (limited) return limited;
 
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
-  }
+  const body = await readJsonObject(request);
+  if (!body) return invalidJson();
 
   const customerName = str(body.customerName, 200);
   const customerEmail = str(body.customerEmail, 200);
@@ -64,23 +53,20 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Payment is not configured yet. Contact us to book.' }, { status: 503 });
   }
 
-  // Reuse an existing Stripe Customer for this email if one exists, so repeat
-  // customers (and abandoned/retried attempts) don't create duplicate records.
+  // Always create a NEW Stripe Customer for this booking. The old code looked a customer up by
+  // email and overwrote its name/phone — so anyone could change another person's saved details
+  // (or attach a card to their customer record) just by typing their email address.
   let customer: Awaited<ReturnType<typeof stripe.customers.create>>;
-  const existing = await stripe.customers.list({ email: customerEmail, limit: 1 });
-  if (existing.data.length > 0) {
-    customer = await stripe.customers.update(existing.data[0].id, {
-      name: customerName,
-      phone: customerPhone || undefined,
-      metadata: { service, date, time, pickup: pickup.slice(0, 499) },
-    });
-  } else {
+  try {
     customer = await stripe.customers.create({
       name: customerName,
       email: customerEmail,
       phone: customerPhone || undefined,
       metadata: { service, date, time, pickup: pickup.slice(0, 499) },
     });
+  } catch (err) {
+    console.error('[create-intent] could not create Stripe customer', err);
+    return NextResponse.json({ error: 'Could not set up payment. Please try again or call us.' }, { status: 502 });
   }
 
   let bookingId: string | null = null;
@@ -97,8 +83,8 @@ export async function POST(request: NextRequest) {
         date,
         time,
         vehicle,
-        passengers: typeof body.passengers === 'number' ? body.passengers : 1,
-        luggage: typeof body.luggage === 'number' ? body.luggage : 0,
+        passengers: Math.round(num(body.passengers, 1, 20, 1)),
+        luggage: Math.round(num(body.luggage, 0, 50, 0)),
         hours: hours ?? null,
         specialRequests: specialRequests || null,
         quoteAmount: quoteAmount || null,
@@ -118,23 +104,29 @@ export async function POST(request: NextRequest) {
     console.warn('[create-intent] DB unavailable — proceeding without booking record:', dbErr);
   }
 
-  const setupIntent = await stripe.setupIntents.create({
-    customer: customer.id,
-    usage: 'off_session',
-    payment_method_types: ['card'],
-    metadata: {
-      bookingId: bookingId ?? '',
-      customerName,
-      customerEmail,
-      service,
-      vehicle,
-      date,
-      time,
-      pickup: pickup.slice(0, 499),
-      promoCode,
-      quoteAmount: String(quoteAmount),
-    },
-  });
+  let setupIntent: Awaited<ReturnType<typeof stripe.setupIntents.create>>;
+  try {
+    setupIntent = await stripe.setupIntents.create({
+      customer: customer.id,
+      usage: 'off_session',
+      payment_method_types: ['card'],
+      metadata: {
+        bookingId: bookingId ?? '',
+        customerName,
+        customerEmail,
+        service,
+        vehicle,
+        date,
+        time,
+        pickup: pickup.slice(0, 499),
+        promoCode,
+        quoteAmount: String(quoteAmount),
+      },
+    });
+  } catch (err) {
+    console.error('[create-intent] could not create SetupIntent', err);
+    return NextResponse.json({ error: 'Could not set up payment. Please try again or call us.' }, { status: 502 });
+  }
 
   if (bookingId) {
     try {

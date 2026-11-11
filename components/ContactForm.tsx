@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { CONTACT_PHONE_DISPLAY } from '@/lib/contact';
+import { trackLead } from '@/lib/analytics';
 
 export function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -17,12 +18,13 @@ export function ContactForm() {
     const email = String(fd.get('email') || '').trim();
     const phone = String(fd.get('phone') || '').trim();
     const message = String(fd.get('message') || '').trim();
+    const website = String(fd.get('website') || ''); // honeypot — real visitors leave it empty
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'same-origin',
-        body: JSON.stringify({ name, email, phone, message }),
+        body: JSON.stringify({ name, email, phone, message, website }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
@@ -30,6 +32,7 @@ export function ContactForm() {
         setStatus('error');
         return;
       }
+      trackLead('contact_form');
       setStatus('sent');
       form.reset();
     } catch {
@@ -40,6 +43,10 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="website">Leave this field empty</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-brand-black mb-2">Name</label>
         <input id="name" name="name" type="text" required

@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { stripe } from '@/lib/stripe';
 import { getSiteUrl } from '@/lib/site';
 import { assertAllowedPlacesCaller } from '@/lib/places-request';
+import { rateLimitByIp } from '@/lib/rate-limit';
+import { invalidJson, readJsonObject } from '@/lib/api-utils';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,12 +12,11 @@ export async function POST(request: NextRequest) {
   const denied = assertAllowedPlacesCaller(request);
   if (denied) return denied;
 
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
-  }
+  const limited = rateLimitByIp(request, 'tip-checkout', 10, 15 * 60_000);
+  if (limited) return limited;
+
+  const body = await readJsonObject(request);
+  if (!body) return invalidJson();
 
   // tipCents must be a positive integer (cents)
   const tipCents = typeof body.tipCents === 'number' ? Math.round(body.tipCents) : 0;

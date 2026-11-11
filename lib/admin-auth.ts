@@ -1,38 +1,60 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 /**
- * Verifies a request against the same HTTP Basic Auth credentials used by
- * middleware.ts (ADMIN_USERNAME / ADMIN_PASSWORD). Use this to protect admin
- * API routes so a single admin password guards both pages and APIs.
+ * HTTP Basic Auth for the admin pages and every admin / money API route (ADMIN_USERNAME /
+ * ADMIN_PASSWORD). Used by middleware.ts (pages + APIs) and by assertAdmin() inside route
+ * handlers as a second line of defence.
  *
- * Returns a 401 NextResponse if the request is not authorized, or null if it is.
- *
- * If ADMIN_PASSWORD is not set: in local dev this allows the request through so
- * you're not locked out during setup; in production it fails CLOSED (401) so an
- * unset password can never leave the card-charging endpoint open to the public.
+ * If ADMIN_PASSWORD is not set: in local dev requests are allowed so you're not locked out during
+ * setup; in production it fails CLOSED (401) so an unset password can never leave the dashboard or
+ * the card-charging endpoint open to the public.
  */
-export function assertAdmin(request: NextRequest): NextResponse | null {
+
+/** Constant-time string comparison (no early exit on the first differing character). */
+function safeEqual(a: string, b: string): boolean {
+  let diff = a.length ^ b.length;
+  const len = Math.max(a.length, b.length);
+  for (let i = 0; i < len; i++) {
+    diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  }
+  return diff === 0;
+}
+
+function decodeBase64Utf8(encoded: string): string {
+  const binary = atob(encoded);
+  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+/**
+ * Checks an Authorization header value. The password may itself contain ':' — only the FIRST
+ * colon separates user from password.
+ */
+export function checkBasicAuth(authHeader: string | null): 'ok' | 'denied' {
   const password = process.env.ADMIN_PASSWORD;
   if (!password) {
-    return process.env.NODE_ENV === 'production' ? unauthorized() : null;
+    return process.env.NODE_ENV === 'production' ? 'denied' : 'ok';
   }
 
-  const auth = request.headers.get('authorization') || '';
-  const [scheme, encoded] = auth.split(' ');
-  if (scheme !== 'Basic' || !encoded) return unauthorized();
+  const [scheme, encoded] = (authHeader ?? '').split(' ');
+  if (scheme !== 'Basic' || !encoded) return 'denied';
 
   try {
-    const decoded = Buffer.from(encoded, 'base64').toString('utf8');
+    const decoded = decodeBase64Utf8(encoded);
     const idx = decoded.indexOf(':');
+    if (idx < 0) return 'denied';
     const user = decoded.slice(0, idx);
     const pass = decoded.slice(idx + 1);
-    const okUser = (process.env.ADMIN_USERNAME ?? 'admin') === user;
-    const okPass = pass === password;
-    if (!okUser || !okPass) return unauthorized();
-    return null;
+    const userOk = safeEqual(process.env.ADMIN_USERNAME ?? 'admin', user);
+    const passOk = safeEqual(password, pass);
+    return userOk && passOk ? 'ok' : 'denied';
   } catch {
-    return unauthorized();
+    return 'denied';
   }
+}
+
+export function assertAdmin(request: NextRequest | Request): NextResponse | null {
+  return checkBasicAuth(request.headers.get('authorization')) === 'ok' ? null : unauthorized();
 }
 
 function unauthorized(): NextResponse {

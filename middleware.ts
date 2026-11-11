@@ -1,5 +1,10 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { checkBasicAuth } from '@/lib/admin-auth';
+import { clientIp, peekLimited, recordHit } from '@/lib/rate-limit';
+
+const MAX_FAILED_LOGINS = 20;
+const LOGIN_WINDOW_MS = 15 * 60_000;
 
 function unauthorized() {
   return new NextResponse('Unauthorized', {
@@ -11,32 +16,34 @@ function unauthorized() {
 }
 
 export function middleware(req: NextRequest) {
-  const password = process.env.ADMIN_PASSWORD;
-  if (!password) {
-    // In production, fail CLOSED: an unset password must never leave the admin
-    // dashboard and the card-charging endpoint open to the public. Locally,
-    // stay open so you're not locked out during first-time setup.
-    if (process.env.NODE_ENV === 'production') return unauthorized();
+  const ip = clientIp(req);
+  const bucket = `admin-fail:${ip}`;
+
+  // Too many wrong passwords from this address recently — slow brute-force attempts down.
+  if (peekLimited(bucket, MAX_FAILED_LOGINS, LOGIN_WINDOW_MS)) {
+    return new NextResponse('Too many failed attempts. Try again later.', {
+      status: 429,
+      headers: { 'Retry-After': String(LOGIN_WINDOW_MS / 1000) },
+    });
+  }
+
+  if (checkBasicAuth(req.headers.get('authorization')) === 'ok') {
     return NextResponse.next();
   }
 
-  const auth = req.headers.get('authorization') || '';
-  const [scheme, encoded] = auth.split(' ');
-  if (scheme !== 'Basic' || !encoded) return unauthorized();
-
-  try {
-    const decoded = Buffer.from(encoded, 'base64').toString('utf8');
-    const [user, pass] = decoded.split(':');
-    const okUser = (process.env.ADMIN_USERNAME ?? 'admin') === user;
-    const okPass = pass === password;
-    if (!okUser || !okPass) return unauthorized();
-    return NextResponse.next();
-  } catch {
-    return unauthorized();
-  }
+  // Only count real credential attempts (a browser's first, header-less request is not a failure).
+  if (req.headers.get('authorization')) recordHit(bucket);
+  return unauthorized();
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*', '/api/booking/:id/charge'],
+  matcher: [
+    '/admin/:path*',
+    '/api/admin/:path*',
+    '/api/booking/:id/charge',
+    // Creates invoices and emails them to customers — admin only.
+    '/api/invoice/create',
+    // Driver referral statistics — admin only.
+    '/api/referrals/stats',
+  ],
 };
-

@@ -1,9 +1,23 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
 import { recordReferralBooking } from '@/lib/referrals';
+import { assertAllowedPlacesCaller } from '@/lib/places-request';
+import { rateLimitByIp } from '@/lib/rate-limit';
+import { readJsonObject } from '@/lib/api-utils';
 
-export async function POST(req: Request) {
+export const dynamic = 'force-dynamic';
+
+export async function POST(req: NextRequest) {
+  const denied = assertAllowedPlacesCaller(req);
+  if (denied) return denied;
+  const limited = rateLimitByIp(req, 'referral-record', 20, 15 * 60_000);
+  if (limited) return limited;
+
   try {
-    const body = (await req.json()) as {
+    const parsed = await readJsonObject(req);
+    if (!parsed) {
+      return NextResponse.json({ ok: false, message: 'Invalid request.' }, { status: 400 });
+    }
+    const body = parsed as {
       promoCode?: string;
       customerEmail?: string;
       customerPhone?: string;
@@ -25,8 +39,8 @@ export async function POST(req: Request) {
       };
     };
 
-    const promoCode = body.promoCode ?? '';
-    const booking = body.booking ?? {};
+    const promoCode = typeof body.promoCode === 'string' ? body.promoCode.slice(0, 64) : '';
+    const booking = body.booking && typeof body.booking === 'object' ? body.booking : {};
     if (!promoCode.trim()) {
       return NextResponse.json({ ok: false, message: 'Missing promo code.' }, { status: 400 });
     }

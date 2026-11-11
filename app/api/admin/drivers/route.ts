@@ -52,7 +52,6 @@ export async function PATCH(request: NextRequest) {
   try { body = await request.json(); } catch { return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 }); }
   const id = str(body.id, 60);
   if (!id) return NextResponse.json({ error: 'Driver id is required.' }, { status: 400 });
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const data: Record<string, any> = {};
   if ('name' in body) { const n = str(body.name, 120); if (n) data.name = n; }
   if ('phone' in body) data.phone = str(body.phone, 50) || null;
