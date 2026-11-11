@@ -3,16 +3,18 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { siteKeywords } from '@/lib/seo';
 import { BreadcrumbJsonLd } from '@/components/JsonLd';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'NYC Black Car Service Areas | Manhattan, Brooklyn, Queens, LI, NJ & More | Eagle Eye',
+    absolute: 'NYC Black Car Service Areas | Boroughs, LI, NJ & CT | Eagle Eye',
   },
   description:
     'Eagle Eye Chauffeur serves NYC boroughs, Long Island, Westchester, NJ, Connecticut & the Hamptons. Flat-rate black car & airport transfers, 24/7.',
   keywords: siteKeywords,
   alternates: { canonical: `${getSiteUrl()}/services/areas` },
   openGraph: {
+    ...ogDefaults,
     url: `${getSiteUrl()}/services/areas`,
     title: 'NYC Service Areas | Manhattan, Brooklyn & Beyond | Eagle Eye',
     description:

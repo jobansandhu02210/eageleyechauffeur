@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { FaqJsonLd } from '@/components/JsonLd';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Book NYC Black Car Service | Instant Quote',
   description:
     'Book your NYC black car service online — flat-rate airport transfers to JFK, LGA & EWR. Instant quote, no surge pricing. Eagle Eye Chauffeur 24/7.',
   alternates: { canonical: `${getSiteUrl()}/book` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/book` },
   robots: { index: true, follow: true },
 };
 

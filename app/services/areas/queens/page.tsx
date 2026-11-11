@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Queens Car Service | JFK & LGA Airport Transfers',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Queens black car service — professional chauffeurs, flat-rate airport transfers from JFK & LaGuardia to all Queens neighborhoods. No surge pricing.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/queens` },
   openGraph: {
+    ...ogDefaults,
     title: 'Queens Car Service | JFK & LGA Airport Transfers | Eagle Eye',
     description:
       'Premium black car service across Queens. Astoria, Flushing, Jamaica, Forest Hills, Long Island City and more. Flat-rate JFK & LGA transfers, no surge.',

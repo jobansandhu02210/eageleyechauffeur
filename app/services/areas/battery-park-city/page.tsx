@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Battery Park City Black Car Service NYC',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Black car in Battery Park City — Brookfield Place pickups, JFK & EWR transfers, World Trade Center area. Flat rates, no surge. Book Eagle Eye 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/battery-park-city` },
   openGraph: {
+    ...ogDefaults,
     title: 'Battery Park City Black Car Service NYC | Eagle Eye',
     description: 'Luxury black car in Battery Park City and Lower Manhattan. Brookfield Place corporate pickups, JFK & EWR airport transfers, World Trade Center area.',
     url: `${getSiteUrl()}/services/areas/battery-park-city`,

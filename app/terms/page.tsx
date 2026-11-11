@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { BreadcrumbJsonLd } from '@/components/JsonLd';
 import { CONTACT_EMAIL_BOOKINGS, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164 } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     'Terms of Service for Eagle Eye Chauffeur — booking, cancellation, payment, and conduct policies for our NYC black car and airport transfer service.',
   alternates: { canonical: `${getSiteUrl()}/terms` },
   openGraph: {
+    ...ogDefaults,
     url: `${getSiteUrl()}/terms`,
     title: 'Terms of Service | Eagle Eye Chauffeur',
     description:

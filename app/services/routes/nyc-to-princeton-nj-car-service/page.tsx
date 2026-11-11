@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'NYC to Princeton NJ Car Service',
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
     canonical: `${getSiteUrl()}/services/routes/nyc-to-princeton-nj-car-service`,
   },
   openGraph: {
+    ...ogDefaults,
+    url: `${getSiteUrl()}/services/routes/nyc-to-princeton-nj-car-service`,
     title: 'NYC to Princeton NJ Car Service | Eagle Eye',
     description: 'Flat-rate black car service from New York City to Princeton NJ. Manhattan, JFK, EWR, LGA and all NYC boroughs to Princeton. Corporate campus.',
   },

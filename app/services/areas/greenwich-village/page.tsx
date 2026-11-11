@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Greenwich Village Black Car Service NYC',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Black car in Greenwich Village — NYU area, restaurant pickups, JFK & LGA transfers, late-night West Village service. Flat rates, no surge. Book 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/greenwich-village` },
   openGraph: {
+    ...ogDefaults,
     title: 'Greenwich Village Black Car Service NYC | Eagle Eye',
     description: 'Luxury black car in Greenwich Village and the West Village. NYU campus area, restaurant pickups, JFK & LGA airport transfers, and late-night Village.',
     url: `${getSiteUrl()}/services/areas/greenwich-village`,

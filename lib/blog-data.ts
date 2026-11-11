@@ -1490,7 +1490,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-07-01',
     author: 'Eagle Eye Chauffeur',
     readTime: '5 min read',
-    image: 'https://images.unsplash.com/photo-1549929850-5e3f4be0eb3c?w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=1200&q=80',
     content: [
       { type: 'h2', text: 'Why Black Car Service Makes NYC Nights Out Better' },
       { type: 'p', text: 'A night out in New York City — dinner, a show, a gala, a bar crawl — should be memorable for the right reasons. Fighting yellow cabs in the rain, waiting for a surge-priced Uber, or worrying about how you are getting home at midnight should not be part of the experience. A professional black car service for the evening transforms a good night into a great one.' },
@@ -1537,7 +1537,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-07-05',
     author: 'Eagle Eye Chauffeur',
     readTime: '6 min read',
-    image: 'https://images.unsplash.com/photo-1569778870934-e0d51a0a4050?w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1542296332-2e4473faf563?w=1200&q=80',
     content: [
       { type: 'h2', text: 'Newark Airport: The Best NYC Airport You&apos;re Not Using Enough' },
       { type: 'p', text: 'Ask most travelers which airport to fly into for New York City, and they will say JFK. Ask experienced New York business travelers, and a significant number will say EWR. Newark Liberty International Airport is closer to Manhattan than JFK for many destinations, often has cheaper fares, and handles a substantial share of the international routes served by United Airlines and its Star Alliance partners. This guide covers everything you need to know about EWR — and why the right car service is especially important here.' },

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Upper West Side Black Car Service NYC',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Black car on the Upper West Side — Lincoln Center pickups, JFK/LGA airport transfers, Columbia University area. Flat rates, TLC-licensed. Book 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/upper-west-side` },
   openGraph: {
+    ...ogDefaults,
     title: 'Upper West Side Black Car Service NYC | Eagle Eye',
     description: 'Luxury black car service on the Upper West Side. Lincoln Center pickups, JFK/LGA airport transfers, Columbia University area, and residential.',
     url: `${getSiteUrl()}/services/areas/upper-west-side`,

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Manhasset Car Service | LGA & JFK Transfers North Shore',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Manhasset NY black car service — flat-rate LGA, JFK & EWR airport transfers from Nassau’s North Shore. Americana Manhasset & Miracle Mile. No surge pricing.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/manhasset` },
   openGraph: {
+    ...ogDefaults,
     title: 'Manhasset Car Service | LGA & JFK Transfers North Shore | Eagle Eye',
     description:
       'Manhasset NY black car service — flat-rate airport transfers plus Americana Manhasset shopping and North Shore Hospital runs. No surge. Book Eagle Eye 24/7.',

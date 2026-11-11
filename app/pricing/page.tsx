@@ -7,6 +7,7 @@ import {
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_E164,
 } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'NYC Car Service Pricing & Rates | Flat-Rate Black Car',
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     'Eagle Eye Chauffeur NYC pricing — flat-rate black car, no surge pricing. Rates for JFK, LGA, EWR airport transfers, corporate rides & hourly hire.',
   alternates: { canonical: `${getSiteUrl()}/pricing` },
   openGraph: {
+    ...ogDefaults,
     url: `${getSiteUrl()}/pricing`,
     title: 'NYC Car Service Pricing & Rates | Eagle Eye Chauffeur',
     description:
@@ -44,7 +46,7 @@ const faqs = [
   },
   {
     q: 'What is the difference between Business Class and First Class?',
-    a: 'Business Class includes luxury sedans (Lincoln, Cadillac) and mid-size SUVs — ideal for airport transfers and corporate rides. First Class includes premium full-size SUVs (Escalade, Suburban) with maximum interior space and amenities — ideal for VIP clients, groups, or long-distance rides.',
+    a: 'Business Class is our luxury sedan tier (Lincoln, Cadillac) — ideal for airport transfers and corporate rides. First Class covers our full-size SUVs (Escalade, Suburban, Yukon XL, Navigator) and flagship sedans (Mercedes S-Class, BMW 7 Series) with maximum space and amenities — ideal for VIP clients, groups, and long-distance rides.',
   },
   {
     q: 'Do you charge extra for early morning or late night rides?',
@@ -74,18 +76,11 @@ const vehicles = [
     examples: 'Lincoln Continental, Cadillac CT6',
   },
   {
-    class: 'Business Class SUV',
-    capacity: 'Up to 5 passengers',
-    luggage: '5 standard bags',
-    best: 'Families, small groups, airport with extra luggage',
-    examples: 'Cadillac Escalade, Lincoln Navigator',
-  },
-  {
     class: 'First Class SUV',
     capacity: 'Up to 6 passengers',
     luggage: '6+ standard bags',
-    best: 'VIP clients, long-distance rides, maximum comfort',
-    examples: 'Cadillac Escalade ESV, Chevrolet Suburban',
+    best: 'Families, groups, VIP clients, long-distance rides',
+    examples: 'Escalade, Suburban, Yukon XL or Navigator',
   },
   {
     class: 'First Class Sedan',

@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Teterboro Airport to New Jersey Car Service',
   description:
     'Teterboro Airport (TEB) to New Jersey black car service — FBO arrivals to Hoboken, Jersey City, Morristown, Short Hills, Princeton & all NJ. Flat.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/teterboro-to-new-jersey-car-service` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/routes/teterboro-to-new-jersey-car-service` },
   keywords: 'teterboro airport to new jersey car service, TEB to NJ car service, teterboro to hoboken, teterboro to jersey city',
 };
 

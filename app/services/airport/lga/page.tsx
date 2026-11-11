@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'LGA Car Service NYC | Black Car Airport Transfers',
   description:
     'LGA car service — flat-rate LaGuardia airport pickup, meet & greet at Terminal B & C. Real-time flight tracking. No surge pricing. Book Eagle Eye 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/airport/lga` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/airport/lga` },
 };
 
 const faqs = [

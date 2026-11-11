@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
+import { WHATSAPP_URL } from '@/lib/contact';
 
 const TIP_PERCENTAGES = [10, 15, 20];
 
@@ -236,7 +237,7 @@ function TipPageContent() {
       <div className="mt-6 text-center">
         <p className="text-sm text-brand-grey mb-3">Prefer to tip another way?</p>
         <a
-          href="https://wa.me/19299196499?text=Hi! I'd like to leave a tip for my driver."
+          href={`${WHATSAPP_URL}&text=${encodeURIComponent("Hi! I'd like to leave a tip for my driver.")}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 text-sm font-medium text-[#25D366] hover:underline"

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Brooklyn Black Car Service | JFK LGA EWR Transfers',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Brooklyn black car service — professional chauffeurs, flat-rate airport transfers to JFK, LGA & EWR from every Brooklyn neighborhood. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/brooklyn` },
   openGraph: {
+    ...ogDefaults,
     title: 'Brooklyn Black Car Service | JFK LGA EWR Transfers | Eagle Eye',
     description:
       'Premium black car service across all Brooklyn neighborhoods. Flat-rate airport transfers, chauffeur for events and corporate travel. No surge.',

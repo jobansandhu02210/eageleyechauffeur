@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { siteKeywords } from '@/lib/seo';
 import { blogPosts } from '@/lib/blog-data';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   keywords: [...siteKeywords, 'NYC chauffeur blog', 'airport transfer tips', 'NYC travel guide', 'car service NYC blog'],
   alternates: { canonical: `${getSiteUrl()}/blog` },
   openGraph: {
+    ...ogDefaults,
     url: `${getSiteUrl()}/blog`,
     title: 'Blog | Eagle Eye Chauffeur — NYC Travel & Transportation Tips',
     description:

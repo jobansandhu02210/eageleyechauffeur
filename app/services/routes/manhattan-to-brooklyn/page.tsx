@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Manhattan to Brooklyn Car Service',
   description:
     'Manhattan to Brooklyn car service — no surge pricing. Williamsburg, DUMBO, Park Slope, Barclays Center, Brooklyn Heights. Professional chauffeur.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/manhattan-to-brooklyn` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/routes/manhattan-to-brooklyn` },
 };
 
 const faqs = [

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'SoHo NYC Black Car Service | Luxury Chauffeur',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Black car in SoHo and NoLIta — hotel pickups, shopping, JFK & LGA airport transfers, evening events. Flat rates, no surge. Book Eagle Eye 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/soho` },
   openGraph: {
+    ...ogDefaults,
     title: 'SoHo NYC Black Car Service | Luxury Chauffeur | Eagle Eye',
     description: 'Luxury black car service in SoHo, NoLIta, and lower Manhattan. Hotel pickups, shopping, airport transfers, and evening event transport. Flat rates.',
     url: `${getSiteUrl()}/services/areas/soho`,

@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'New Jersey Black Car Service | NYC Airport Transfers',
   description:
     'New Jersey black car service — airport transfers to JFK, LGA & EWR from Hoboken, Jersey City, Princeton, Morristown, Short Hills and all NJ. Flat.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/new-jersey` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/areas/new-jersey` },
 };
 
 const faqs = [

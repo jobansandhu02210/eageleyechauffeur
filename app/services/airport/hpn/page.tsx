@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { WHATSAPP_BOOKING_URL } from '@/lib/contact';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'HPN Car Service | Westchester Airport Transfers',
   description:
-    'HPN Westchester County Airport car service — flat rates from Manhattan, Westchester, Fairfield County CT. Meet & greet, professional chauffeur. No surge pricing.',
+    'HPN Westchester County Airport car service — flat rates from Manhattan, Westchester & Fairfield County CT. Meet & greet, professional chauffeur. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/airport/hpn` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/airport/hpn` },
 };
 
 const hpnFaqs = [

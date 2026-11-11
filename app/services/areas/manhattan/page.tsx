@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Manhattan Black Car Service | Luxury Chauffeur NYC',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Luxury black car across Manhattan — flat rates, TLC-licensed chauffeurs, JFK/LGA/EWR airport transfers, hourly hire. No surge pricing. Book Eagle Eye 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/manhattan` },
   openGraph: {
+    ...ogDefaults,
     title: 'Manhattan Black Car Service | Eagle Eye',
     description: 'Luxury black car service across all Manhattan neighborhoods. Flat rates, TLC-licensed chauffeurs, airport transfers, hourly hire, and corporate.',
     url: `${getSiteUrl()}/services/areas/manhattan`,

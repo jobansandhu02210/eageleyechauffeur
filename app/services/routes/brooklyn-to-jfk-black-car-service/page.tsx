@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Brooklyn to JFK Car Service | Black Car Transfer',
   description:
     'Brooklyn to JFK black car service — flat-rate, door-to-door, flight tracking, no surge. Just 8–14 miles from most Brooklyn neighborhoods.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/brooklyn-to-jfk-black-car-service` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/routes/brooklyn-to-jfk-black-car-service` },
 };
 
 const faqs = [

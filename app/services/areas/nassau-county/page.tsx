@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Nassau County Car Service | JFK LGA EWR Transfers',
   description:
     'Nassau County black car service — JFK & LGA airport transfers from Garden City, Great Neck, Hempstead, Mineola, Manhasset, Rockville Centre. Flat.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/nassau-county` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/areas/nassau-county` },
 };
 
 const faqs = [

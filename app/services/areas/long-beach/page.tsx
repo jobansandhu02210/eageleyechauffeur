@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Long Beach Car Service | JFK & LGA Transfers Nassau',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Long Beach NY black car service — flat-rate JFK, LGA & EWR airport transfers from the barrier island. Boardwalk, beach & West End runs. No surge pricing.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/long-beach` },
   openGraph: {
+    ...ogDefaults,
     title: 'Long Beach Car Service | JFK & LGA Transfers Nassau | Eagle Eye',
     description:
       'Long Beach NY black car service — flat-rate airport transfers from the barrier island plus boardwalk and beach runs. No surge pricing. Book Eagle Eye 24/7.',

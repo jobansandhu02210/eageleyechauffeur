@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Manhattan to Hamptons Car Service | Flat Rate',
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     canonical: `${getSiteUrl()}/services/routes/manhattan-to-hamptons-car-service`,
   },
   openGraph: {
+    ...ogDefaults,
     title: 'Manhattan to Hamptons Car Service | Eagle Eye',
     description: 'Flat-rate black car service from Manhattan to all Hamptons villages. No summer surge pricing — ever. Professional chauffeur, door-to-door, 24/7.',
     url: `${getSiteUrl()}/services/routes/manhattan-to-hamptons-car-service`,

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Park Avenue to JFK Car Service | Midtown East Car',
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
     canonical: `${getSiteUrl()}/services/routes/park-avenue-to-jfk-car-service`,
   },
   openGraph: {
+    ...ogDefaults,
+    url: `${getSiteUrl()}/services/routes/park-avenue-to-jfk-car-service`,
     title: 'Park Avenue to JFK Car Service | Midtown East Car | Eagle Eye',
     description: 'Flat-rate black car service from Park Avenue and Midtown East to JFK Airport. Door-to-door, no surge pricing, executive chauffeur 24/7. Eagle Eye.',
   },

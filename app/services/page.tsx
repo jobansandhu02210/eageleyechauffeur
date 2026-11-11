@@ -5,6 +5,7 @@ import { getSiteUrl } from '@/lib/site';
 import { siteKeywords } from '@/lib/seo';
 import { BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
   keywords: siteKeywords,
   alternates: { canonical: `${getSiteUrl()}/services` },
   openGraph: {
+    ...ogDefaults,
     url: `${getSiteUrl()}/services`,
     title: 'NYC Black Car Services | Airport, Corporate & Hourly | Eagle Eye',
     description:
@@ -34,7 +36,7 @@ const services = [
     title: 'Airport Car Service',
     slug: 'airport',
     description: 'JFK, LGA, EWR & HPN — meet-and-greet with name sign, real-time flight tracking, and flat rates. No surge pricing on delays or early arrivals.',
-    image: '/service-airport.png',
+    image: '/service-airport.jpg',
     tags: ['JFK', 'LGA', 'EWR', 'HPN'],
   },
   {
@@ -48,33 +50,33 @@ const services = [
     title: 'Hourly Chauffeur Service',
     slug: 'hourly',
     description: 'Flexible hourly hire for meetings, events, roadshows, or city tours. Your driver stays with you for the full booking — no re-booking between stops.',
-    image: '/service-hourly.png',
+    image: '/service-hourly.jpg',
     tags: ['By the Hour', 'Meetings', 'Full Day'],
   },
   {
     title: 'Limousine Service',
     slug: 'limousine-service',
     description: 'Premium NYC limousine service for galas, VIP occasions, corporate events, and airport transfers. Luxury vehicles, professional chauffeurs, flat rates.',
-    image: '/service-limousine.png',
+    image: '/service-limousine.jpg',
     tags: ['Galas', 'VIP', 'Special Occasions'],
   },
   {
     title: 'Sprinter Van Service',
     slug: 'sprinter-van-service',
     description: 'Mercedes-Benz Sprinter for groups of up to 14. Corporate shuttles, airport group transfers, conference transportation, and event coordination.',
-    image: '/service-sprinter-van.png',
+    image: '/service-sprinter-van.jpg',
     tags: ['Up to 14 Passengers', 'Groups', 'Corporate Shuttles'],
   },
   {
     title: 'Long-Distance Car Service',
     slug: 'long-distance',
     description: 'Flat-rate luxury transfers from NYC to the Hamptons, Connecticut, New Jersey, Philadelphia, Washington D.C., and beyond. No surprises.',
-    image: '/service-long-distance.png',
+    image: '/service-long-distance.jpg',
     tags: ['Hamptons', 'Connecticut', 'Philadelphia'],
   },
   {
     title: 'Wedding Car Service',
-    slug: 'wedding-car-service',
+    slug: 'wedding',
     description: 'Elegant luxury vehicles for your most important day. Coordinated bridal party transportation, rehearsal dinners, and guest shuttles across NYC.',
     image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&q=80',
     tags: ['Weddings', 'Bridal Party', 'Celebrations'],

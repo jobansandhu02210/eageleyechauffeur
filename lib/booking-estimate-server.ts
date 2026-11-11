@@ -2,8 +2,11 @@
  * Server-only pricing: rates are NOT exposed to the client bundle.
  * Customer UI receives only totals and generic line labels via /api/booking/estimate.
  *
- * Pricing model: Flat base fare + per-mile charge based on Google Maps driving distance.
- *   Total = BASE_FARE_USD + (driving_miles × vehicle_per_mile_rate)
+ * Pricing model: per-vehicle base fare + per-mile charge based on Google Maps driving distance.
+ *   Total = vehicle_base_fare + (driving_miles × vehicle_per_mile_rate)
+ *
+ * All services (point-to-point and airport) are metered the same way — no flat
+ * airport rates. Extra passenger / luggage surcharges are disabled (set to $0).
  */
 import { resolveDrivingMilesForPricing } from '@/lib/google-driving-distance';
 import { getPlacesServerApiKey } from '@/lib/places-env';
@@ -16,15 +19,19 @@ import { normalizePromoCode } from '@/lib/referral-utils';
  * Set these in Vercel → Settings → Environment Variables.
  * Defaults below are the production baseline — change env vars to override.
  *
- *   PRICING_BASE_FARE          — flat base fare for every trip (default: 120)
- *   PRICING_SEDAN              — per-mile rate, Business Sedan (default: 5)
- *   PRICING_SUV                — per-mile rate, Business SUV (default: 6.5)
- *   PRICING_FIRST_SUV          — per-mile rate, First Class SUV (default: 8)
- *   PRICING_FIRST_SEDAN        — per-mile rate, First Class Sedan (default: 16)
- *   PRICING_EXTRA_PASSENGER    — charge per extra passenger above included (default: 15)
- *   PRICING_INCLUDED_PASSENGERS — passengers included in base fare (default: 4)
- *   PRICING_EXTRA_LUGGAGE      — charge per extra bag above included (default: 8)
- *   PRICING_INCLUDED_LUGGAGE   — bags included in base fare (default: 3)
+ *   PRICING_BASE_FARE          — global fallback base fare (default: 120)
+ *   PRICING_BASE_SEDAN         — base fare, Executive Sedan (default: 110)
+ *   PRICING_BASE_FIRST_SUV     — base fare, First Class SUV (default: 130)
+ *   PRICING_BASE_FIRST_SEDAN   — base fare, First Class Sedan / S-Class (default: 300)
+ *   PRICING_BASE_SPRINTER      — base fare, Sprinter Van (default: 550)
+ *   PRICING_SEDAN              — per-mile rate, Executive Sedan (default: 4.50)
+ *   PRICING_FIRST_SUV          — per-mile rate, First Class SUV (default: 5.50)
+ *   PRICING_FIRST_SEDAN        — per-mile rate, First Class Sedan / S-Class (default: 7)
+ *   PRICING_SPRINTER           — per-mile rate, Sprinter Van (default: 8.50)
+ *   PRICING_HOURLY_SEDAN / _FIRST_SUV / _FIRST_SEDAN / _SPRINTER — per-hour rates
+ *                                for hourly service (defaults: 110 / 130 / 180 / 200)
+ *   PRICING_EXTRA_PASSENGER    — charge per passenger beyond capacity (default: 0 — no charge)
+ *   PRICING_EXTRA_LUGGAGE      — charge per bag beyond capacity (default: 0 — no charge)
  */
 function envNum(key: string, fallback: number): number {
   const raw = process.env[key];
@@ -33,21 +40,56 @@ function envNum(key: string, fallback: number): number {
   return Number.isFinite(n) && n >= 0 ? n : fallback;
 }
 
-/** Base fare applied to every trip (point-to-point and airport transfers). */
+/** Global fallback base fare (used by any vehicle without a per-vehicle base below). */
 const BASE_FARE_USD = envNum('PRICING_BASE_FARE', 120);
 
-/** Per-mile rate charged on top of the base fare, by vehicle type. */
-const VEHICLE_PER_MILE_USD: Record<string, number> = {
-  'business-sedan': envNum('PRICING_SEDAN', 5),
-  'business-suv':   envNum('PRICING_SUV', 6.5),
-  'first-suv':      envNum('PRICING_FIRST_SUV', 8),
-  'first-sedan':    envNum('PRICING_FIRST_SEDAN', 16),
+/**
+ * Per-vehicle base fare. Executive Sedan is $110 + $4.50/mi; First Class SUV
+ * (all SUV models) is $130 + $5.50/mi; First Class Sedan is $300 + $7/mi;
+ * Sprinter Van is $550 + $8.50/mi.
+ */
+const VEHICLE_BASE_FARE_USD: Record<string, number> = {
+  'business-sedan': envNum('PRICING_BASE_SEDAN', 110),
+  'first-suv':      envNum('PRICING_BASE_FIRST_SUV', 130),
+  'first-sedan':    envNum('PRICING_BASE_FIRST_SEDAN', 300),
+  'sprinter':       envNum('PRICING_BASE_SPRINTER', 550),
 };
 
-const EXTRA_PASSENGER    = envNum('PRICING_EXTRA_PASSENGER', 15);
-const INCLUDED_PASSENGERS = envNum('PRICING_INCLUDED_PASSENGERS', 4);
-const EXTRA_LUGGAGE      = envNum('PRICING_EXTRA_LUGGAGE', 8);
-const INCLUDED_LUGGAGE   = envNum('PRICING_INCLUDED_LUGGAGE', 3);
+/**
+ * Per-mile rate charged on top of the base fare, by vehicle type.
+ * First Class SUV covers all SUV models (Suburban, Yukon XL, Escalade, Navigator).
+ * Sprinter = one price for all three Sprinter configs (Executive / Limo / Jet).
+ */
+const VEHICLE_PER_MILE_USD: Record<string, number> = {
+  'business-sedan': envNum('PRICING_SEDAN', 4.50),
+  'first-suv':      envNum('PRICING_FIRST_SUV', 5.50),
+  'first-sedan':    envNum('PRICING_FIRST_SEDAN', 7),
+  'sprinter':       envNum('PRICING_SPRINTER', 8.50),
+};
+
+/**
+ * True per-hour rate for hourly ("as-directed") service. Hourly charge =
+ * hours (2-hr min) × this rate — independent of the point-to-point per-mile,
+ * and matches the "$X/hr" shown on each vehicle card on /book.
+ */
+const VEHICLE_HOURLY_USD: Record<string, number> = {
+  'business-sedan': envNum('PRICING_HOURLY_SEDAN', 110),
+  'first-suv':      envNum('PRICING_HOURLY_FIRST_SUV', 130),
+  'first-sedan':    envNum('PRICING_HOURLY_FIRST_SEDAN', 180),
+  'sprinter':       envNum('PRICING_HOURLY_SPRINTER', 200),
+};
+
+/** Advertised passenger/luggage capacity per vehicle — matches /book and /fleet. */
+const VEHICLE_CAPACITY: Record<string, { passengers: number; luggage: number }> = {
+  'business-sedan': { passengers: 3, luggage: 3 },
+  'first-suv':      { passengers: 6, luggage: 6 },
+  'first-sedan':    { passengers: 3, luggage: 3 },
+  'sprinter':       { passengers: 14, luggage: 14 },
+};
+
+// Extra passenger / luggage surcharges — disabled by default (no charge).
+const EXTRA_PASSENGER = envNum('PRICING_EXTRA_PASSENGER', 0);
+const EXTRA_LUGGAGE    = envNum('PRICING_EXTRA_LUGGAGE', 0);
 
 const AIRPORT_DEST: Record<string, string> = {
   'JFK - John F. Kennedy': 'John F. Kennedy International Airport, Jamaica, NY, USA',
@@ -69,6 +111,14 @@ export type BookingEstimateResponse =
 
 function perMileRate(vehicle: string): number {
   return VEHICLE_PER_MILE_USD[vehicle] ?? VEHICLE_PER_MILE_USD['business-sedan'];
+}
+
+function baseFare(vehicle: string): number {
+  return VEHICLE_BASE_FARE_USD[vehicle] ?? BASE_FARE_USD;
+}
+
+function perHourRate(vehicle: string): number {
+  return VEHICLE_HOURLY_USD[vehicle] ?? VEHICLE_HOURLY_USD['business-sedan'];
 }
 
 function roundUsd2(n: number): number {
@@ -153,27 +203,27 @@ export async function computeBookingEstimate(input: {
   const lines: { label: string; amount: number }[] = [];
 
   if (input.service === 'hourly') {
-    // Hourly: show a single combined estimate (base + mileage model, no breakdown)
-    const hourlyCharge = roundUsd2(BASE_FARE_USD + miles * rate);
+    // Hourly ("as-directed"): true per-hour rate × hours (2-hr min).
+    const h = Math.max(2, Math.min(24, input.hours || 2));
+    const hourlyCharge = roundUsd2(h * perHourRate(vehicle));
     lines.push({ label: 'Trip estimate', amount: hourlyCharge });
   } else {
-    // Point-to-point & airport: show base fare + distance charge separately
+    // Single combined total — never expose the base fare / per-mile breakdown to
+    // the customer (that would reveal the pricing formula). One clean "Trip estimate".
     const distanceMiles = Math.max(0, miles);
-    const distanceCharge = roundUsd2(distanceMiles * rate);
-    const distLabel =
-      distanceSource === 'straight_line_approx'
-        ? `Distance charge (~${Math.round(distanceMiles)} mi, route approximate)`
-        : `Distance charge (${Math.round(distanceMiles)} mi)`;
-    lines.push({ label: 'Base fare', amount: BASE_FARE_USD });
-    lines.push({ label: distLabel, amount: distanceCharge });
+    const total = roundUsd2(baseFare(vehicle) + distanceMiles * rate);
+    lines.push({ label: 'Trip estimate', amount: total });
   }
 
-  if (input.passengers > INCLUDED_PASSENGERS) {
-    const n = input.passengers - INCLUDED_PASSENGERS;
+  // Extra passenger / luggage surcharges — only charged when the rate is set above $0.
+  const capacity = VEHICLE_CAPACITY[vehicle] ?? VEHICLE_CAPACITY['business-sedan'];
+
+  if (EXTRA_PASSENGER > 0 && input.passengers > capacity.passengers) {
+    const n = input.passengers - capacity.passengers;
     lines.push({ label: `Additional passengers (${n})`, amount: n * EXTRA_PASSENGER });
   }
-  if (input.luggage > INCLUDED_LUGGAGE) {
-    const n = input.luggage - INCLUDED_LUGGAGE;
+  if (EXTRA_LUGGAGE > 0 && input.luggage > capacity.luggage) {
+    const n = input.luggage - capacity.luggage;
     lines.push({ label: `Additional luggage (${n})`, amount: n * EXTRA_LUGGAGE });
   }
 

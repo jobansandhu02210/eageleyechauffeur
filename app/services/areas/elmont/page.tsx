@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Elmont Car Service | JFK Transfers & UBS Arena',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Elmont NY black car service — flat-rate JFK transfers in 15–25 min, UBS Arena & Belmont Park event rides. Nassau County\'s closest town to JFK. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/elmont` },
   openGraph: {
+    ...ogDefaults,
     title: 'Elmont Car Service | JFK Transfers & UBS Arena | Eagle Eye',
     description:
       'Elmont NY black car service — flat-rate JFK, LGA & EWR transfers plus UBS Arena and Belmont Park event rides. No surge pricing. Book Eagle Eye 24/7.',

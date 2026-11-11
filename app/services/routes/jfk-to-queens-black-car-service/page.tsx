@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'JFK to Queens Car Service | Airport Transfer',
   description:
     'JFK Airport to Queens car service — flat rates, real-time flight tracking, meet & greet at all terminals. Professional TLC-licensed chauffeur, no.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/jfk-to-queens-black-car-service` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/routes/jfk-to-queens-black-car-service` },
 };
 
 const faqs = [

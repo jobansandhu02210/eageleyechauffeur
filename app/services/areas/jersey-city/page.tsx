@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Jersey City NJ Car Service | NYC & Airport Transfers',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Jersey City NJ black car service — airport transfers to EWR, JFK & LGA, corporate rides to Manhattan. TLC-licensed chauffeurs, flat rates, all tolls.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/jersey-city` },
   openGraph: {
+    ...ogDefaults,
     title: 'Jersey City NJ Car Service | NYC & Airport Transfers | Eagle Eye',
     description:
       'Jersey City NJ black car service — airport transfers to EWR, JFK & LGA, corporate rides to Manhattan. TLC-licensed chauffeurs, flat rates, all tolls.',

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Brooklyn to Teterboro Airport Car Service | TEB',
@@ -10,6 +11,8 @@ export const metadata: Metadata = {
     'Brooklyn to Teterboro Airport (TEB) black car service — flat rate, door-to-door, FBO meet & greet from all Brooklyn neighborhoods. Private jet.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/brooklyn-to-teterboro-car-service` },
   openGraph: {
+    ...ogDefaults,
+    url: `${getSiteUrl()}/services/routes/brooklyn-to-teterboro-car-service`,
     title: 'Brooklyn to Teterboro Airport Car Service | TEB | Eagle Eye',
     description:
       'Brooklyn to Teterboro Airport (TEB) black car service — flat rate, door-to-door, FBO meet & greet from all Brooklyn neighborhoods. Private jet.',
@@ -327,7 +330,7 @@ export default function BrooklynToTeterboroPage() {
               </div>
             </Link>
             <Link
-              href="/services/airport/teb"
+              href="/services/areas/teb-airport"
               className="bg-brand-offwhite border border-brand-light p-6 hover:border-brand-dark transition-colors"
             >
               <div className="font-semibold text-brand-black">All TEB Services</div>

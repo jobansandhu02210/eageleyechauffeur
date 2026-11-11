@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Bay Shore Car Service | ISP, JFK & Fire Island Ferry',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Bay Shore NY black car service — flat-rate ISP, JFK, LGA & EWR transfers plus Fire Island ferry runs to Ocean Beach & the Pines. South Shore Suffolk. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/bay-shore` },
   openGraph: {
+    ...ogDefaults,
     title: 'Bay Shore Car Service | ISP, JFK & Fire Island Ferry | Eagle Eye',
     description:
       'Bay Shore NY black car service — flat-rate airport transfers and Fire Island ferry runs to Ocean Beach, the Pines & Cherry Grove. No surge. Book Eagle Eye 24/7.',

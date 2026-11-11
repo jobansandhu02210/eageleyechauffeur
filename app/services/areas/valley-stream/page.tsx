@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Valley Stream Car Service | JFK Transfers Nassau',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Valley Stream NY black car service — flat-rate JFK airport transfers in 15–20 min, plus LGA & EWR. Green Acres Mall area, on the Queens border. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/valley-stream` },
   openGraph: {
+    ...ogDefaults,
     title: 'Valley Stream Car Service | JFK Transfers Nassau | Eagle Eye',
     description:
       'Valley Stream NY black car service — flat-rate JFK transfers in as little as 15 minutes, plus LGA & EWR, from the Queens border. No surge. Book Eagle Eye 24/7.',

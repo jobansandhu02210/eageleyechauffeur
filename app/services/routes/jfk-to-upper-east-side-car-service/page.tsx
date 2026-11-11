@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'JFK to Upper East Side Car Service | Eagle Eye NYC',
   description:
     'JFK Airport to Upper East Side black car service — flat rate, meet &amp; greet at arrivals, flight tracking. Park Ave, 5th Ave, Lenox Hill.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/jfk-to-upper-east-side-car-service` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/routes/jfk-to-upper-east-side-car-service` },
 };
 
 const faqs = [

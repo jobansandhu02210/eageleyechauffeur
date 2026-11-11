@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Upper East Side to JFK Car Service',
   description:
     'Upper East Side to JFK black car service — door-to-door pickup, real-time flight tracking. Professional chauffeurs from UES to JFK Airport. Book 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/upper-east-side-to-jfk-black-car-service` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/routes/upper-east-side-to-jfk-black-car-service` },
 };
 
 const faqs = [

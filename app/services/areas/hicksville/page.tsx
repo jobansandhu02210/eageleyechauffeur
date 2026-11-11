@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Hicksville Car Service | JFK, LGA & ISP Transfers Nassau',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Hicksville NY black car service — flat-rate JFK, LGA, EWR & MacArthur (ISP) airport transfers from central Nassau. LIRR hub & Broadway Mall area. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/hicksville` },
   openGraph: {
+    ...ogDefaults,
     title: 'Hicksville Car Service | JFK, LGA & ISP Transfers | Eagle Eye',
     description:
       'Hicksville NY black car service — flat-rate airport transfers to JFK, LGA, EWR & ISP from central Nassau County. No surge pricing. Book Eagle Eye 24/7.',

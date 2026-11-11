@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Upper East Side Black Car Service NYC',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Black car on the Upper East Side — residential building pickups, JFK/LGA transfers, Museum Mile events, hourly hire. Flat rates, TLC-licensed. Book 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/upper-east-side` },
   openGraph: {
+    ...ogDefaults,
     title: 'Upper East Side Black Car Service NYC | Eagle Eye',
     description: 'Luxury black car service on the Upper East Side. Residential building pickups, JFK/LGA airport transfers, Museum Mile events, and hourly hire.',
     url: `${getSiteUrl()}/services/areas/upper-east-side`,

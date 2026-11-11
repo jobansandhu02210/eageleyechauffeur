@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'White Plains NY Black Car Service | Airport & NYC',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'White Plains black car service — flat-rate airport transfers to HPN, JFK & LGA. Door-to-door from White Plains to NYC Midtown. TLC-licensed.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/white-plains` },
   openGraph: {
+    ...ogDefaults,
     title: 'White Plains NY Black Car Service | Airport & NYC | Eagle Eye',
     description:
       'White Plains black car service — flat-rate airport transfers to HPN, JFK & LGA. Door-to-door from White Plains to NYC Midtown. TLC-licensed.',

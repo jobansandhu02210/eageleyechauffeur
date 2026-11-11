@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'LaGuardia to Queens Car Service | LGA Arrivals',
   description:
     'LaGuardia Airport to Queens black car service — flat rate, flight tracking, meet & greet at Terminal B & C. Astoria, Flushing, Jamaica, Forest.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/lga-to-queens-black-car-service` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/routes/lga-to-queens-black-car-service` },
 };
 
 const faqs = [

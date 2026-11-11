@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Teterboro Airport to Manhattan Car Service',
   description:
     'Teterboro Airport (TEB) to Manhattan black car service — FBO lobby pickup, flat rates, door-to-door delivery. Private jet arrivals to any Manhattan.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/teterboro-to-manhattan-black-car-service` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/routes/teterboro-to-manhattan-black-car-service` },
   keywords: 'teterboro airport to manhattan car service, TEB to manhattan black car, teterboro to NYC car service',
 };
 

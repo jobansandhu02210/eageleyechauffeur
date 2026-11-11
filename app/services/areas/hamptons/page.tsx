@@ -3,12 +3,20 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import {
+  hamptonOrigins,
+  getHamptonsDestinationSlugs,
+  hamptonsDestinationName,
+  hamptonsRouteSlug,
+} from '@/lib/hamptons-routes-data';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Hamptons Car Service | NYC & JFK Airport Transfers',
   description:
     'Hamptons black car service — NYC & JFK airport transfers from East Hampton, Southampton, Bridgehampton, Sag Harbor, Montauk. Flat rates. Professional.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/hamptons` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/areas/hamptons` },
 };
 
 const faqs = [
@@ -237,6 +245,39 @@ export default function HamptonsPage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        {/* Hamptons routes by destination — links every pickup-area route page */}
+        <section className="py-16 bg-brand-offwhite">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="font-serif text-2xl font-semibold text-brand-black mb-2">
+              Hamptons Car Service Routes by Pickup Area
+            </h2>
+            <p className="text-brand-grey mb-6 max-w-2xl">
+              Choose your Hamptons destination, then your NYC pickup area or airport. Every route is a flat rate with door-to-door service and no surge pricing.
+            </p>
+            <div className="space-y-3">
+              {getHamptonsDestinationSlugs().map((dest) => (
+                <details key={dest} className="bg-brand-white border border-brand-light p-4 group">
+                  <summary className="cursor-pointer font-semibold text-brand-black">
+                    Car service to {hamptonsDestinationName(dest)}
+                  </summary>
+                  <ul className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 text-sm">
+                    {Object.entries(hamptonOrigins).map(([originSlug, origin]) => (
+                      <li key={originSlug}>
+                        <Link
+                          href={`/services/routes/${hamptonsRouteSlug(originSlug, dest)}`}
+                          className="text-brand-charcoal underline hover:text-brand-black"
+                        >
+                          {origin.name} to {hamptonsDestinationName(dest)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 

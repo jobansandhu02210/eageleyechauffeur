@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Tribeca Black Car Service NYC | Luxury Chauffeur',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Black car in Tribeca — residential pickups, private events, JFK & LGA transfers, discreet VIP transport. Flat rates, no surge. Book Eagle Eye 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/tribeca` },
   openGraph: {
+    ...ogDefaults,
     title: 'Tribeca Black Car Service NYC | Luxury Chauffeur | Eagle Eye',
     description: 'Luxury black car service in Tribeca, NYC. Residential pickups, private events, airport transfers, and discreet VIP transport throughout TriBeCa and.',
     url: `${getSiteUrl()}/services/areas/tribeca`,

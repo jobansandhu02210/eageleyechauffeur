@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
@@ -10,8 +10,16 @@ import {
 } from '@/lib/contact';
 import {
   parseHamptonsSlug,
+  isKeptHamptonsOrigin,
   getAllHamptonsRouteSlugs,
+  getHamptonsDestinationSlugs,
+  getRelatedHamptonsOrigins,
+  hamptonOrigins,
+  hamptonsDestinationName,
+  hamptonsRouteSlug,
+  buildHamptonsRouteMeta,
 } from '@/lib/hamptons-routes-data';
+import { ogDefaults } from '@/lib/og';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -24,11 +32,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const route = parseHamptonsSlug(slug);
-  if (!route) return {};
+  // Removed (low-value) origins redirect, so don't emit metadata for them.
+  if (!route || !isKeptHamptonsOrigin(route.originSlug)) return {};
 
   const { origin, destination } = route;
-  const title = `${origin.name} to ${destination.name} Car Service | Hamptons Transfer | Eagle Eye`;
-  const description = `${origin.name} to ${destination.name} car service — luxury flat-rate chauffeur for the Hamptons. Professional driver, door-to-door pickup, no surge pricing. Drive time ${route.driveTimeLabel}. Book Eagle Eye Chauffeur.`;
+  const { title, description } = buildHamptonsRouteMeta(route);
 
   return {
     title: { absolute: title },
@@ -45,6 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ],
     alternates: { canonical: `${getSiteUrl()}/services/routes/${slug}` },
     openGraph: {
+      ...ogDefaults,
       url: `${getSiteUrl()}/services/routes/${slug}`,
       title,
       description,
@@ -57,6 +66,12 @@ export default async function HamptonsRoutePage({ params }: Props) {
   const route = parseHamptonsSlug(slug);
 
   if (!route) notFound();
+
+  // Low-value origins we no longer publish (de-duplication): 308-redirect their old
+  // URLs to the Hamptons hub so Google consolidates them instead of flagging them.
+  if (!isKeptHamptonsOrigin(route.originSlug)) {
+    permanentRedirect('/services/areas/hamptons');
+  }
 
   const { origin, destination, driveTimeLabel } = route;
   const siteUrl = getSiteUrl();
@@ -104,7 +119,7 @@ export default async function HamptonsRoutePage({ params }: Props) {
     },
     {
       q: `Do you serve multiple passengers and luggage from ${origin.name}?`,
-      a: `Yes. Our Business Class SUVs accommodate up to 5 passengers with luggage, and First Class SUVs seat up to 7. For weekend Hamptons trips with bags, an SUV is recommended. Specify your passenger count and luggage needs when booking.`,
+      a: `Yes. Our First Class SUVs accommodate up to 6 passengers with luggage. For weekend Hamptons trips with bags, an SUV is recommended. Specify your passenger count and luggage needs when booking.`,
     },
     {
       q: `Is car service cheaper than the Hampton Jitney or the LIRR to ${destination.name}?`,
@@ -120,17 +135,9 @@ export default async function HamptonsRoutePage({ params }: Props) {
     },
   ];
 
-  const relatedDests = [
-    'southampton',
-    'east-hampton',
-    'sag-harbor',
-    'montauk',
-    'bridgehampton',
-    'westhampton-beach',
-    'hampton-bays',
-    'amagansett',
-    'water-mill',
-  ].filter((d) => d !== route.destSlug).slice(0, 4);
+  // Link to EVERY other destination from this pickup area (not just a slice) so no route page is orphaned.
+  const relatedDests = getHamptonsDestinationSlugs().filter((d) => d !== route.destSlug);
+  const relatedOrigins = getRelatedHamptonsOrigins(route.originSlug);
 
   return (
     <>
@@ -401,14 +408,39 @@ export default async function HamptonsRoutePage({ params }: Props) {
               {relatedDests.map((dest) => (
                 <Link
                   key={dest}
-                  href={`/services/routes/${route.originSlug}-to-${dest}-car-service`}
+                  href={`/services/routes/${hamptonsRouteSlug(route.originSlug, dest)}`}
                   className="bg-brand-white border border-brand-light p-4 hover:border-brand-dark transition-colors group text-sm"
                 >
                   <span className="font-medium text-brand-black group-hover:underline">
-                    {origin.name} → {dest.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}
+                    {origin.name} → {hamptonsDestinationName(dest)}
                   </span>
                 </Link>
               ))}
+            </div>
+            {relatedOrigins.length > 0 && (
+              <>
+                <h2 className="font-serif text-2xl font-semibold text-brand-black mt-12 mb-6">
+                  Other Pickup Areas to {destination.name}
+                </h2>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {relatedOrigins.map((o) => (
+                    <Link
+                      key={o}
+                      href={`/services/routes/${hamptonsRouteSlug(o, route.destSlug)}`}
+                      className="bg-brand-white border border-brand-light p-4 hover:border-brand-dark transition-colors group text-sm"
+                    >
+                      <span className="font-medium text-brand-black group-hover:underline">
+                        {hamptonOrigins[o].name} → {destination.name}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </>
+            )}
+            <div className="mt-4">
+              <Link href="/services/areas/hamptons" className="text-sm text-brand-grey hover:text-brand-black underline">
+                All Hamptons car service routes
+              </Link>
             </div>
             <div className="mt-4">
               <Link href="/services/routes" className="text-sm text-brand-grey hover:text-brand-black underline">

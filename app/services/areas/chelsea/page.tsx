@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Chelsea NYC Black Car Service | Luxury Chauffeur',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Chelsea black car NYC — High Line & Javits Center pickups, JFK & LGA transfers, Meatpacking event nights. Flat rates, no surge, TLC-licensed. Book 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/chelsea` },
   openGraph: {
+    ...ogDefaults,
     title: 'Chelsea NYC Black Car Service | Luxury Chauffeur | Eagle Eye',
     description: 'Luxury black car service in Chelsea and Meatpacking District, NYC. High Line area pickups, Javits Center transfers, airport runs, and event nights.',
     url: `${getSiteUrl()}/services/areas/chelsea`,

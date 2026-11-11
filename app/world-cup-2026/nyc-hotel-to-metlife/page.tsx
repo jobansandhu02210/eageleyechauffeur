@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'NYC Hotel to MetLife Stadium | Chauffeur Service',
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     'NYC hotel chauffeur MetLife',
   ],
   alternates: { canonical: `${getSiteUrl()}/world-cup-2026/nyc-hotel-to-metlife` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/world-cup-2026/nyc-hotel-to-metlife` },
 };
 
 const hotels = [

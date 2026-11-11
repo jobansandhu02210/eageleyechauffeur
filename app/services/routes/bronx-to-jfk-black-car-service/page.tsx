@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Bronx to JFK Airport Car Service | Eagle Eye NYC',
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     canonical: `${getSiteUrl()}/services/routes/bronx-to-jfk-black-car-service`,
   },
   openGraph: {
+    ...ogDefaults,
     title: 'Bronx to JFK Airport Car Service | Eagle Eye',
     description: 'Flat-rate black car service from any Bronx neighborhood to JFK Airport. TLC licensed, all tolls included, no surge pricing, 24/7.',
     url: `${getSiteUrl()}/services/routes/bronx-to-jfk-black-car-service`,

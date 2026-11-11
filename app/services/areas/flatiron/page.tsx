@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Flatiron District Black Car Service NYC',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Black car in Flatiron and NoMad — MSG events, tech corporate accounts, JFK & LGA airport runs, hourly hire. Flat rates, no surge. Book Eagle Eye 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/flatiron` },
   openGraph: {
+    ...ogDefaults,
     title: 'Flatiron District Black Car Service NYC | Eagle Eye',
     description: 'Luxury black car in Flatiron, NoMad, and Union Square. MSG event transport, tech corporate accounts, JFK & LGA airport runs, and hourly hire. Flat.',
     url: `${getSiteUrl()}/services/areas/flatiron`,

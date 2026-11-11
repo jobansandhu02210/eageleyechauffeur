@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Levittown Car Service | JFK & LGA Transfers Nassau',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Levittown NY black car service — flat-rate JFK, LGA & EWR airport transfers from central Nassau County. Bethpage State Park golf runs. No surge pricing.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/levittown` },
   openGraph: {
+    ...ogDefaults,
     title: 'Levittown Car Service | JFK & LGA Transfers Nassau | Eagle Eye',
     description:
       'Levittown NY black car service — flat-rate airport transfers to JFK, LGA & EWR from central Nassau, plus Bethpage golf runs. No surge. Book Eagle Eye 24/7.',

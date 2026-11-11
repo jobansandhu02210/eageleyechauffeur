@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Huntington Car Service | JFK Transfers Suffolk County',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Huntington NY black car service — flat-rate JFK, LGA & EWR airport transfers from Suffolk County\'s North Shore. Huntington Village, Cold Spring.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/huntington` },
   openGraph: {
+    ...ogDefaults,
     title: 'Huntington Car Service | JFK Transfers Suffolk County | Eagle Eye',
     description:
       'Huntington NY black car service — flat-rate JFK, LGA & EWR airport transfers from Suffolk County\'s North Shore. No surge pricing. Book Eagle Eye 24/7.',

@@ -5,6 +5,7 @@ import { SafeFleetImage } from '@/components/SafeFleetImage';
 import { getSiteUrl } from '@/lib/site';
 import { BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164 } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     "Eagle Eye Chauffeur's NYC fleet — Cadillac, Mercedes & Lincoln sedans, Suburban, Escalade & Sprinter vans. Professional chauffeurs. Book now.",
   alternates: { canonical: `${getSiteUrl()}/fleet` },
   openGraph: {
+    ...ogDefaults,
     url: `${getSiteUrl()}/fleet`,
     title:
       'NYC Luxury Fleet | Black Cars, SUVs & Sprinter Vans | Eagle Eye',
@@ -78,12 +80,12 @@ const vehicles = [
     bestFor: 'Corporate airport transfers, solo executive travel',
   },
   {
-    name: 'Business Class SUV',
+    name: 'First Class SUV',
     subtitle: 'Chevrolet Suburban',
     category: 'SUV',
     capacity: '5–7 passengers',
     luggage: '5+ bags',
-    local: '/fleet-business-suv.png',
+    local: '/fleet-business-suv.jpg',
     fallback: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80',
     features: ['Spacious cabin', 'Premium sound', 'Rear climate', 'All-wheel drive'],
     description:
@@ -91,7 +93,7 @@ const vehicles = [
     bestFor: 'Group airport runs, family transfers, corporate groups',
   },
   {
-    name: 'Business Class SUV',
+    name: 'First Class SUV',
     subtitle: 'GMC Yukon XL',
     category: 'SUV',
     capacity: '5–7 passengers',
@@ -149,7 +151,7 @@ const vehicles = [
     capacity: '3 passengers',
     luggage: '3 bags',
     local: '/fleet-first-sedan-bmw.png',
-    fallback: 'https://images.unsplash.com/photo-1523983388277-336a66bafde1?w=800&q=80',
+    fallback: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80',
     features: ['Executive rear seating', 'Premium interior', 'Ambient lighting', 'Refreshments'],
     description:
       'The BMW 7 Series pairs commanding presence with a refined, tech-forward cabin. An equally exceptional choice for executives who value modern luxury.',
@@ -211,27 +213,15 @@ const selectionGuide = [
     ],
   },
   {
-    title: 'Small Group or Family',
-    recommendation: 'Business Class SUV',
-    vehicle: 'Chevrolet Suburban or GMC Yukon XL',
-    icon: '👨‍👩‍👧‍👦',
+    title: 'Group, Family or VIP',
+    recommendation: 'First Class SUV',
+    vehicle: 'Escalade, Suburban, Yukon XL or Navigator',
+    icon: '⭐',
     forList: [
       '3–6 passengers',
       'Large luggage loads',
       'Group airport runs',
-      'Spacious & comfortable',
-    ],
-  },
-  {
-    title: 'VIP Group Travel',
-    recommendation: 'First Class SUV',
-    vehicle: 'Cadillac Escalade or Lincoln Navigator',
-    icon: '⭐',
-    forList: [
-      'Executive presence required',
-      '3–6 passengers',
-      'High-profile arrivals',
-      'Premium SUV experience',
+      'Executive presence',
     ],
   },
   {
@@ -300,7 +290,7 @@ export default function FleetPage() {
       <section className="relative bg-brand-black text-brand-white overflow-hidden">
         <div className="relative h-[62vh] min-h-[460px] max-h-[720px] w-full">
           <Image
-            src="/fleet-hero.png"
+            src="/fleet-hero.jpg"
             alt="Eagle Eye Chauffeur's full luxury fleet — Sprinter vans, Cadillac Escalades, and Mercedes-Benz sedans lined up against the New York City skyline"
             fill
             priority

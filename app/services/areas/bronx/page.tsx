@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Bronx Car Service | NYC Airport Transfers',
   description:
     'Bronx black car service — airport transfers to JFK, LGA & EWR from all Bronx neighborhoods. Flat-rate, no surge pricing. Professional TLC-licensed.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/bronx` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/areas/bronx` },
 };
 
 const faqs = [

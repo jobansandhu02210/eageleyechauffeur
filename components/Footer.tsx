@@ -2,14 +2,20 @@ import Link from 'next/link';
 import { CONTACT_EMAIL_BOOKINGS, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_PHONE_2_DISPLAY, CONTACT_PHONE_2_E164, WHATSAPP_BOOKING_URL } from '@/lib/contact';
 
 const services = [
+  { href: '/black-car-service-nyc', label: 'Black Car Service NYC' },
   { href: '/services/chauffeur-service', label: 'Chauffeur Service' },
   { href: '/services/airport', label: 'Airport Car Service' },
+  { href: '/services/airport/jfk', label: 'JFK Airport Car Service' },
+  { href: '/services/airport/lga', label: 'LaGuardia (LGA) Car Service' },
+  { href: '/services/airport/ewr', label: 'Newark (EWR) Car Service' },
   { href: '/services/corporate', label: 'Corporate Car Service' },
   { href: '/services/hourly', label: 'Hourly Chauffeur Service' },
   { href: '/services/limousine-service', label: 'Limousine Service' },
   { href: '/services/sprinter-van-service', label: 'Sprinter Van Service' },
   { href: '/services/long-distance', label: 'Long-Distance Car Service' },
-  { href: '/services/wedding-car-service', label: 'Wedding Car Service' },
+  { href: '/services/wedding', label: 'Wedding Car Service' },
+  { href: '/services/executive-vip', label: 'Executive VIP Service' },
+  { href: '/services/corporate-roadshow', label: 'Corporate Roadshow Service' },
 ];
 
 const company = [
@@ -17,6 +23,7 @@ const company = [
   { href: '/about', label: 'About Us' },
   { href: '/contact', label: 'Contact' },
   { href: '/book', label: 'Book Now' },
+  { href: '/pricing', label: 'Pricing & Rates' },
   { href: '/world-cup-2026', label: 'MetLife Stadium' },
   { href: '/us-open-2026', label: 'US Open 2026' },
   { href: '/referrals', label: 'Refer & Earn $50' },
@@ -115,6 +122,9 @@ export default function Footer() {
             </Link>
             <Link href="/terms" className="text-brand-silver hover:text-brand-white transition-colors">
               Terms of Service
+            </Link>
+            <Link href="/site-map" className="text-brand-silver hover:text-brand-white transition-colors">
+              Site Map
             </Link>
           </div>
         </div>

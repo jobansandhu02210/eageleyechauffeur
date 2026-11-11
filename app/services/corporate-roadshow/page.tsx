@@ -8,6 +8,7 @@ import {
   WHATSAPP_BOOKING_URL,
   CONTACT_EMAIL_BOOKINGS,
 } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Corporate Roadshow Car Service NYC | Executive',
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${getSiteUrl()}/services/corporate-roadshow` },
   openGraph: {
+    ...ogDefaults,
     url: `${getSiteUrl()}/services/corporate-roadshow`,
     title: 'Corporate Roadshow Car Service NYC | Eagle Eye Chauffeur',
     description:

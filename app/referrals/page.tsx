@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, WHATSAPP_BOOKING_URL } from '@/lib/contact';
 import CopyCodeButton, { CopyCodeLarge } from '@/components/CopyCodeButton';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${getSiteUrl()}/referrals` },
   openGraph: {
+    ...ogDefaults,
     url: `${getSiteUrl()}/referrals`,
     title: 'Refer a Friend — Earn $50 | Eagle Eye Chauffeur NYC',
     description:

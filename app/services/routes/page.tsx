@@ -2,12 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { BreadcrumbJsonLd } from '@/components/JsonLd';
+import { ogDefaults } from '@/lib/og';
+import { WHATSAPP_URL } from '@/lib/contact';
 
 export const metadata: Metadata = {
   title: 'NYC Black Car Routes | Airport & City Transfers',
   description:
     'All Eagle Eye Chauffeur routes — JFK, LGA, EWR airport transfers, borough-to-borough rides, Westchester, Hamptons, Long Island. Flat rates, TLC.',
   alternates: { canonical: `${getSiteUrl()}/services/routes` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/routes` },
 };
 
 const airportRoutes = [
@@ -401,7 +404,7 @@ export default function RoutesIndexPage() {
               Book Now
             </Link>
             <Link
-              href="https://wa.me/19299196499"
+              href={WHATSAPP_URL}
               className="inline-block py-3 px-8 border border-brand-silver text-brand-white font-medium hover:border-brand-white transition-colors"
             >
               WhatsApp Us

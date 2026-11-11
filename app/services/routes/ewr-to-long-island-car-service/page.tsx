@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Newark Airport to Long Island Car Service',
   description:
     'Newark Airport (EWR) to Long Island — flat rate, all tolls included (Lincoln Tunnel), flight tracking, meet & greet. Nassau County, Suffolk County.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/ewr-to-long-island-car-service` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/routes/ewr-to-long-island-car-service` },
 };
 
 const faqs = [

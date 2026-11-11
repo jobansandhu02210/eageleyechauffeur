@@ -3,11 +3,12 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Long Island to MetLife Stadium | Car Service',
   description:
-    'Long Island to MetLife Stadium car service for games, concerts & events. Nassau and Suffolk County pickups — flat-rate, no surge. Garden City, Great Neck & more.',
+    'Long Island to MetLife Stadium car service for games, concerts & events. Nassau and Suffolk pickups — flat-rate, no surge. Garden City, Great Neck & more.',
   keywords: [
     'Long Island to MetLife Stadium',
     'Long Island MetLife car service',
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     'Great Neck to MetLife Stadium',
   ],
   alternates: { canonical: `${getSiteUrl()}/world-cup-2026/long-island-to-metlife` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/world-cup-2026/long-island-to-metlife` },
 };
 
 const faqs = [
@@ -27,7 +29,7 @@ const faqs = [
   { q: 'What is the best route from Long Island to MetLife?', a: 'There are two main paths, both crossing NYC: the Long Island Expressway (I-495) through the Queens-Midtown Tunnel and across Manhattan to the Lincoln Tunnel, or the Throgs Neck / Whitestone Bridge to the Cross Bronx Expressway and George Washington Bridge. Both are heavily trafficked; your chauffeur monitors live conditions and picks the faster crossing on the day. This cross-city complexity is exactly why a professional driver beats self-driving for this trip.' },
   { q: 'Should I drive myself from Long Island to MetLife?', a: 'We generally advise against it for big events. Beyond the cross-city drive, MetLife Stadium parking fills hours before kickoff or showtime, event parking passes must be bought in advance, and the post-event exit can take 90+ minutes to clear the lot. A pre-booked car service drops you at the gate and picks you up at a pre-arranged spot afterward — no parking, no exit crawl.' },
   { q: 'How much does car service from Long Island to MetLife cost?', a: 'It is a flat rate confirmed at booking, based on your Long Island town and the event date, with tolls included and no surge — even on World Cup Final weekend. Because it is a long cross-metro run (and longer from Suffolk or the Hamptons), enter your address on the booking page for an exact quote.' },
-  { q: 'Can a group of Long Island fans book together?', a: 'Absolutely. Our Business Class SUVs seat 5–6 and First Class SUVs seat 6–7, with Sprinter vans for larger parties of up to 14+. A group from Long Island sharing one vehicle is far more cost-effective and less stressful than everyone driving separately and hunting for parking — and one flat rate covers the whole group round trip.' },
+  { q: 'Can a group of Long Island fans book together?', a: 'Absolutely. Our First Class SUVs seat up to 6, with Sprinter vans for larger parties of up to 14+. A group from Long Island sharing one vehicle is far more cost-effective and less stressful than everyone driving separately and hunting for parking — and one flat rate covers the whole group round trip.' },
 ];
 
 const liDistances = [

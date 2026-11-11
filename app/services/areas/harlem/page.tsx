@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Harlem Black Car Service NYC | Luxury Chauffeur',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Black car in Harlem — JFK & LGA airport transfers, Apollo Theater events, Columbia University pickups. Flat rates, no surge. Book Eagle Eye 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/harlem` },
   openGraph: {
+    ...ogDefaults,
     title: 'Harlem Black Car Service NYC | Luxury Chauffeur | Eagle Eye',
     description: 'Luxury black car service in Harlem and upper Manhattan. JFK & LGA airport transfers, Apollo Theater events, Columbia University pickups, and 125th.',
     url: `${getSiteUrl()}/services/areas/harlem`,

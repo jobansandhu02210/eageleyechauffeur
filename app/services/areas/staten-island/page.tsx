@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Staten Island Car Service | JFK EWR Airport Transfers',
   description:
     'Staten Island black car service — airport transfers to JFK, LGA & EWR. Flat rates, no surge pricing. Professional chauffeur 24/7. Book Eagle Eye for.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/staten-island` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/areas/staten-island` },
 };
 
 const faqs = [

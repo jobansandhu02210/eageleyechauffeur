@@ -22,7 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'long-distance',
     'limousine-service',
     'sprinter-van-service',
-    'wedding-car-service',
   ];
 
   const pages: MetadataRoute.Sitemap = [

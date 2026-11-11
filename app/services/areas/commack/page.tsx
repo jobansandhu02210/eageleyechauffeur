@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Commack Car Service | JFK, ISP & LGA Transfers Suffolk',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Commack NY black car service — flat-rate JFK, LGA, EWR & MacArthur (ISP) airport transfers from central Long Island. Corporate & 24/7. No surge pricing.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/commack` },
   openGraph: {
+    ...ogDefaults,
     title: 'Commack Car Service | JFK, ISP & LGA Transfers | Eagle Eye',
     description:
       'Commack NY black car service — flat-rate airport transfers to JFK, LGA, EWR & MacArthur (ISP) from central Suffolk. No surge pricing. Book Eagle Eye 24/7.',

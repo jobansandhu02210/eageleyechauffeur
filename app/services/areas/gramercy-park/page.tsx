@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Gramercy Park Black Car Service NYC',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Black car in Gramercy Park and Murray Hill — residential pickups, JFK & LGA transfers, corporate travel, hourly hire. Flat rates, no surge. Book 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/gramercy-park` },
   openGraph: {
+    ...ogDefaults,
     title: 'Gramercy Park Black Car Service NYC | Eagle Eye',
     description: 'Luxury black car in Gramercy Park, Murray Hill, and Kips Bay. Residential building pickups, JFK & LGA airport transfers, corporate travel, and hourly.',
     url: `${getSiteUrl()}/services/areas/gramercy-park`,

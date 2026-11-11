@@ -390,12 +390,82 @@ export function parseHamptonsSlug(slug: string): HamptonsRouteData | null {
   return null;
 }
 
+/**
+ * High-value Hamptons origins we keep indexable (airports = real traveler intent,
+ * plus the top Manhattan/Brooklyn origins). Every other origin still PARSES — so its
+ * old URL 308-redirects to the Hamptons hub instead of 404ing — but is no longer
+ * generated, listed in the sitemap, or internally linked. This removes ~180
+ * near-duplicate template pages Google was leaving "Crawled – currently not indexed".
+ * To bring an origin back, just add its slug to this set.
+ */
+export const KEPT_HAMPTONS_ORIGIN_SLUGS = new Set<string>([
+  'jfk-airport',
+  'lga-airport',
+  'newark-airport',
+  'midtown-manhattan',
+  'upper-east-side',
+  'brooklyn-heights',
+]);
+
+export function isKeptHamptonsOrigin(originSlug: string): boolean {
+  return KEPT_HAMPTONS_ORIGIN_SLUGS.has(originSlug);
+}
+
 export function getAllHamptonsRouteSlugs(): string[] {
   const slugs: string[] = [];
   for (const originSlug of Object.keys(hamptonOrigins)) {
+    if (!KEPT_HAMPTONS_ORIGIN_SLUGS.has(originSlug)) continue;
     for (const destSlug of Object.keys(hamptonDestinations)) {
       slugs.push(`${originSlug}-to-${destSlug}-car-service`);
     }
   }
   return slugs;
+}
+
+/** Human-readable label for a destination/origin slug (e.g. 'westhampton-beach' → 'Westhampton Beach'). */
+export function hamptonsDestinationName(slug: string): string {
+  return hamptonDestinations[slug]?.name ?? slug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
+
+export function getHamptonsDestinationSlugs(): string[] {
+  return Object.keys(hamptonDestinations);
+}
+
+/** Route page slug for an origin → destination pair. */
+export function hamptonsRouteSlug(originSlug: string, destSlug: string): string {
+  return `${originSlug}-to-${destSlug}-car-service`;
+}
+
+/**
+ * Other pickup areas to link to from an origin→destination page: same-borough
+ * origins first, then the rest, so every route page receives plenty of internal
+ * links from its siblings (prevents orphaned programmatic pages).
+ */
+export function getRelatedHamptonsOrigins(originSlug: string, limit = 8): string[] {
+  const borough = hamptonOrigins[originSlug]?.borough;
+  // Only link to other KEPT origins, so route pages never link to a removed/redirecting page.
+  const others = Object.keys(hamptonOrigins).filter(
+    (o) => o !== originSlug && KEPT_HAMPTONS_ORIGIN_SLUGS.has(o),
+  );
+  const same = others.filter((o) => hamptonOrigins[o].borough === borough);
+  const rest = others.filter((o) => hamptonOrigins[o].borough !== borough);
+  return [...same, ...rest].slice(0, limit);
+}
+
+/** SEO-safe <title>/meta description for a Hamptons route (kept under ~65 / ~158 chars). */
+export function buildHamptonsRouteMeta(route: HamptonsRouteData): { title: string; description: string } {
+  const o = route.origin.name;
+  const d = route.destination.name;
+  const titleOptions = [
+    `${o} to ${d} Car Service | Hamptons Transfer | Eagle Eye`,
+    `${o} to ${d} Car Service | Eagle Eye`,
+  ];
+  const title = titleOptions.find((t) => t.length <= 65) ?? titleOptions[1];
+  const descOptions = [
+    `${o} to ${d} car service — flat-rate Hamptons chauffeur, door-to-door pickup, no surge. Drive time ${route.driveTimeLabel}. Book Eagle Eye.`,
+    `${o} to ${d} car service — flat-rate chauffeur, door-to-door, no surge. Drive time ${route.driveTimeLabel}. Book Eagle Eye.`,
+    `${o} to ${d} car service — flat-rate chauffeur, no surge. ${route.driveTimeLabel} drive. Book Eagle Eye.`,
+  ];
+  const description = descOptions.find((t) => t.length <= 158) ?? descOptions[descOptions.length - 1];
+  return { title, description };
 }

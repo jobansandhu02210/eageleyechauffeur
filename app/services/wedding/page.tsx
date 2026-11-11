@@ -8,6 +8,7 @@ import {
   WHATSAPP_BOOKING_URL,
   CONTACT_EMAIL_BOOKINGS,
 } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Wedding Car Service NYC | Luxury Bridal Chauffeur',
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${getSiteUrl()}/services/wedding` },
   openGraph: {
+    ...ogDefaults,
     url: `${getSiteUrl()}/services/wedding`,
     title: 'Wedding Car Service NYC | Luxury Bridal Chauffeur | Eagle Eye',
     description:
@@ -101,7 +103,7 @@ const faqs = [
   },
   {
     q: 'Can you handle transportation for the full bridal party?',
-    a: 'Yes. We coordinate fleets of multiple vehicles for bridal parties of any size. Business Class SUVs seat 5–6 passengers with luggage. First Class SUVs seat 6–7. For larger parties, we assign multiple matched vehicles with coordinated timing.',
+    a: 'Yes. We coordinate fleets of multiple vehicles for bridal parties of any size. First Class SUVs seat up to 6 passengers with luggage, and Sprinter vans seat up to 14. For larger parties, we assign multiple matched vehicles with coordinated timing.',
   },
   {
     q: 'Do you serve wedding venues outside Manhattan?',
@@ -113,7 +115,7 @@ const faqs = [
   },
   {
     q: 'What vehicles do you use for wedding service?',
-    a: 'We offer Business Class sedans (Lincoln Continental, Cadillac CT6), Business Class SUVs, and First Class SUVs (Cadillac Escalade, Lincoln Navigator). All vehicles are late-model, immaculate, and presented specifically for wedding-day service.',
+    a: 'We offer Business Class sedans (Lincoln Continental, Cadillac CT6) and First Class SUVs (Cadillac Escalade, Chevrolet Suburban, GMC Yukon XL, Lincoln Navigator). All vehicles are late-model, immaculate, and presented specifically for wedding-day service.',
   },
   {
     q: 'Do you offer hourly hire for the full wedding day?',

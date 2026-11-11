@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Midtown Manhattan Black Car Service',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Corporate black car Midtown Manhattan — flat-rate airport transfers, hourly roadshows, Penn Station pickups, Times Square events. TLC-licensed. Book 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/midtown-manhattan` },
   openGraph: {
+    ...ogDefaults,
     title: 'Midtown Manhattan Black Car Service | Eagle Eye',
     description: 'Corporate car service in Midtown Manhattan. Flat-rate airport transfers, hourly hire for roadshows, Penn Station pickups, and Times Square event.',
     url: `${getSiteUrl()}/services/areas/midtown-manhattan`,

@@ -27,7 +27,7 @@ export function GtagLeadEvents() {
         });
         return;
       }
-      if (href.includes('wa.me')) {
+      if (href.includes('wa.me') || href.includes('api.whatsapp.com/send')) {
         window.gtag('event', 'whatsapp_click', { event_category: 'lead' });
         return;
       }

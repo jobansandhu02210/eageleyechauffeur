@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Queens to JFK Car Service | Airport Transfer',
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     canonical: `${getSiteUrl()}/services/routes/queens-to-jfk-black-car-service`,
   },
   openGraph: {
+    ...ogDefaults,
     title: 'Queens to JFK Car Service | Eagle Eye',
     description: 'Flat-rate black car service from any Queens neighborhood to JFK Airport. No surge pricing — ever. TLC licensed, 24/7.',
     url: `${getSiteUrl()}/services/routes/queens-to-jfk-black-car-service`,

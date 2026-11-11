@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { blogPosts } from '@/lib/blog-data';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Sitemap | Eagle Eye Chauffeur NYC',
   description: 'Full sitemap for Eagle Eye Chauffeur — NYC black car service, airport transfers, service areas, routes, and blog.',
   alternates: { canonical: `${getSiteUrl()}/site-map` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/site-map` },
   robots: { index: true, follow: true },
 };
 

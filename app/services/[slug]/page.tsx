@@ -6,6 +6,7 @@ import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd'
 import { getSiteUrl } from '@/lib/site';
 import { siteKeywords } from '@/lib/seo';
 import { WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 type ServiceEntry = {
   title: string;
@@ -40,7 +41,7 @@ const services: Record<string, ServiceEntry> = {
       'borough to borough car service',
       'direct car service NYC',
     ],
-    image: '/service-point-to-point.png',
+    image: '/service-point-to-point.jpg',
     heroSubtitle: 'Direct, door-to-door luxury transportation from any pickup to any destination — across Manhattan, all five boroughs, Long Island, New Jersey, Connecticut, and beyond. Flat rate, confirmed at booking.',
     includes: [
       'Door-to-door pickup at your exact address — hotel lobby, building entrance, or co-op',
@@ -105,7 +106,7 @@ const services: Record<string, ServiceEntry> = {
       'roadshow chauffeur NYC',
       'hourly car service New York City',
     ],
-    image: '/service-hourly.png',
+    image: '/service-hourly.jpg',
     heroSubtitle: 'Your driver — your schedule. Hire a professional chauffeur by the hour for back-to-back meetings, client tours, roadshows, events, or a full day across New York City. Your driver stays with you the entire booking.',
     includes: [
       'Dedicated chauffeur for the full duration of your booking',
@@ -170,7 +171,7 @@ const services: Record<string, ServiceEntry> = {
       'NYC airport meet and greet',
       'private airport transfer New York',
     ],
-    image: '/service-airport.png',
+    image: '/service-airport.jpg',
     heroSubtitle: 'Professional black car service to and from all New York City airports — JFK, LGA, EWR, and HPN. Real-time flight tracking, meet-and-greet at arrivals, flat rates with no surge pricing. Confirmed driver the night before.',
     includes: [
       'Meet-and-greet at arrivals — chauffeur with name sign at your terminal',
@@ -370,7 +371,7 @@ const services: Record<string, ServiceEntry> = {
       'private chauffeur nyc',
       'chauffeur service near me nyc',
     ],
-    image: '/service-point-to-point.png',
+    image: '/service-point-to-point.jpg',
     heroSubtitle: 'A professional, uniformed chauffeur — at your door, on time, every time. Eagle Eye delivers the gold standard of chauffeur service across New York City and the entire tri-state area.',
     includes: [
       'TLC-licensed, uniformed professional chauffeur',
@@ -404,7 +405,7 @@ const services: Record<string, ServiceEntry> = {
       },
       {
         q: 'What vehicles are available for chauffeur service?',
-        a: 'We offer Business Class Sedans (Cadillac CT6, Mercedes E-Class), Business Class SUVs (Chevrolet Suburban, GMC Yukon XL), First Class Sedans (Mercedes S-Class, BMW 7 Series), and First Class SUVs (Cadillac Escalade, Lincoln Navigator).',
+        a: 'We offer Business Class Sedans (Cadillac CT6, Mercedes E-Class), First Class SUVs (Cadillac Escalade, Chevrolet Suburban, GMC Yukon XL, Lincoln Navigator), and First Class Sedans (Mercedes S-Class, BMW 7 Series).',
       },
       {
         q: 'How far in advance should I book a chauffeur?',
@@ -436,7 +437,7 @@ const services: Record<string, ServiceEntry> = {
       'nyc to washington dc car service',
       'luxury out of state car service nyc',
     ],
-    image: '/service-long-distance.png',
+    image: '/service-long-distance.jpg',
     heroSubtitle: 'Comfortable, flat-rate long-distance black car transfers from New York City to the Hamptons, Connecticut, New Jersey, Philadelphia, and beyond — no surprise fees, no surge pricing.',
     includes: [
       'Flat-rate pricing confirmed at booking — no surprises at drop-off',
@@ -502,7 +503,7 @@ const services: Record<string, ServiceEntry> = {
       'nyc limo service near me',
       'limousine company new york',
     ],
-    image: '/service-limousine.png',
+    image: '/service-limousine.jpg',
     heroSubtitle: 'New York City\'s premier limousine service — luxury vehicles, professional chauffeurs, and seamless service for every occasion. From corporate events to galas, airport transfers to VIP nights out.',
     includes: [
       'TLC-licensed professional chauffeur — uniformed and discreet',
@@ -544,7 +545,7 @@ const services: Record<string, ServiceEntry> = {
       },
     ],
     relatedLinks: [
-      { label: 'Wedding Car Service', href: '/services/wedding-car-service', sub: 'Luxury bridal transportation' },
+      { label: 'Wedding Car Service', href: '/services/wedding', sub: 'Luxury bridal transportation' },
       { label: 'Airport Car Service', href: '/services/airport', sub: 'JFK, LGA, EWR & HPN' },
       { label: 'Hourly Chauffeur Service', href: '/services/hourly', sub: 'Book by the hour' },
     ],
@@ -568,7 +569,7 @@ const services: Record<string, ServiceEntry> = {
       'corporate shuttle service nyc',
       'group airport transfer nyc',
     ],
-    image: '/service-sprinter-van.png',
+    image: '/service-sprinter-van.jpg',
     heroSubtitle: 'Mercedes-Benz Sprinter van service for groups of up to 14 passengers — corporate shuttles, airport group transfers, conference transportation, and event coordination across NYC and the tri-state area.',
     includes: [
       'Mercedes-Benz Sprinter Van — luxury-appointed, climate controlled',
@@ -634,7 +635,7 @@ const services: Record<string, ServiceEntry> = {
       'wedding black car service nyc',
       'bridal party transportation nyc',
     ],
-    image: '/service-point-to-point.png',
+    image: '/service-point-to-point.jpg',
     heroSubtitle: 'Arrive at your wedding in understated elegance. Eagle Eye Chauffeur provides luxury wedding car service across New York City — professional chauffeurs, pristine vehicles, and flawless coordination for your most important day.',
     includes: [
       'Uniformed, professional chauffeur — discreet and punctual',
@@ -702,6 +703,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     keywords: [...siteKeywords, ...s.keywords],
     alternates: { canonical: path },
     openGraph: {
+      ...ogDefaults,
       url: path,
       title: s.seoTitle,
       description: s.metaDescription,

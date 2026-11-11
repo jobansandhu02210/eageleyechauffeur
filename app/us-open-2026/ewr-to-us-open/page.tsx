@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
+import UsOpenRelatedRoutes from '@/components/UsOpenRelatedRoutes';
 
 export const metadata: Metadata = {
   title: 'Newark (EWR) to US Open | Airport Car Service',
@@ -17,6 +19,7 @@ export const metadata: Metadata = {
     'EWR airport to US Open chauffeur',
   ],
   alternates: { canonical: `${getSiteUrl()}/us-open-2026/ewr-to-us-open` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/us-open-2026/ewr-to-us-open` },
 };
 
 const faqs = [
@@ -89,6 +92,8 @@ export default function EWRToUSOpenPage() {
           </div>
         </div>
       </section>
+
+      <UsOpenRelatedRoutes current="ewr-to-us-open" />
 
       <section className="bg-brand-black text-white py-12">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

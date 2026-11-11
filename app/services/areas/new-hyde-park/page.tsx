@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164 } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'New Hyde Park Car Service | JFK Airport Transfers NYC',
   description:
     'New Hyde Park black car service — flat-rate JFK, LGA & EWR airport transfers from central Nassau County. Locally based chauffeur company. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/new-hyde-park` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/areas/new-hyde-park` },
 };
 
 const faqs = [

@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Brooklyn to Manhattan Car Service | Black Car NYC',
   description:
     'Brooklyn to Manhattan car service — flat rates, professional TLC-licensed chauffeur, door-to-door. No surge pricing. All Brooklyn neighborhoods.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/brooklyn-to-manhattan-black-car-service` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/routes/brooklyn-to-manhattan-black-car-service` },
 };
 
 const faqs = [

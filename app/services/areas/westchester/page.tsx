@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Westchester Car Service | NYC Airport Transfers',
   description:
     'Westchester black car service — airport transfers to JFK, LGA & EWR from White Plains, Scarsdale, Yonkers, New Rochelle, Tarrytown, Bronxville. Flat.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/westchester` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/areas/westchester` },
 };
 
 const faqs = [

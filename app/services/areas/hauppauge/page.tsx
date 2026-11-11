@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Hauppauge Car Service | Corporate, JFK & ISP Transfers',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Hauppauge NY black car service — flat-rate JFK, LGA, EWR & MacArthur (ISP) transfers and corporate accounts for the Hauppauge Industrial Park. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/hauppauge` },
   openGraph: {
+    ...ogDefaults,
     title: 'Hauppauge Car Service | Corporate, JFK & ISP Transfers | Eagle Eye',
     description:
       'Hauppauge NY black car service — flat-rate airport transfers and corporate accounts for the Hauppauge Industrial Park and central Suffolk. No surge. Book 24/7.',

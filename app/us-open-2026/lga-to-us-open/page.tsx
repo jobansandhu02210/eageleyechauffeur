@@ -3,11 +3,13 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
+import UsOpenRelatedRoutes from '@/components/UsOpenRelatedRoutes';
 
 export const metadata: Metadata = {
   title: 'LaGuardia (LGA) to US Open | Closest Airport Car Service',
   description:
-    'LaGuardia Airport to US Open car service — the closest airport to the Billie Jean King National Tennis Center. ~15–20 minutes, meet & greet, flat-rate, no surge.',
+    'LaGuardia Airport to US Open car service — closest airport to the Billie Jean King Tennis Center. ~15–20 minutes, meet & greet, flat-rate, no surge.',
   keywords: [
     'LGA to US Open',
     'LaGuardia to US Open tennis',
@@ -17,6 +19,7 @@ export const metadata: Metadata = {
     'LaGuardia to Flushing Meadows car service',
   ],
   alternates: { canonical: `${getSiteUrl()}/us-open-2026/lga-to-us-open` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/us-open-2026/lga-to-us-open` },
 };
 
 const faqs = [
@@ -89,6 +92,8 @@ export default function LGAToUSOpenPage() {
           </div>
         </div>
       </section>
+
+      <UsOpenRelatedRoutes current="lga-to-us-open" />
 
       <section className="bg-brand-black text-white py-12">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

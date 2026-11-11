@@ -9,6 +9,7 @@ import {
   CONTACT_EMAIL_BOOKINGS,
   WHATSAPP_BOOKING_URL,
 } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     'Eagle Eye Chauffeur — NYC\'s TLC-licensed black car service. JFK, LGA, EWR & HPN airport transfers, all 5 boroughs. Professional chauffeurs, flat rates, 24/7.',
   alternates: { canonical: `${getSiteUrl()}/about` },
   openGraph: {
+    ...ogDefaults,
     url: `${getSiteUrl()}/about`,
     title: 'About Eagle Eye Chauffeur | TLC Licensed NYC Luxury Car Service',
     description:

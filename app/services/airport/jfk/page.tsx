@@ -8,12 +8,14 @@ import {
   CONTACT_PHONE_E164,
   CONTACT_EMAIL_BOOKINGS,
 } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'JFK Car Service NYC | Black Car Airport Transfers',
   description:
     'JFK car service NYC — flat-rate black car airport transfers, meet & greet all terminals, real-time flight tracking. No surge pricing, ever.',
   alternates: { canonical: `${getSiteUrl()}/services/airport/jfk` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/airport/jfk` },
 };
 
 const jfkFaqs = [

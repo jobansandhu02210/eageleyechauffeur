@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Lower Manhattan Black Car Service NYC',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Downtown NYC black car — City Hall, finance accounts, JFK & EWR transfers, Lower Manhattan coverage. Flat rates, no surge. Book Eagle Eye 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/lower-manhattan` },
   openGraph: {
+    ...ogDefaults,
     title: 'Lower Manhattan Black Car Service NYC | Eagle Eye',
     description: 'Downtown NYC black car service. City Hall and court area pickups, finance corporate accounts, early-morning JFK and EWR transfers, and full Lower.',
     url: `${getSiteUrl()}/services/areas/lower-manhattan`,

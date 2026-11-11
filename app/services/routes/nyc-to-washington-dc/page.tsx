@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'NYC to Washington DC Car Service | Private Chauffeur',
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     canonical: `${getSiteUrl()}/services/routes/nyc-to-washington-dc`,
   },
   openGraph: {
+    ...ogDefaults,
     title: 'NYC to Washington DC Car Service | Eagle Eye',
     description: 'Flat-rate private chauffeur from NYC to Washington DC. All tolls included, no surge pricing, door-to-door. 24/7.',
     url: `${getSiteUrl()}/services/routes/nyc-to-washington-dc`,

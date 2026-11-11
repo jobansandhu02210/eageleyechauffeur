@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
+import UsOpenRelatedRoutes from '@/components/UsOpenRelatedRoutes';
 
 export const metadata: Metadata = {
   title: 'Long Island to US Open | Car Service to Flushing Meadows',
@@ -18,6 +20,7 @@ export const metadata: Metadata = {
     'Great Neck to US Open tennis',
   ],
   alternates: { canonical: `${getSiteUrl()}/us-open-2026/long-island-to-us-open` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/us-open-2026/long-island-to-us-open` },
 };
 
 const faqs = [
@@ -25,7 +28,7 @@ const faqs = [
   { q: 'Is there a direct car service from Nassau County to the US Open?', a: 'Yes. Eagle Eye Chauffeur picks up from any Nassau County address — Garden City, Great Neck, Manhasset, Mineola, New Hyde Park, Port Washington, Roslyn, Valley Stream, and everywhere in between — and takes you directly to the Billie Jean King National Tennis Center.' },
   { q: 'What about Suffolk County pickups?', a: 'Yes. We serve all of Suffolk County including Huntington, Babylon, Smithtown, and Hauppauge. Longer drives than Nassau, but the same flat-rate, no-surge pricing applies.' },
   { q: 'Should I drive myself from Long Island to the US Open?', a: 'We generally advise against it. USTA parking fills early and is expensive, and the post-session exit — especially after a night session — can take an hour or more. A pre-booked car service drops you near the gate and picks you up at a pre-arranged spot afterward, skipping the lot entirely.' },
-  { q: 'Can a group of Long Island fans book together?', a: 'Absolutely. Our Business Class SUVs seat 5–6 and First Class SUVs seat 6–7, with Sprinter vans for larger parties. A group from Long Island sharing one vehicle is cost-effective and stress-free compared to everyone driving and parking separately.' },
+  { q: 'Can a group of Long Island fans book together?', a: 'Absolutely. Our First Class SUVs seat up to 6, with Sprinter vans for larger parties. A group from Long Island sharing one vehicle is cost-effective and stress-free compared to everyone driving and parking separately.' },
 ];
 
 const liAreas = [
@@ -86,6 +89,8 @@ export default function LongIslandToUSOpenPage() {
           </div>
         </div>
       </section>
+
+      <UsOpenRelatedRoutes current="long-island-to-us-open" />
 
       <section className="bg-brand-black text-white py-12">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

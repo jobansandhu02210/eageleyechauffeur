@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Rockville Centre Car Service | JFK & LGA Transfers Nassau',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Rockville Centre (RVC) NY black car service — flat-rate JFK, LGA & EWR airport transfers from the South Shore. Downtown, Mercy Hospital & LIRR. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/rockville-centre` },
   openGraph: {
+    ...ogDefaults,
     title: 'Rockville Centre Car Service | JFK & LGA Transfers | Eagle Eye',
     description:
       'Rockville Centre (RVC) NY black car service — flat-rate airport transfers plus downtown, hospital, and LIRR connections on the South Shore. No surge. Book 24/7.',

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     'Executive VIP chauffeur service NYC — discreet black car for C-suite executives, celebrities & private clients. NDA available. 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/executive-vip` },
   openGraph: {
+    ...ogDefaults,
     url: `${getSiteUrl()}/services/executive-vip`,
     title: 'Executive VIP Car Service NYC | Private Chauffeur | Eagle Eye',
     description:

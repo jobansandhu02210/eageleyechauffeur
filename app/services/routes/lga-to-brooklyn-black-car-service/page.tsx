@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'LGA to Brooklyn Car Service | LaGuardia Car',
   description:
     'LaGuardia to Brooklyn car service — flat rates, real-time flight tracking, meet & greet at arrivals. Professional TLC-licensed chauffeur, no surge.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/lga-to-brooklyn-black-car-service` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/routes/lga-to-brooklyn-black-car-service` },
 };
 
 const faqs = [

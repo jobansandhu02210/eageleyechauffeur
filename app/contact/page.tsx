@@ -11,6 +11,7 @@ import {
   CONTACT_PHONE_2_E164,
   WHATSAPP_BOOKING_URL,
 } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     'Contact Eagle Eye Chauffeur for NYC black car & airport transfers. Call, WhatsApp, or email 24/7 for JFK, LGA, EWR quotes. Flat rates, fast response.',
   alternates: { canonical: `${getSiteUrl()}/contact` },
   openGraph: {
+    ...ogDefaults,
     url: `${getSiteUrl()}/contact`,
     title: 'Contact Eagle Eye Chauffeur | NYC Car Service',
     description:

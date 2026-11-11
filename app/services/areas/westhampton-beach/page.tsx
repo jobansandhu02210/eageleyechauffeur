@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Westhampton Beach Car Service | NYC & Hamptons Transfers',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Westhampton Beach NY black car service — flat-rate NYC, JFK & Gabreski (FOK) transfers to the westernmost Hamptons village. Dune Road beaches. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/westhampton-beach` },
   openGraph: {
+    ...ogDefaults,
     title: 'Westhampton Beach Car Service | NYC & Hamptons Transfers | Eagle Eye',
     description:
       'Westhampton Beach NY black car service — flat-rate NYC and airport transfers to the Hamptons’ westernmost village, plus Gabreski jet and Dune Road runs. Book 24/7.',

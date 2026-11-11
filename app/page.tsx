@@ -7,6 +7,7 @@ import { getSiteUrl } from '@/lib/site';
 import { siteKeywords } from '@/lib/seo';
 import { FaqJsonLd, SpeakableJsonLd } from '@/components/JsonLd';
 import AnimatedHeadline from '@/components/AnimatedHeadline';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
   keywords: siteKeywords,
   alternates: { canonical: getSiteUrl() },
   openGraph: {
+    ...ogDefaults,
     url: getSiteUrl(),
     title: 'NYC Black Car Service | JFK LGA EWR Airport Transfers | Eagle Eye',
     description:
@@ -45,22 +47,11 @@ const fleet = [
     fallback: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80',
   },
   {
-    title: 'Luxury Black SUV',
-    badge: 'Business Class SUV',
-    capacity: 'Up to 5 passengers',
-    luggage: '4–5 bags',
-    desc: 'Full-size luxury SUV for groups, families, and executives who need extra space without compromising on comfort.',
-    driver: 'TLC Licensed · Uniformed · Background Checked',
-    alt: 'Luxury black SUV chauffeur service NYC',
-    local: '/fleet-business-suv.png',
-    fallback: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80',
-  },
-  {
     title: 'First Class SUV',
     badge: 'Premium SUV',
     capacity: 'Up to 6 passengers',
     luggage: '5–6 bags',
-    desc: 'Top-tier SUV with premium leather, extended legroom, and maximum luggage capacity. The choice for VIP clients and roadshows.',
+    desc: 'Full-size luxury SUV — Escalade, Suburban, Yukon XL or Navigator — with premium leather, extended legroom, and maximum luggage capacity. The choice for groups, families, VIP clients and roadshows.',
     driver: 'TLC Licensed · Executive Chauffeur · NDA Available',
     alt: 'First class premium SUV chauffeur service New York City',
     local: '/fleet-first-suv.png',
@@ -123,7 +114,7 @@ const faqs = [
   },
   {
     q: 'What vehicles are available for large groups?',
-    a: 'Our Business Class and First Class SUVs accommodate up to 6 passengers with luggage. For larger groups or multi-vehicle events, contact us for a custom quote and coordination plan.',
+    a: 'Our First Class SUVs accommodate up to 6 passengers with luggage, and our Sprinter vans seat up to 14. For larger groups or multi-vehicle events, contact us for a custom quote and coordination plan.',
   },
   {
     q: 'What is the difference between a black car service and a chauffeur service?',
@@ -296,7 +287,7 @@ export default function HomePage() {
               {
                 title: 'Wedding Car Service',
                 desc: 'Arrive in style on your most important day. Weddings, proms, anniversaries, and milestone celebrations with coordinated luxury vehicle logistics.',
-                href: '/services/wedding-car-service',
+                href: '/services/wedding',
                 icon: (
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />

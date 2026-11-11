@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'JFK to MetLife Stadium | World Cup 2026 Car Service',
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${getSiteUrl()}/world-cup-2026/jfk-to-metlife` },
   openGraph: {
+    ...ogDefaults,
     url: `${getSiteUrl()}/world-cup-2026/jfk-to-metlife`,
     title: 'JFK to MetLife Stadium | World Cup 2026 Car Service | Eagle Eye',
     description:

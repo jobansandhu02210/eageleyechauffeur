@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${getSiteUrl()}/us-open-2026` },
   openGraph: {
+    ...ogDefaults,
     url: `${getSiteUrl()}/us-open-2026`,
     title: 'US Open Car Service 2026 | Eagle Eye Chauffeur',
     description:
@@ -117,7 +119,7 @@ const faqs = [
   },
   {
     q: 'Can you handle groups, suite holders, or corporate hospitality?',
-    a: 'Yes. Our Business Class SUVs seat 5–6 and First Class SUVs seat 6–7; Sprinter vans handle larger groups. Ideal for suite holders, corporate hospitality guests, and client entertainment. Contact us to plan multi-vehicle group transport.',
+    a: 'Yes. Our First Class SUVs seat up to 6, and Sprinter vans handle larger groups. Ideal for suite holders, corporate hospitality guests, and client entertainment. Contact us to plan multi-vehicle group transport.',
   },
 ];
 

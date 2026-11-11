@@ -7,6 +7,7 @@ import {
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_E164,
 } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Black Car Service NYC | Luxury Chauffeur & Transfers',
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     'NYC black car service — flat-rate luxury sedans and SUVs for airport transfers, corporate travel, and point-to-point rides. Professional.',
   alternates: { canonical: `${getSiteUrl()}/black-car-service-nyc` },
   openGraph: {
+    ...ogDefaults,
     url: `${getSiteUrl()}/black-car-service-nyc`,
     title: 'Black Car Service NYC | Luxury Chauffeur & Transfers | Eagle Eye',
     description:

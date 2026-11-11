@@ -1,7 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
+import { loadStripe } from '@stripe/stripe-js';
+import {
+  Elements,
+  PaymentElement,
+  useStripe,
+  useElements,
+} from '@stripe/react-stripe-js';
 import { GooglePlacesAutocomplete } from '@/components/GooglePlacesAutocomplete';
 import { PromoCodeField } from '@/components/PromoCodeField';
 import {
@@ -11,7 +18,7 @@ import {
 } from '@/lib/contact';
 
 type ServiceType = 'point-to-point' | 'hourly' | 'airport';
-type VehicleType = 'business-sedan' | 'business-suv' | 'first-suv' | 'first-sedan';
+type VehicleType = 'business-sedan' | 'first-suv' | 'first-sedan' | 'sprinter';
 
 const SERVICE_LABELS: Record<ServiceType, string> = {
   'point-to-point': 'Point-to-Point',
@@ -20,18 +27,25 @@ const SERVICE_LABELS: Record<ServiceType, string> = {
 };
 
 const VEHICLE_LABELS: Record<VehicleType, string> = {
-  'business-sedan': 'Business Class Sedan',
-  'business-suv': 'Business Class SUV',
+  'business-sedan': 'Executive Sedan',
   'first-suv': 'First Class SUV',
   'first-sedan': 'First Class Sedan',
+  'sprinter': 'Sprinter Van',
 };
 
 const VEHICLE_META: Record<VehicleType, { image: string; passengers: number; luggage: number; description: string; hourlyRate: number }> = {
   'business-sedan': { image: '/fleet-business-sedan.png', passengers: 3, luggage: 3, description: 'Perfect for solo & executive travel', hourlyRate: 110 },
-  'business-suv':   { image: '/fleet-business-suv.png',  passengers: 5, luggage: 5, description: 'Extra room for groups & luggage',    hourlyRate: 120 },
-  'first-suv':      { image: '/fleet-first-suv.png',     passengers: 6, luggage: 6, description: 'Top-tier luxury for VIP travel',      hourlyRate: 130 },
-  'first-sedan':    { image: '/fleet-first-sedan.png',   passengers: 3, luggage: 3, description: 'Premium comfort with elegant style',  hourlyRate: 210 },
+  'first-suv':      { image: '/fleet-first-suv.png',     passengers: 6, luggage: 6, description: 'Room for groups, luggage & VIP travel', hourlyRate: 130 },
+  'first-sedan':    { image: '/fleet-first-sedan.png',   passengers: 3, luggage: 3, description: 'Premium comfort with elegant style',  hourlyRate: 180 },
+  'sprinter':       { image: '/fleet-sprinter-executive.png', passengers: 14, luggage: 14, description: 'Group & event travel — choose your Sprinter', hourlyRate: 200 },
 };
+
+// Sprinter sub-options — same ride price, different cabin. Shown when "Sprinter Van" is picked.
+const SPRINTER_MODELS: { id: string; name: string; image: string; capacity: string; description: string }[] = [
+  { id: 'Executive Sprinter', name: 'Executive Sprinter', image: '/fleet-sprinter-executive.png', capacity: 'Up to 14 passengers', description: 'Forward-facing seating with generous luggage room — corporate groups, shuttles & roadshows.' },
+  { id: 'Limo Sprinter',      name: 'Limo Sprinter',      image: '/fleet-sprinter-limo.png',      capacity: 'Up to 18 passengers', description: 'Limo-style lounge with bar seating — nights out, bachelor/bachelorette parties & celebrations.' },
+  { id: 'Jet Sprinter',       name: 'Jet Sprinter',       image: '/fleet-sprinter-jet.png',       capacity: 'Up to 13 passengers', description: 'Private-jet-inspired lounge cabin — VIP travel, celebrity clients & special occasions.' },
+];
 
 const AIRPORTS = ['JFK - John F. Kennedy', 'LGA - LaGuardia', 'EWR - Newark Liberty', 'HPN - Westchester County'];
 
@@ -49,6 +63,81 @@ const STEPS = [
   'Confirm',
 ];
 
+const stripePromise = typeof window !== 'undefined' && process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+  ? loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
+  : null;
+
+function BookingPaymentForm({
+  clientSecret,
+  bookingId,
+  bookingPayload,
+  onSuccess,
+}: {
+  clientSecret: string;
+  bookingId: string | null;
+  bookingPayload: Record<string, unknown>;
+  onSuccess: () => void;
+}) {
+  const stripe = useStripe();
+  const elements = useElements();
+  const [paying, setPaying] = useState(false);
+  const [payError, setPayError] = useState<string | null>(null);
+
+  const handlePay = useCallback(async () => {
+    if (!stripe || !elements) return;
+    setPaying(true);
+    setPayError(null);
+    // Card-on-file: save the card via SetupIntent (no charge now).
+    const { error, setupIntent } = await stripe.confirmSetup({
+      elements,
+      redirect: 'if_required',
+    });
+    if (error) {
+      setPayError(error.message ?? 'Could not save your card. Please try again.');
+      setPaying(false);
+      return;
+    }
+    if (setupIntent?.status === 'succeeded') {
+      try {
+        await fetch('/api/booking/payment-complete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ setupIntentId: setupIntent.id, bookingId, ...bookingPayload }),
+        });
+      } catch {
+        // non-fatal — card already saved
+      }
+      onSuccess();
+    } else {
+      setPayError('Could not save your card. Please try again.');
+      setPaying(false);
+    }
+  }, [stripe, elements, bookingId, bookingPayload, onSuccess]);
+
+  return (
+    <div className="space-y-6">
+      <p className="text-sm text-brand-grey">
+        Enter your card to confirm your booking. <strong className="text-brand-black">You won&apos;t be charged now</strong> — we charge the final fare after your trip is complete.
+      </p>
+      <PaymentElement options={{ layout: 'tabs' }} />
+      <p className="text-xs text-brand-silver">
+        Want to use a different card? Tap the <span aria-hidden="true">•••</span> menu on the saved card and choose “Use a different card,” or enter new card details above.
+      </p>
+      {payError && (
+        <p className="text-sm text-red-600" role="alert">{payError}</p>
+      )}
+      <button
+        type="button"
+        onClick={handlePay}
+        disabled={paying || !stripe || !elements}
+        className="w-full py-3 px-8 bg-brand-black text-brand-white font-medium hover:bg-brand-charcoal transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {paying ? 'Confirming…' : 'Save card & confirm booking'}
+      </button>
+    </div>
+  );
+}
+
 export default function BookPage() {
   const [step, setStep] = useState(1);
   const [service, setService] = useState<ServiceType>('point-to-point');
@@ -63,6 +152,9 @@ export default function BookPage() {
   const minDateStr = minPickupDate.toLocaleDateString('en-CA'); // YYYY-MM-DD in local time
   const minTimeStr = minPickupDate.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); // HH:MM local
   const [vehicle, setVehicle] = useState<VehicleType | null>(null);
+  const [sprinterModel, setSprinterModel] = useState<string | null>(null);
+  const [tipChoice, setTipChoice] = useState<'0' | '15' | '20' | '25' | 'custom'>('0');
+  const [tipCustom, setTipCustom] = useState('');
   const [passengers, setPassengers] = useState(1);
   const [luggage, setLuggage] = useState(0);
   const [hours, setHours] = useState(2);
@@ -75,14 +167,16 @@ export default function BookPage() {
   const [bookingSubmitted, setBookingSubmitted] = useState(false);
   const [bookingStatus, setBookingStatus] = useState<'idle' | 'sending' | 'error'>('idle');
   const [bookingError, setBookingError] = useState<string | null>(null);
+  const [paymentClientSecret, setPaymentClientSecret] = useState<string | null>(null);
+  const [paymentBookingId, setPaymentBookingId] = useState<string | null>(null);
   const [bookingGuestCopyIssue, setBookingGuestCopyIssue] = useState<string | null>(null);
   const [estimate, setEstimate] = useState<BookingEstimate | null>(null);
   const [estimateLoading, setEstimateLoading] = useState(false);
   const [allEstimates, setAllEstimates] = useState<Record<VehicleType, BookingEstimate | null>>({
     'business-sedan': null,
-    'business-suv': null,
     'first-suv': null,
     'first-sedan': null,
+    'sprinter': null,
   });
   const [allEstimatesLoading, setAllEstimatesLoading] = useState(false);
   const [promoCode, setPromoCode] = useState('');
@@ -168,14 +262,14 @@ export default function BookPage() {
     if (!hasRequiredLocations) {
       setAllEstimates({
         'business-sedan': null,
-        'business-suv': null,
         'first-suv': null,
         'first-sedan': null,
+        'sprinter': null,
       });
       setAllEstimatesLoading(false);
       return;
     }
-    const vehicleTypes: VehicleType[] = ['business-sedan', 'business-suv', 'first-suv', 'first-sedan'];
+    const vehicleTypes: VehicleType[] = ['business-sedan', 'first-suv', 'first-sedan', 'sprinter'];
     let cancelled = false;
     setAllEstimatesLoading(true);
     Promise.all(
@@ -228,6 +322,16 @@ export default function BookPage() {
   const quoteLabel = quoteReady ? estimate.label : '';
   const quoteLines = quoteReady ? estimate.lines : [];
 
+  // Gratuity — computed on the current estimate (works for hourly too).
+  const fareBase = estimate && !estimate.incomplete ? estimate.amount : 0;
+  const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
+  const tipPercent = tipChoice === 'custom' ? null : parseInt(tipChoice, 10);
+  const tipAmount =
+    tipChoice === 'custom'
+      ? Math.max(0, round2(parseFloat(tipCustom) || 0))
+      : round2(fareBase * ((tipPercent as number) / 100));
+  const totalWithTip = round2(fareBase + tipAmount);
+
   const pricedEstimateBlock = (
     <>
       {estimateLoading ? (
@@ -258,7 +362,7 @@ export default function BookPage() {
 
   const estimateDisclaimer = (
     <p className="text-xs text-brand-silver mt-3">
-      Estimate updates as details change. Your official price will be on the invoice we send after we confirm your trip.
+      Estimate updates as details change. Your card is saved securely now and charged the final fare only after your trip.
     </p>
   );
 
@@ -272,7 +376,7 @@ export default function BookPage() {
       (service === 'point-to-point' ? dropoff.trim() : true) &&
       (service !== 'airport' || airport)) ||
     (step === 2 && date && time) ||
-    (step === 3 && !!vehicle) ||
+    (step === 3 && !!vehicle && (vehicle !== 'sprinter' || !!sprinterModel)) ||
     (step === 4) ||
     (step === 5 && bookingSubmitted);
 
@@ -281,42 +385,78 @@ export default function BookPage() {
   };
   const prev = () => setStep(Math.max(1, step - 1));
 
-  const submitBooking = async () => {
-    if (!customerName.trim() || !emailOk) return;
-    if (!vehicle) return;
+  const bookingPayload = vehicle ? {
+    service: SERVICE_LABELS[service],
+    vehicle: VEHICLE_LABELS[vehicle] + (vehicle === 'sprinter' && sprinterModel ? ` — ${sprinterModel}` : ''),
+    pickup,
+    dropoff: service === 'point-to-point' || service === 'hourly' ? dropoff : '',
+    airport: service === 'airport' ? airport : '',
+    date,
+    time,
+    passengers,
+    luggage,
+    hours: service === 'hourly' ? hours : undefined,
+    specialRequests,
+    promoCode: promoResolved?.code || promoCode.trim() || undefined,
+    promoDriverName: promoResolved?.driverName || undefined,
+    quoteAmount: service === 'hourly' ? 0 : quoteAmount,
+    quoteLabel:
+      service === 'hourly'
+        ? `Hourly chauffeur, ${hours} hr (2 hr minimum)`
+        : quoteReady
+          ? quoteLabel
+          : 'Pending estimate',
+    tipAmount: tipAmount > 0 ? tipAmount : undefined,
+    tipPercent: tipPercent ?? undefined,
+    customerName: customerName.trim(),
+    customerEmail: customerEmail.trim(),
+    customerPhone: customerPhone.trim(),
+  } : null;
+
+  const proceedToPayment = async () => {
+    if (!customerName.trim() || !emailOk || !vehicle) return;
     setBookingStatus('sending');
     setBookingError(null);
     setBookingGuestCopyIssue(null);
+    try {
+      const res = await fetch('/api/booking/create-intent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify(bookingPayload),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        clientSecret?: string;
+        bookingId?: string;
+      };
+      if (!res.ok || !data.clientSecret) {
+        // Stripe not configured — fall back to email-only booking
+        if (res.status === 503) {
+          await submitBookingEmailOnly();
+          return;
+        }
+        setBookingError(typeof data.error === 'string' ? data.error : 'Could not set up payment.');
+        setBookingStatus('error');
+        return;
+      }
+      setPaymentClientSecret(data.clientSecret);
+      setPaymentBookingId(data.bookingId ?? null);
+      setBookingStatus('idle');
+    } catch {
+      setBookingError('Network error. Please try again or call us.');
+      setBookingStatus('error');
+    }
+  };
+
+  const submitBookingEmailOnly = async () => {
+    if (!bookingPayload) return;
     try {
       const res = await fetch('/api/booking/notify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'same-origin',
-        body: JSON.stringify({
-          service: SERVICE_LABELS[service],
-          vehicle: VEHICLE_LABELS[vehicle],
-          pickup,
-          dropoff: service === 'point-to-point' || service === 'hourly' ? dropoff : '',
-          airport: service === 'airport' ? airport : '',
-          date,
-          time,
-          passengers,
-          luggage,
-          hours: service === 'hourly' ? hours : undefined,
-          specialRequests,
-          promoCode: promoResolved?.code || promoCode.trim() || undefined,
-          promoDriverName: promoResolved?.driverName || undefined,
-          quoteAmount: service === 'hourly' ? 0 : quoteAmount,
-          quoteLabel:
-            service === 'hourly'
-              ? `Hourly chauffeur, ${hours} hr (2 hr minimum)`
-              : quoteReady
-                ? quoteLabel
-                : 'Pending estimate',
-          customerName: customerName.trim(),
-          customerEmail: customerEmail.trim(),
-          customerPhone: customerPhone.trim(),
-        }),
+        body: JSON.stringify(bookingPayload),
       });
       const data = (await res.json().catch(() => ({}))) as {
         error?: string;
@@ -335,8 +475,6 @@ export default function BookPage() {
             : 'We could not send a copy to your email. Your request still reached our team.'
         );
       }
-
-      // Best-effort: store referral + booking in DB if a promo code was provided.
       if (promoResolved?.code || promoCode.trim()) {
         fetch('/api/referrals', {
           method: 'POST',
@@ -346,31 +484,10 @@ export default function BookPage() {
             promoCode: promoResolved?.code || promoCode.trim(),
             customerEmail: customerEmail.trim(),
             customerPhone: customerPhone.trim(),
-            booking: {
-              service: SERVICE_LABELS[service],
-              pickup,
-              dropoff: service === 'point-to-point' || service === 'hourly' ? dropoff : '',
-              airport: service === 'airport' ? airport : '',
-              date,
-              time,
-              vehicle: VEHICLE_LABELS[vehicle],
-              passengers,
-              luggage,
-              hours: service === 'hourly' ? hours : undefined,
-              specialRequests,
-              quoteAmount: service === 'hourly' ? 0 : quoteAmount,
-              quoteLabel:
-                service === 'hourly'
-                  ? `Hourly chauffeur, ${hours} hr (2 hr minimum)`
-                  : quoteReady
-                    ? quoteLabel
-                    : 'Pending estimate',
-              customerName: customerName.trim(),
-            },
+            booking: bookingPayload,
           }),
         }).catch(() => {});
       }
-
       setBookingSubmitted(true);
       setBookingStatus('idle');
     } catch {
@@ -378,6 +495,23 @@ export default function BookPage() {
       setBookingStatus('error');
     }
   };
+
+  const handlePaymentSuccess = useCallback(() => {
+    if (promoResolved?.code || promoCode.trim()) {
+      fetch('/api/referrals', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({
+          promoCode: promoResolved?.code || promoCode.trim(),
+          customerEmail: customerEmail.trim(),
+          customerPhone: customerPhone.trim(),
+          booking: bookingPayload,
+        }),
+      }).catch(() => {});
+    }
+    setBookingSubmitted(true);
+  }, [promoResolved, promoCode, customerEmail, customerPhone, bookingPayload]);
 
   return (
     <div className="bg-brand-offwhite min-h-screen py-12 lg:py-20">
@@ -387,7 +521,7 @@ export default function BookPage() {
             Book NYC Black Car Service | Eagle Eye Chauffeur
           </h1>
           <p className="mt-2 text-brand-grey">
-            Enter your trip details and submit — we confirm by email and send a formal invoice with your final price.
+            Enter your trip details and save your card to confirm — you&apos;re not charged until after your trip.
           </p>
         </div>
 
@@ -556,7 +690,7 @@ export default function BookPage() {
                       <button
                         key={v}
                         type="button"
-                        onClick={() => setVehicle(v)}
+                        onClick={() => { setVehicle(v); if (v !== 'sprinter') setSprinterModel(null); }}
                         className={`text-left border transition-all overflow-hidden ${
                           isSelected
                             ? 'border-brand-black ring-2 ring-brand-black'
@@ -627,6 +761,43 @@ export default function BookPage() {
                     );
                   })}
                 </div>
+                {vehicle === 'sprinter' && (
+                  <div className="mt-6">
+                    <p className="text-sm font-medium text-brand-black mb-1">Which Sprinter?</p>
+                    <p className="text-xs text-brand-silver mb-4">Same ride price — pick the cabin that fits your trip.</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      {SPRINTER_MODELS.map((m) => {
+                        const isSel = sprinterModel === m.id;
+                        return (
+                          <button
+                            key={m.id}
+                            type="button"
+                            onClick={() => setSprinterModel(m.id)}
+                            className={`text-left border transition-all overflow-hidden ${
+                              isSel ? 'border-brand-black ring-2 ring-brand-black' : 'border-brand-light hover:border-brand-dark'
+                            }`}
+                          >
+                            <div className="relative aspect-[16/9] bg-brand-offwhite overflow-hidden">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img src={m.image} alt={m.name} className="w-full h-full object-cover" />
+                              {isSel && (
+                                <div className="absolute top-2 right-2 bg-brand-black text-brand-white text-xs px-2 py-1 font-medium">✓ Selected</div>
+                              )}
+                            </div>
+                            <div className={`p-3 ${isSel ? 'bg-brand-black' : 'bg-brand-white'}`}>
+                              <p className={`font-serif text-sm font-semibold ${isSel ? 'text-brand-white' : 'text-brand-black'}`}>{m.name}</p>
+                              <p className={`text-xs mt-0.5 ${isSel ? 'text-brand-silver' : 'text-brand-grey'}`}>{m.capacity}</p>
+                              <p className={`text-xs mt-1 ${isSel ? 'text-brand-silver' : 'text-brand-grey'}`}>{m.description}</p>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {!sprinterModel && (
+                      <p className="mt-3 text-xs text-brand-silver">Choose a Sprinter to continue.</p>
+                    )}
+                  </div>
+                )}
                 {!vehicle && (
                   <p className="mt-3 text-xs text-brand-silver">
                     Select a vehicle to continue.
@@ -683,7 +854,7 @@ export default function BookPage() {
               {/* Disclaimer — estimate is now shown inline on each vehicle card */}
               {service !== 'hourly' && (
                 <p className="text-xs text-brand-silver">
-                  Estimates are based on your route and update as you change vehicle or guest details. Final price will be on your invoice.
+                  Estimates are based on your route and update as you change vehicle or guest details. The final fare is charged to your saved card after the trip.
                 </p>
               )}
             </div>
@@ -720,25 +891,24 @@ export default function BookPage() {
                 ) : (
                   <>
                     Add any notes here. The <strong className="text-brand-black">estimate</strong> above is a guide;
-                    your invoice will show the confirmed price.
+                    the final fare is charged to your saved card after the trip.
                   </>
                 )}
               </p>
             </div>
           )}
 
-          {/* Step 5: Confirm & notify */}
+          {/* Step 5: Confirm & pay */}
           {step === 5 && (
             <div className="space-y-6">
               {bookingSubmitted ? (
                 <div className="bg-brand-offwhite border border-brand-light p-6 text-center">
                   <h3 className="font-serif text-xl font-semibold text-brand-black mb-2">
-                    Request received
+                    Booking confirmed
                   </h3>
                   <p className="text-brand-grey text-sm">
                     <>
-                      Your booking request has been received. Our team will be in touch shortly with your invoice and
-                      confirmed trip details. Questions?{' '}
+                      Your booking is confirmed. We&apos;ll be in touch with your driver details ahead of your trip. Questions?{' '}
                       <a href={`mailto:${CONTACT_EMAIL_BOOKINGS}`} className="text-brand-black underline">
                         {CONTACT_EMAIL_BOOKINGS}
                       </a>
@@ -770,19 +940,74 @@ export default function BookPage() {
                       )}
                       {service !== 'hourly' && (
                         <li className="font-medium text-brand-black mt-2">
-                          Website estimate: {quoteReady ? `$${quoteAmount}` : '—'} (invoice will show final price)
+                          Website estimate: {quoteReady ? `$${quoteAmount}` : '—'} (final fare charged after trip)
                         </li>
                       )}
                     </ul>
                   </div>
+
+                  {/* Gratuity — always shown at the confirm step */}
+                  <div className="bg-brand-offwhite border border-brand-light p-6">
+                    <h3 className="font-serif text-lg font-semibold text-brand-black mb-1">Add gratuity</h3>
+                    <p className="text-brand-grey text-sm mb-4">Optional — added to your final fare, charged after the trip.</p>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      {(['0', '15', '20', '25'] as const).map((p) => (
+                        <button
+                          key={p}
+                          type="button"
+                          onClick={() => setTipChoice(p)}
+                          className={`px-3 py-3 border text-center transition-colors ${tipChoice === p ? 'border-brand-black bg-brand-black text-brand-white' : 'border-brand-light bg-brand-white text-brand-black hover:border-brand-dark'}`}
+                        >
+                          <span className="block font-semibold text-sm">{p === '0' ? 'No tip' : `${p}%`}</span>
+                          {p !== '0' && fareBase > 0 && (
+                            <span className={`block text-xs ${tipChoice === p ? 'text-brand-silver' : 'text-brand-grey'}`}>
+                              ${round2(fareBase * (parseInt(p, 10) / 100)).toFixed(2)}
+                            </span>
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setTipChoice('custom')}
+                      className={`w-full mt-2 px-3 py-3 border text-center text-sm font-semibold transition-colors ${tipChoice === 'custom' ? 'border-brand-black bg-brand-black text-brand-white' : 'border-brand-light bg-brand-white text-brand-black hover:border-brand-dark'}`}
+                    >
+                      Custom amount
+                    </button>
+                    {tipChoice === 'custom' && (
+                      <div className="mt-2 relative">
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-grey">$</span>
+                        <input
+                          type="number"
+                          min="0"
+                          step="1"
+                          value={tipCustom}
+                          onChange={(e) => setTipCustom(e.target.value)}
+                          placeholder="0.00"
+                          className="w-full pl-7 pr-3 py-3 border border-brand-light bg-brand-white text-brand-black focus:outline-none focus:ring-2 focus:ring-brand-black"
+                        />
+                      </div>
+                    )}
+                    {(tipAmount > 0 || (tipPercent != null && tipPercent > 0)) && (
+                      <div className="flex justify-between text-sm text-brand-grey mt-4 pt-4 border-t border-brand-light">
+                        <span>Gratuity{tipPercent != null && tipPercent > 0 && fareBase === 0 ? ` (${tipPercent}% of final fare)` : ''}</span>
+                        <span className="tabular-nums text-brand-black font-medium">${tipAmount.toFixed(2)}</span>
+                      </div>
+                    )}
+                    {fareBase > 0 && (
+                      <div className="flex justify-between items-baseline gap-4 mt-1">
+                        <span className="font-serif text-base font-semibold text-brand-black">Estimated total incl. tip</span>
+                        <span className="text-xl font-semibold text-brand-black tabular-nums">${totalWithTip.toFixed(2)}</span>
+                      </div>
+                    )}
+                  </div>
+
                   <div>
                     <h3 className="font-serif text-lg font-semibold text-brand-black mb-4">
                       Your contact details
                     </h3>
                     <p className="text-brand-grey text-sm mb-4">
-                      Submitting notifies our team at {CONTACT_EMAIL_BOOKINGS}. We&apos;ll email you an acknowledgment,
-                      then send your <strong className="text-brand-black">invoice</strong> with the final ride price
-                      after we confirm details.
+                      Enter your details, then securely save your card to confirm. <strong className="text-brand-black">You won&apos;t be charged now</strong> — the final fare is charged after your trip. A confirmation email is sent immediately.
                     </p>
                     <div className="space-y-4">
                       <div>
@@ -834,6 +1059,29 @@ export default function BookPage() {
                       </p>
                     )}
                   </div>
+
+                  {/* Stripe payment form — shown after "Proceed to Payment" */}
+                  {paymentClientSecret && stripePromise && (
+                    <div className="border border-brand-light bg-brand-offwhite p-6">
+                      <h3 className="font-serif text-lg font-semibold text-brand-black mb-4">
+                        Secure payment
+                      </h3>
+                      <Elements
+                        stripe={stripePromise}
+                        options={{
+                          clientSecret: paymentClientSecret,
+                          appearance: { theme: 'stripe' },
+                        }}
+                      >
+                        <BookingPaymentForm
+                          clientSecret={paymentClientSecret}
+                          bookingId={paymentBookingId}
+                          bookingPayload={bookingPayload ?? {}}
+                          onSuccess={handlePaymentSuccess}
+                        />
+                      </Elements>
+                    </div>
+                  )}
                 </>
               )}
             </div>
@@ -863,14 +1111,14 @@ export default function BookPage() {
               >
                 Back to home
               </Link>
-            ) : (
+            ) : paymentClientSecret ? null : (
               <button
                 type="button"
-                onClick={submitBooking}
+                onClick={proceedToPayment}
                 disabled={bookingStatus === 'sending' || !customerName.trim() || !emailOk}
                 className="py-3 px-8 bg-brand-black text-brand-white font-medium hover:bg-brand-charcoal transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {bookingStatus === 'sending' ? 'Sending…' : 'Submit booking request'}
+                {bookingStatus === 'sending' ? 'Preparing…' : 'Continue to secure card entry →'}
               </button>
             )}
           </div>

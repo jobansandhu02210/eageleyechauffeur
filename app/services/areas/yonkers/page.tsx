@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Yonkers NY Car Service | NYC & Airport Transfers',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Yonkers black car and chauffeur service — flat-rate airport transfers to LGA, JFK & EWR. Yonkers to Manhattan door-to-door. TLC-licensed. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/yonkers` },
   openGraph: {
+    ...ogDefaults,
     title: 'Yonkers NY Car Service | NYC & Airport Transfers | Eagle Eye',
     description:
       'Yonkers black car and chauffeur service — flat-rate airport transfers to LGA, JFK & EWR. Yonkers to Manhattan door-to-door. TLC-licensed. No surge.',

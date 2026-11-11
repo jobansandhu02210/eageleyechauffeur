@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getSiteUrl } from '@/lib/site';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${getSiteUrl()}/corporate-accounts` },
   openGraph: {
+    ...ogDefaults,
     url: `${getSiteUrl()}/corporate-accounts`,
     title: 'Corporate Car Service Account NYC | Monthly Billing | Eagle Eye',
     description:

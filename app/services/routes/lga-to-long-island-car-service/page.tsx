@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164 } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'LGA to Long Island Car Service | Nassau & Suffolk',
   description:
     'LaGuardia Airport to Long Island car service — flat rate, flight tracking, TLC licensed. Nassau County, Suffolk County, and the Hamptons. Garden.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/lga-to-long-island-car-service` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/routes/lga-to-long-island-car-service` },
 };
 
 const faqs = [

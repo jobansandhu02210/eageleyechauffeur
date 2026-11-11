@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'JFK to Brooklyn Car Service',
   description:
     'JFK to Brooklyn black car service — real-time flight tracking, meet & greet at arrivals. Professional chauffeurs to Williamsburg, Park Slope, DUMBO.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/jfk-to-brooklyn` },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/services/routes/jfk-to-brooklyn` },
 };
 
 const faqs = [

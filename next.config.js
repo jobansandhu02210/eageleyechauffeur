@@ -30,6 +30,12 @@ const nextConfig = {
         destination: '/world-cup-2026',
         permanent: true,
       },
+      // Wedding car service had two competing pages — consolidate into the fuller /services/wedding page
+      {
+        source: '/services/wedding-car-service',
+        destination: '/services/wedding',
+        permanent: true,
+      },
       // Consolidate near-duplicate airport pages (areas/*-airport vs airport/*) that were
       // cannibalizing each other's rankings for the same head term — one canonical page per airport.
       {
@@ -79,12 +85,12 @@ const nextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net https://js.stripe.com",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com",
               "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://images.unsplash.com https://placehold.co",
-              "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com",
-              "frame-src https://www.google.com https://td.doubleclick.net",
+              "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://api.stripe.com https://js.stripe.com",
+              "frame-src https://www.google.com https://td.doubleclick.net https://js.stripe.com https://hooks.stripe.com",
               "object-src 'none'",
               "base-uri 'self'",
               "form-action 'self'",

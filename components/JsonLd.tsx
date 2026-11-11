@@ -54,12 +54,12 @@ export function LocalBusinessJsonLd() {
     // only with genuine third-party reviews (e.g. synced Google Business reviews).
     areaServed: [
       { '@type': 'City', name: 'New York City', sameAs: 'https://www.wikidata.org/wiki/Q60' },
-      { '@type': 'Neighborhood', name: 'Manhattan', sameAs: 'https://www.wikidata.org/wiki/Q11299' },
-      { '@type': 'Neighborhood', name: 'Brooklyn', sameAs: 'https://www.wikidata.org/wiki/Q18419' },
-      { '@type': 'Neighborhood', name: 'Queens', sameAs: 'https://www.wikidata.org/wiki/Q18432' },
-      { '@type': 'Neighborhood', name: 'Bronx', sameAs: 'https://www.wikidata.org/wiki/Q18426' },
-      { '@type': 'Neighborhood', name: 'Staten Island', sameAs: 'https://www.wikidata.org/wiki/Q60750' },
-      { '@type': 'City', name: 'Westchester', sameAs: 'https://www.wikidata.org/wiki/Q498726' },
+      { '@type': 'AdministrativeArea', name: 'Manhattan', sameAs: 'https://www.wikidata.org/wiki/Q11299' },
+      { '@type': 'AdministrativeArea', name: 'Brooklyn', sameAs: 'https://www.wikidata.org/wiki/Q18419' },
+      { '@type': 'AdministrativeArea', name: 'Queens', sameAs: 'https://www.wikidata.org/wiki/Q18432' },
+      { '@type': 'AdministrativeArea', name: 'Bronx', sameAs: 'https://www.wikidata.org/wiki/Q18426' },
+      { '@type': 'AdministrativeArea', name: 'Staten Island', sameAs: 'https://www.wikidata.org/wiki/Q60750' },
+      { '@type': 'AdministrativeArea', name: 'Westchester County', sameAs: 'https://www.wikidata.org/wiki/Q498726' },
       { '@type': 'AdministrativeArea', name: 'Long Island' },
       { '@type': 'State', name: 'New Jersey' },
       { '@type': 'State', name: 'Connecticut' },

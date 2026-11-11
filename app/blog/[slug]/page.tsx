@@ -6,6 +6,7 @@ import { getSiteUrl } from '@/lib/site';
 import { blogPosts } from '@/lib/blog-data';
 import { CONTACT_PHONE_E164, CONTACT_PHONE_DISPLAY, WHATSAPP_BOOKING_URL } from '@/lib/contact';
 import { BlogPostingJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
+import { ogDefaults } from '@/lib/og';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: post.keywords,
     alternates: { canonical: `${getSiteUrl()}/blog/${post.slug}` },
     openGraph: {
+      ...ogDefaults,
       url: `${getSiteUrl()}/blog/${post.slug}`,
       title: post.seoTitle,
       description: post.metaDescription,

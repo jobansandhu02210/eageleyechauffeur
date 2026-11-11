@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
 import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL_BOOKINGS } from '@/lib/contact';
+import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Babylon Car Service | JFK, ISP & Fire Island Transfers',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     'Babylon Village NY black car service — flat-rate JFK, LGA, EWR & ISP airport transfers, Fire Island beach runs & Argyle Theatre nights. South Shore. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/babylon` },
   openGraph: {
+    ...ogDefaults,
     title: 'Babylon Car Service | JFK, ISP & Fire Island Transfers | Eagle Eye',
     description:
       'Babylon Village NY black car service — flat-rate airport transfers, Fire Island beach runs, and Argyle Theatre event rides. No surge. Book Eagle Eye 24/7.',
