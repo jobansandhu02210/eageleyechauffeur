@@ -161,7 +161,7 @@ export default function JFKToMidtownManhattanBlackCarPage() {
               <strong className="text-brand-black">60-minute free wait</strong> — we know JFK customs and baggage claim takes time; your driver waits without charging.
             </li>
             <li className="text-brand-grey">
-              <strong className="text-brand-black">All JFK terminals covered</strong> — T1, T2, T4, T5, T7, T8 — your driver is at the right terminal based on your flight.
+              <strong className="text-brand-black">All JFK terminals covered</strong> — T1, T4, T5, T7, T8 — your driver is at the right terminal based on your flight.
             </li>
             <li className="text-brand-grey">
               <strong className="text-brand-black">No surge pricing</strong> — JFK arrivals to Midtown are our most booked route; our flat rate never changes.

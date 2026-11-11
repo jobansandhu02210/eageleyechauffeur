@@ -7,7 +7,7 @@ import { ogDefaults } from '@/lib/og';
 import UsOpenRelatedRoutes from '@/components/UsOpenRelatedRoutes';
 
 export const metadata: Metadata = {
-  title: 'JFK to US Open | Airport Car Service to Flushing Meadows',
+  title: 'JFK to US Open | Airport Car Service',
   description:
     'JFK to US Open car service — direct transfer to the Billie Jean King National Tennis Center, ~20–30 min. Meet & greet at all terminals, flat-rate. No surge.',
   keywords: [

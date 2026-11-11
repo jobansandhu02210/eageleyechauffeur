@@ -7,7 +7,7 @@ import { ogDefaults } from '@/lib/og';
 import UsOpenRelatedRoutes from '@/components/UsOpenRelatedRoutes';
 
 export const metadata: Metadata = {
-  title: 'LaGuardia (LGA) to US Open | Closest Airport Car Service',
+  title: 'LaGuardia to US Open | Closest Airport Car Service',
   description:
     'LaGuardia Airport to US Open car service — closest airport to the Billie Jean King Tennis Center. ~15–20 minutes, meet & greet, flat-rate, no surge.',
   keywords: [

@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: 'Which LGA terminal does my airline use?',
-    a: 'Terminal B (opened 2022): American Airlines, United Airlines, and Southwest Airlines. Terminal C (opened 2023): Delta Air Lines domestic flights. If you are unsure, check your boarding pass — the terminal is printed on it, and we will confirm when you book.',
+    a: 'Terminal B (opened 2022): American Airlines, United Airlines, Southwest Airlines and Air Canada. Terminal C (opened 2023): Delta Air Lines and Frontier. Terminal A is the small, historic Marine Air Terminal, used by JetBlue and reached by the free airport shuttle bus. Airline terminal assignments change from time to time, so check your boarding pass — the terminal is printed on it, and we will confirm it when you book.',
   },
   {
     q: 'Is LGA car service available early morning or late night?',
@@ -168,8 +168,9 @@ export default function LGAPage() {
             LGA Terminal Guide
           </h2>
           <p className="text-brand-grey mb-10 max-w-2xl">
-            LaGuardia has two active terminals following its multi-billion-dollar renovation.
-            Both offer streamlined arrivals flows — your chauffeur knows both well.
+            LaGuardia&apos;s two rebuilt main terminals, B and C, handle most flights following its
+            multi-billion-dollar renovation, and the small historic Marine Air Terminal (Terminal A)
+            sits apart from them. Your chauffeur knows all three and is waiting at the right one.
           </p>
           <div className="grid lg:grid-cols-2 gap-6 mb-10">
             {[

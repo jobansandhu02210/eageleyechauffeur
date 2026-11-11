@@ -6,7 +6,7 @@ import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, WHATSAPP_BOOKING_URL } from 
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Manhattan to MetLife Stadium | World Cup 2026 Car Service',
+  title: 'Manhattan to MetLife Stadium Car Service',
   description:
     'Manhattan to MetLife Stadium car service — ~10 miles, flat-rate chauffeur for World Cup 2026, games & concerts. Door-to-door, post-event pickup. No surge.',
   keywords: [
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...ogDefaults,
     url: `${getSiteUrl()}/world-cup-2026/manhattan-to-metlife`,
-    title: 'Manhattan to MetLife Stadium | World Cup 2026 Car Service | Eagle Eye',
+    title: 'Manhattan to MetLife Stadium Car Service | Eagle Eye',
     description:
       'Flat-rate chauffeur from any Manhattan address to MetLife Stadium — ~10 miles, door-to-door, post-event pickup, no surge. World Cup 2026, games & concerts.',
   },

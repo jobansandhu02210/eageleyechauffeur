@@ -17,7 +17,6 @@ export function getStripe(): Stripe {
 // Proxy so existing `stripe.xxx` call sites continue to work without changes
 export const stripe: Stripe = new Proxy({} as Stripe, {
   get(_target, prop) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return (getStripe() as any)[prop];
   },
 });

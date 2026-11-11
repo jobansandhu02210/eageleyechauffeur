@@ -6,7 +6,7 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Staten Island to Manhattan Car Service | Eagle Eye NYC',
+  title: 'Staten Island to Manhattan Car Service',
   description:
     'Staten Island to Manhattan black car service — flat rate including Verrazano toll, professional chauffeur, door-to-door to Midtown, Financial.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/staten-island-to-manhattan-black-car-service` },

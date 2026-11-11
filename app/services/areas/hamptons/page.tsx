@@ -5,6 +5,7 @@ import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd'
 import { WHATSAPP_BOOKING_URL } from '@/lib/contact';
 import {
   hamptonOrigins,
+  isKeptHamptonsOrigin,
   getHamptonsDestinationSlugs,
   hamptonsDestinationName,
   hamptonsRouteSlug,
@@ -264,7 +265,7 @@ export default function HamptonsPage() {
                     Car service to {hamptonsDestinationName(dest)}
                   </summary>
                   <ul className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 text-sm">
-                    {Object.entries(hamptonOrigins).map(([originSlug, origin]) => (
+                    {Object.entries(hamptonOrigins).filter(([originSlug]) => isKeptHamptonsOrigin(originSlug)).map(([originSlug, origin]) => (
                       <li key={originSlug}>
                         <Link
                           href={`/services/routes/${hamptonsRouteSlug(originSlug, dest)}`}

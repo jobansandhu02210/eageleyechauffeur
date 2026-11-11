@@ -6,7 +6,7 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Hicksville Car Service | JFK, LGA & ISP Transfers Nassau',
+  title: 'Hicksville Car Service | JFK, LGA & ISP',
   description:
     'Hicksville NY black car service — flat-rate JFK, LGA, EWR & MacArthur (ISP) airport transfers from central Nassau. LIRR hub & Broadway Mall area. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/hicksville` },

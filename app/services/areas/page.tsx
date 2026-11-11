@@ -114,7 +114,7 @@ const longIslandCities = [
 
 const airports = [
   { href: '/services/airport/jfk', title: 'JFK Airport Car Service', blurb: 'All terminals. Meet-and-greet, flight tracking, flat rates to all NYC neighborhoods.' },
-  { href: '/services/airport/lga', title: 'LaGuardia (LGA) Car Service', blurb: 'Terminals B, C & D. Fastest airport to Manhattan — no surge on morning flights.' },
+  { href: '/services/airport/lga', title: 'LaGuardia (LGA) Car Service', blurb: 'Terminals A, B & C. Fastest airport to Manhattan — no surge on morning flights.' },
   { href: '/services/airport/ewr', title: 'Newark (EWR) Car Service', blurb: 'All tolls included. Flat rate from Manhattan, NJ, and Brooklyn to EWR.' },
   { href: '/services/airport/hpn', title: 'Westchester (HPN) Car Service', blurb: 'Commercial and private terminal. Westchester County Airport service.' },
   { href: '/services/areas/teb-airport', title: 'Teterboro (TEB) Car Service', blurb: 'Private aviation only. FBO lobby meet & greet at Signature, Atlantic & Meridian. 12 miles from Midtown.' },

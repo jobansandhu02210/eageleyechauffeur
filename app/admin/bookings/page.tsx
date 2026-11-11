@@ -50,13 +50,30 @@ const RIDE_STATUS_OPTIONS = [
 
 const money = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
+/**
+ * Parse a stored date ("YYYY-MM-DD") + time ("HH:MM" 24h, or "H:MM AM/PM")
+ * into a LOCAL Date. We build it from parts instead of `new Date(string)` so
+ * there is no UTC shift — that shift is what made a ride booked for tomorrow
+ * land under "Today" in the evening.
+ */
 function parseWhen(date?: string | null, time?: string | null): Date | null {
   if (!date) return null;
   const d = date.trim();
   const t = (time || '').trim();
-  let dt = new Date(`${d} ${t}`.trim());
-  if (!isNaN(dt.getTime())) return dt;
-  dt = new Date(d);
+
+  const dm = d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (dm) {
+    const year = +dm[1], month = +dm[2] - 1, day = +dm[3];
+    let h = 0, min = 0;
+    const t24 = t.match(/^(\d{1,2}):(\d{2})$/);
+    const t12 = t.match(/^(\d{1,2}):(\d{2})\s*([AaPp])[Mm]?$/);
+    if (t24) { h = +t24[1]; min = +t24[2]; }
+    else if (t12) { h = (+t12[1] % 12) + (/[Pp]/.test(t12[3]) ? 12 : 0); min = +t12[2]; }
+    return new Date(year, month, day, h, min); // local time, no timezone drift
+  }
+
+  // Fallback for any non-ISO date string: parse as-is (local for space-separated).
+  const dt = new Date(`${d} ${t}`.trim());
   return isNaN(dt.getTime()) ? null : dt;
 }
 function isSameDay(a: Date, b: Date) {

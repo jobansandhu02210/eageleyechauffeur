@@ -76,7 +76,7 @@ const fleet = [
     desc: 'Mercedes-Benz Sprinter for large groups, corporate events, airport shuttles, and multi-stop team travel across the tri-state area.',
     driver: 'TLC Licensed · Professional Driver · Event Coordination',
     alt: 'Luxury sprinter van group transport NYC chauffeur service',
-    local: '/fleet-sprinter-executive.png',
+    local: '/fleet-sprinter-executive.jpg',
     fallback: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&q=80',
   },
 ];
@@ -606,7 +606,7 @@ export default function HomePage() {
               { label: 'Connecticut', href: '/services/areas/connecticut', sub: 'Greenwich, Stamford, Hartford' },
               { label: 'The Hamptons', href: '/services/areas/hamptons', sub: 'East Hampton, Southampton' },
               { label: 'JFK Airport', href: '/services/airport/jfk', sub: 'All terminals, 24/7 service' },
-              { label: 'LaGuardia (LGA)', href: '/services/airport/lga', sub: 'Terminals B, C & D' },
+              { label: 'LaGuardia (LGA)', href: '/services/airport/lga', sub: 'Terminals A, B & C' },
               { label: 'Newark (EWR)', href: '/services/airport/ewr', sub: 'Terminals A, B & C, tolls included' },
               { label: 'HPN Airport', href: '/services/airport/hpn', sub: 'Westchester County Airport' },
               { label: 'Nassau County', href: '/services/areas/nassau-county', sub: 'Garden City, Great Neck' },

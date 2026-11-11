@@ -7,7 +7,7 @@ import { ogDefaults } from '@/lib/og';
 import UsOpenRelatedRoutes from '@/components/UsOpenRelatedRoutes';
 
 export const metadata: Metadata = {
-  title: 'Long Island to US Open | Car Service to Flushing Meadows',
+  title: 'Long Island to US Open | Car Service',
   description:
     'Long Island to US Open car service — Nassau & Suffolk County pickups to the Billie Jean King National Tennis Center. Flat-rate, no surge, door-to-door.',
   keywords: [

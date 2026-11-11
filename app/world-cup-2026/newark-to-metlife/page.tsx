@@ -6,7 +6,7 @@ import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, WHATSAPP_BOOKING_URL } from 
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Newark to MetLife Stadium | World Cup 2026 Car Service',
+  title: 'Newark to MetLife Stadium Car Service',
   description:
     'Newark Airport (EWR) to MetLife Stadium — the closest airport, ~10 miles / 15 min. Flat-rate World Cup 2026, game & concert transfers. Meet & greet, no surge.',
   keywords: [
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...ogDefaults,
     url: `${getSiteUrl()}/world-cup-2026/newark-to-metlife`,
-    title: 'Newark to MetLife Stadium | World Cup 2026 Car Service | Eagle Eye',
+    title: 'Newark to MetLife Stadium Car Service | Eagle Eye',
     description:
       'EWR is the closest airport to MetLife — ~10 miles, ~15 minutes. Flat-rate, flight-tracked transfers for World Cup 2026, games & concerts, with post-event pickup.',
   },

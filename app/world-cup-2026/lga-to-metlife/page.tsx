@@ -6,7 +6,7 @@ import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, WHATSAPP_BOOKING_URL } from 
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'LaGuardia to MetLife Stadium | World Cup 2026 Car Service',
+  title: 'LaGuardia to MetLife Stadium Car Service',
   description:
     'LaGuardia (LGA) to MetLife Stadium — ~18 miles, direct World Cup 2026, game & concert transfers. Meet & greet at Terminal B & C, flat-rate. No surge.',
   keywords: [
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...ogDefaults,
     url: `${getSiteUrl()}/world-cup-2026/lga-to-metlife`,
-    title: 'LaGuardia to MetLife Stadium | World Cup 2026 Car Service | Eagle Eye',
+    title: 'LaGuardia to MetLife Stadium Car Service | Eagle Eye',
     description:
       'Direct flat-rate transfer from LGA to MetLife Stadium — ~18 miles, meet & greet at Terminal B & C, flight tracked, post-event pickup. World Cup 2026, games & concerts.',
   },

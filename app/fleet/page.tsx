@@ -150,7 +150,7 @@ const vehicles = [
     category: 'Sedan',
     capacity: '3 passengers',
     luggage: '3 bags',
-    local: '/fleet-first-sedan-bmw.png',
+    local: '/fleet-first-sedan-bmw.jpg',
     fallback: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80',
     features: ['Executive rear seating', 'Premium interior', 'Ambient lighting', 'Refreshments'],
     description:
@@ -172,7 +172,7 @@ const sprinters = [
     capacity: 'Up to 14 passengers',
     luggage: '14 standard bags',
     rate: '$175/hr',
-    local: '/fleet-sprinter-executive.png',
+    local: '/fleet-sprinter-executive.jpg',
     description:
       'Our most versatile group vehicle — forward-facing seating and generous luggage room make it the go-to choice for corporate groups, conference shuttles, and roadshows.',
     bestFor: 'Corporate groups, conference shuttles, roadshows',
@@ -182,7 +182,7 @@ const sprinters = [
     capacity: 'Up to 18 passengers',
     luggage: 'Limited luggage space',
     rate: '$200/hr',
-    local: '/fleet-sprinter-limo.png',
+    local: '/fleet-sprinter-limo.jpg',
     description:
       'A limo-style lounge interior with bar seating, built for the party, not the packing list — the pick for nights out, bachelor/bachelorette parties, and celebrations.',
     bestFor: 'Nightlife, bachelor/bachelorette parties, celebrations',
@@ -192,7 +192,7 @@ const sprinters = [
     capacity: 'Up to 13 passengers',
     luggage: 'Limited luggage space',
     rate: '$250/hr',
-    local: '/fleet-sprinter-jet.png',
+    local: '/fleet-sprinter-jet.jpg',
     description:
       'Our most exclusive ride — a private-jet-inspired lounge cabin for clients who want the ultimate in privacy and presence for VIP travel and special occasions.',
     bestFor: 'VIP travel, celebrity clients, special occasions',

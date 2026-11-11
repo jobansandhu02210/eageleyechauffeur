@@ -6,7 +6,7 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Smithtown Car Service | JFK, ISP & LGA Transfers Suffolk',
+  title: 'Smithtown Car Service | JFK, ISP & LGA',
   description:
     'Smithtown NY black car service — flat-rate JFK, LGA, EWR & MacArthur (ISP) airport transfers from the North Shore of Suffolk. Corporate & 24/7. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/smithtown` },

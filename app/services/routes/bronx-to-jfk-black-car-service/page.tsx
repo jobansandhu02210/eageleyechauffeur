@@ -176,7 +176,7 @@ export default function BronxToJFKBlackCarPage() {
               },
               {
                 title: 'Meet &amp; greet at arrivals',
-                desc: 'For JFK pickups, your chauffeur meets you in the arrivals hall of your terminal with a name sign — T1, T2, T4, T5, T7, or T8 — just past baggage claim.',
+                desc: 'For JFK pickups, your chauffeur meets you in the arrivals hall of your terminal with a name sign — T1, T4, T5, T7, or T8 — just past baggage claim.',
               },
               {
                 title: 'Luggage assistance',

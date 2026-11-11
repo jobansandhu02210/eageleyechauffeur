@@ -6,7 +6,7 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Commack Car Service | JFK, ISP & LGA Transfers Suffolk',
+  title: 'Commack Car Service | JFK, ISP & LGA',
   description:
     'Commack NY black car service — flat-rate JFK, LGA, EWR & MacArthur (ISP) airport transfers from central Long Island. Corporate & 24/7. No surge pricing.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/commack` },

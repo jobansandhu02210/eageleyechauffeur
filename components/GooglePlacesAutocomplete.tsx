@@ -121,6 +121,7 @@ export function GooglePlacesAutocomplete({
         }}
         placeholder={placeholder}
         autoComplete="off"
+        role={serverProxyEnabled ? 'combobox' : undefined}
         aria-autocomplete={serverProxyEnabled ? 'list' : undefined}
         aria-controls={serverProxyEnabled ? `${id}-places-list` : undefined}
         aria-expanded={serverProxyEnabled ? open : undefined}
@@ -143,6 +144,7 @@ export function GooglePlacesAutocomplete({
               <button
                 type="button"
                 role="option"
+                aria-selected={false}
                 className="w-full text-left px-4 py-3 hover:bg-brand-offwhite text-brand-dark border-b border-brand-light last:border-0"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => onPick(p)}

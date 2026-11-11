@@ -37,7 +37,7 @@ const jfkFaqs = [
   },
   {
     q: 'Which JFK terminals do you serve?',
-    a: 'We serve all JFK terminals — T1, T2, T4, T5, T7, and T8. Your driver will be at the correct terminal based on your flight information.',
+    a: 'We serve all five active JFK terminals — T1, T4, T5, T7, and T8. Your driver will be at the correct terminal based on your flight information.',
   },
   {
     q: 'Do you offer child seats for JFK transfers?',
@@ -65,17 +65,12 @@ const jfkFaqs = [
 const jfkTerminals = [
   {
     terminal: 'Terminal 1',
-    airlines: 'Lufthansa, Air France, Korean Air, Turkish Airlines, Finnair',
+    airlines: 'Lufthansa, Air France, Korean Air, Turkish Airlines, Air China',
     pickup: 'Arrivals level, Ground Floor — your driver waits past baggage claim with a name sign.',
   },
   {
-    terminal: 'Terminal 2',
-    airlines: 'Delta Air Lines (some flights)',
-    pickup: 'Arrivals level — driver meets you just past customs with a name sign.',
-  },
-  {
     terminal: 'Terminal 4',
-    airlines: 'Delta, Air France (some), international carriers — the largest terminal at JFK',
+    airlines: 'Delta (domestic and international), KLM, Virgin Atlantic, Emirates, Air India, Singapore Airlines — the largest terminal at JFK',
     pickup: 'Ground level arrivals — driver holds name sign past baggage claim.',
   },
   {
@@ -85,12 +80,12 @@ const jfkTerminals = [
   },
   {
     terminal: 'Terminal 7',
-    airlines: 'British Airways, Iberia',
+    airlines: 'Aer Lingus, Icelandair, All Nippon, Ethiopian',
     pickup: 'Ground level arrivals — driver meets you past baggage claim.',
   },
   {
     terminal: 'Terminal 8',
-    airlines: 'American Airlines (main hub)',
+    airlines: 'American Airlines (main hub), British Airways, Iberia, Qatar Airways, Cathay Pacific',
     pickup: 'Arrivals level — driver waits with name sign past baggage claim and customs.',
   },
 ];
@@ -216,7 +211,7 @@ export default function JFKPage() {
           {/* Stats bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
             {[
-              { label: 'All 8 Terminals', sub: 'Covered' },
+              { label: 'All 5 Terminals', sub: 'Covered' },
               { label: '60-Min Free Wait', sub: 'After landing' },
               { label: '24/7', sub: 'Available' },
               { label: 'TLC Licensed', sub: 'Every driver' },

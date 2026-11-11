@@ -168,7 +168,7 @@ export default function ServicesPage() {
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                 {[
                   { label: 'JFK Airport', href: '/services/airport/jfk', sub: 'All terminals, meet & greet' },
-                  { label: 'LaGuardia (LGA)', href: '/services/airport/lga', sub: 'Terminals B, C & D' },
+                  { label: 'LaGuardia (LGA)', href: '/services/airport/lga', sub: 'Terminals A, B & C' },
                   { label: 'Newark (EWR)', href: '/services/airport/ewr', sub: 'Tolls included, all terminals' },
                   { label: 'Westchester (HPN)', href: '/services/airport/hpn', sub: 'Private & commercial terminal' },
                 ].map((a) => (

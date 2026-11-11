@@ -46,13 +46,13 @@ export default function Header() {
             )}
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-8" aria-label="Main">
+          <nav className="hidden xl:flex items-center gap-6 2xl:gap-8" aria-label="Main">
             {navLinks.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
                 className={clsx(
-                  'text-sm font-medium transition-colors',
+                  'whitespace-nowrap text-sm font-medium transition-colors',
                   pathname === href
                     ? 'text-brand-black border-b-2 border-brand-black'
                     : 'text-brand-grey hover:text-brand-black'
@@ -66,7 +66,7 @@ export default function Header() {
           <div className="flex items-center gap-4">
             <a
               href={`tel:${CONTACT_PHONE_E164}`}
-              className="hidden lg:flex items-center gap-2 text-sm font-medium text-brand-grey hover:text-brand-black transition-colors"
+              className="hidden xl:flex items-center gap-2 whitespace-nowrap text-sm font-medium text-brand-grey hover:text-brand-black transition-colors"
               aria-label="Call us"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -76,13 +76,13 @@ export default function Header() {
             </a>
             <Link
               href="/book"
-              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 bg-brand-black text-brand-white text-sm font-medium hover:bg-brand-charcoal transition-colors"
+              className="hidden sm:inline-flex items-center justify-center whitespace-nowrap px-5 py-2.5 bg-brand-black text-brand-white text-sm font-medium hover:bg-brand-charcoal transition-colors"
             >
               Get a Quote
             </Link>
             <button
               type="button"
-              className="lg:hidden p-2 text-brand-black"
+              className="xl:hidden p-2 text-brand-black"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-expanded={mobileOpen}
               aria-label="Toggle menu"
@@ -100,7 +100,7 @@ export default function Header() {
 
         {mobileOpen && (
           <nav
-            className="lg:hidden py-4 border-t border-brand-light"
+            className="xl:hidden py-4 border-t border-brand-light"
             aria-label="Mobile"
           >
             <ul className="flex flex-col gap-1">

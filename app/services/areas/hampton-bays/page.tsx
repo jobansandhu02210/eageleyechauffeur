@@ -6,13 +6,13 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Hampton Bays Car Service | NYC & JFK Hamptons Transfers',
+  title: 'Hampton Bays Car Service | NYC & JFK Transfers',
   description:
     'Hampton Bays NY black car service — flat-rate transfers from NYC, JFK, LGA & ISP to the Hamptons’ western gateway. Ponquogue Beach & Shinnecock Canal. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/hampton-bays` },
   openGraph: {
     ...ogDefaults,
-    title: 'Hampton Bays Car Service | NYC & JFK Hamptons Transfers | Eagle Eye',
+    title: 'Hampton Bays Car Service | NYC & JFK Transfers | Eagle Eye',
     description:
       'Hampton Bays NY black car service — flat-rate NYC and airport transfers to the Hamptons’ western gateway, plus local beach and event runs. No surge. Book 24/7.',
     url: `${getSiteUrl()}/services/areas/hampton-bays`,

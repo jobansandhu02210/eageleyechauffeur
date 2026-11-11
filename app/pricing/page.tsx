@@ -143,7 +143,7 @@ export default function PricingPage() {
                 <div className="w-10 h-10 bg-brand-black text-brand-white rounded-full flex items-center justify-center font-semibold text-sm mx-auto mb-4">
                   {s.step}
                 </div>
-                <h3 className="font-semibold text-brand-black mb-2">{s.title}</h3>
+                <h2 className="font-semibold text-brand-black mb-2">{s.title}</h2>
                 <p className="text-brand-grey text-sm leading-relaxed">{s.body}</p>
               </div>
             ))}

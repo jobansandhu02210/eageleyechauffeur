@@ -185,7 +185,7 @@ export default function QueensToJFKBlackCarPage() {
               },
               {
                 title: 'Meet &amp; greet at arrivals',
-                desc: 'For JFK pickups, your chauffeur waits in the arrivals hall with a name sign, just past baggage claim at your terminal — T1, T2, T4, T5, T7, or T8.',
+                desc: 'For JFK pickups, your chauffeur waits in the arrivals hall with a name sign, just past baggage claim at your terminal — T1, T4, T5, T7, or T8.',
               },
               {
                 title: 'Luggage assistance',
@@ -248,7 +248,7 @@ export default function QueensToJFKBlackCarPage() {
               </li>
               <li>
                 <strong className="text-brand-black">JFK expertise — every terminal covered.</strong>{' '}
-                JFK has six active passenger terminals: T1, T2, T4, T5, T7, and T8. Our chauffeurs
+                JFK has five active passenger terminals: T1, T4, T5, T7, and T8. Our chauffeurs
                 know exactly which entrance to use, where to pull up, and where to meet arriving
                 passengers at each terminal without circling the airport.
               </li>

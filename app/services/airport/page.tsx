@@ -17,7 +17,7 @@ const airports = [
   {
     code: 'JFK',
     name: 'John F. Kennedy International',
-    detail: 'NYC\'s largest international airport — 6 active terminals, meet & greet at all. Real-time flight tracking. 60-min free wait. All international carriers and JetBlue domestic hub.',
+    detail: 'NYC\'s largest international airport — 5 active terminals, meet & greet at all. Real-time flight tracking. 60-min free wait. All international carriers and JetBlue domestic hub.',
     time: '35–60 min from Midtown',
     href: '/services/airport/jfk',
   },
