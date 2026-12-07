@@ -11,6 +11,16 @@ export const CONTACT_PHONE_2_DISPLAY = '(929) 424-4201';
 /** Booking notifications and primary inquiries */
 export const CONTACT_EMAIL_BOOKINGS = 'info@eagleeyechauffeur.com';
 
+/** Business address (Google Business Profile) */
+export const CONTACT_ADDRESS_STREET = '147 W 51st St';
+export const CONTACT_ADDRESS_CITY = 'New York';
+export const CONTACT_ADDRESS_STATE = 'NY';
+export const CONTACT_ADDRESS_ZIP = '10019';
+export const CONTACT_ADDRESS_DISPLAY = '147 W 51st St, New York, NY 10019';
+
+/** Google Business Profile — read our reviews / leave a review */
+export const GOOGLE_PROFILE_URL = 'https://share.google/134MBTPAdoxLh5mD0';
+
 /** WhatsApp number (E.164 without +) used in WhatsApp click-to-chat links */
 export const CONTACT_WHATSAPP_NUMBER = '19299196499';
 

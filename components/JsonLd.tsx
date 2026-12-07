@@ -21,15 +21,16 @@ export function LocalBusinessJsonLd() {
     founder: { '@type': 'Person', name: 'Joban Sandhu' },
     address: {
       '@type': 'PostalAddress',
+      streetAddress: '147 W 51st St',
       addressLocality: 'New York',
       addressRegion: 'NY',
-      postalCode: '10001',
+      postalCode: '10019',
       addressCountry: 'US',
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 40.7128,
-      longitude: -74.006,
+      latitude: 40.7616,
+      longitude: -73.9823,
     },
     openingHoursSpecification: [
       {
@@ -67,8 +68,9 @@ export function LocalBusinessJsonLd() {
       { '@type': 'Airport', name: 'LaGuardia Airport', sameAs: 'https://www.wikidata.org/wiki/Q8977' },
       { '@type': 'Airport', name: 'Newark Liberty International Airport', sameAs: 'https://www.wikidata.org/wiki/Q16564' },
     ],
-    hasMap: 'https://maps.google.com/?q=Eagle+Eye+Chauffeur+New+York+NY',
+    hasMap: 'https://share.google/134MBTPAdoxLh5mD0',
     sameAs: [
+      'https://share.google/134MBTPAdoxLh5mD0',
       'https://www.instagram.com/eagleeyechauffeur',
       'https://www.facebook.com/eagleeyechauffeur',
     ],

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CONTACT_EMAIL_BOOKINGS, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_PHONE_2_DISPLAY, CONTACT_PHONE_2_E164, WHATSAPP_BOOKING_URL } from '@/lib/contact';
+import { CONTACT_EMAIL_BOOKINGS, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_PHONE_2_DISPLAY, CONTACT_PHONE_2_E164, CONTACT_ADDRESS_DISPLAY, GOOGLE_PROFILE_URL, WHATSAPP_BOOKING_URL } from '@/lib/contact';
 
 const services = [
   { href: '/black-car-service-nyc', label: 'Black Car Service NYC' },
@@ -107,7 +107,28 @@ export default function Footer() {
                   WhatsApp
                 </a>
               </li>
-              <li>New York, NY</li>
+              <li>
+                <a
+                  href={GOOGLE_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-brand-white transition-colors not-italic"
+                >
+                  {CONTACT_ADDRESS_DISPLAY}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={GOOGLE_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-brand-white transition-colors"
+                  aria-label="Review us on Google"
+                >
+                  <span className="text-[#F5B301] tracking-tight" aria-hidden="true">★★★★★</span>
+                  <span>Review us on Google</span>
+                </a>
+              </li>
             </ul>
           </div>
         </div>

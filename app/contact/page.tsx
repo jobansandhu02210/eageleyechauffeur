@@ -9,6 +9,8 @@ import {
   CONTACT_PHONE_E164,
   CONTACT_PHONE_2_DISPLAY,
   CONTACT_PHONE_2_E164,
+  CONTACT_ADDRESS_DISPLAY,
+  GOOGLE_PROFILE_URL,
   WHATSAPP_BOOKING_URL,
 } from '@/lib/contact';
 import { ogDefaults } from '@/lib/og';
@@ -109,8 +111,19 @@ export default function ContactPage() {
                     <a href={`mailto:${CONTACT_EMAIL_BOOKINGS}`} className="text-brand-black hover:underline">{CONTACT_EMAIL_BOOKINGS}</a>
                   </li>
                   <li>
+                    <span className="text-brand-silver block text-sm font-medium">Address</span>
+                    <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="text-brand-black hover:underline">{CONTACT_ADDRESS_DISPLAY}</a>
+                  </li>
+                  <li>
                     <span className="text-brand-silver block text-sm font-medium">Service Area</span>
                     <span className="text-brand-black">New York City &amp; the tri-state area</span>
+                  </li>
+                  <li>
+                    <span className="text-brand-silver block text-sm font-medium">Reviews</span>
+                    <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-brand-black hover:underline">
+                      <span className="text-[#F5B301] tracking-tight" aria-hidden="true">★★★★★</span>
+                      <span>Review us on Google</span>
+                    </a>
                   </li>
                   <li>
                     <span className="text-brand-silver block text-sm font-medium">Hours</span>
