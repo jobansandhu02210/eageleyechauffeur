@@ -71,6 +71,7 @@ export async function POST(request: NextRequest) {
   const quoteLabel = str(body.quoteLabel, 200);
   const promoCode = str(body.promoCode, 64).toUpperCase();
   const promoDriverName = str(body.promoDriverName, 120);
+  const isQuote = body.requestType === 'quote';
 
   if (!pickup || !date || !time) {
     return NextResponse.json({ error: 'Missing required booking fields.' }, { status: 400 });
@@ -127,13 +128,20 @@ export async function POST(request: NextRequest) {
     ? `<div style="background:#dc2626;color:#fff;padding:14px 16px;font-size:15px;font-weight:700;margin-bottom:16px;border-radius:4px">⚠️ LAST-MINUTE BOOKING — pick-up is within 2 hours. Respond immediately.</div>`
     : '';
 
-  const html = `${urgentBanner}<p><strong>New booking request</strong> — a client submitted the booking form on your website with the details below.</p>
-<p style="margin:12px 0;font-size:14px"><strong>Your workflow:</strong> Reply to this message to email the client directly, then send them your <strong>official invoice</strong> with the final ride price when you&apos;re ready.</p>
+  const quoteBanner = isQuote
+    ? `<div style="background:#1e3a8a;color:#fff;padding:14px 16px;font-size:15px;font-weight:700;margin-bottom:16px;border-radius:4px">QUOTE REQUEST — no card on file, nothing booked. Reply with a price.</div>`
+    : '';
+  const html = `${quoteBanner}${urgentBanner}<p><strong>${isQuote ? 'New quote request' : 'New booking request'}</strong> — a client submitted the booking form on your website with the details below.</p>
+<p style="margin:12px 0;font-size:14px"><strong>Your workflow:</strong> ${
+    isQuote
+      ? 'Reply to this message with your quote. If they accept, add the ride in the admin dashboard.'
+      : 'Reply to this message to email the client directly, then send them your <strong>official invoice</strong> with the final ride price when you&apos;re ready.'
+  }</p>
 <table style="border-collapse:collapse;font-family:sans-serif;font-size:14px">${tableHtml}</table>
 <p style="margin-top:16px;font-size:13px;color:#666">Reply-to is set to the guest&apos;s address.</p>`;
 
   const resend = new Resend(apiKey);
-  const subject = `${isLastMinute ? '⚠️ URGENT — ' : ''}Booking request — ${oneLine(customerName, 80)} — ${oneLine(service || 'Ride', 50)}${
+  const subject = `${isLastMinute ? '⚠️ URGENT — ' : ''}${isQuote ? 'QUOTE request' : 'Booking request'} — ${oneLine(customerName, 80)} — ${oneLine(service || 'Ride', 50)}${
     promoCode ? ` — Promo ${promoCode}` : ''
   }`;
 
@@ -165,18 +173,24 @@ export async function POST(request: NextRequest) {
     : '';
 
   const confirmHtml = `<p>Hi ${escapeHtml(customerName)},</p>
-<p>Thank you — we received your booking request for <strong>Eagle Eye Chauffeur</strong>.</p>
+<p>Thank you — we received your ${isQuote ? 'quote request' : 'booking request'} for <strong>Eagle Eye Chauffeur</strong>.</p>
 <p><strong>Trip summary:</strong> ${escapeHtml(service)} on ${escapeHtml(date)} at ${escapeHtml(time)}. We have your pick-up and trip details on file.</p>
 ${promoNote}
 ${referenceEstimate}
-<p><strong>What happens next:</strong> Our team will review your request and email you an <strong>official invoice</strong> for the ride when pricing is confirmed. If you need anything sooner, call or text <strong>${escapeHtml(CONTACT_PHONE_DISPLAY)}</strong>.</p>
+<p><strong>What happens next:</strong> ${
+    isQuote
+      ? 'Our team will email you a <strong>quote</strong> shortly. Nothing is booked or charged until you confirm with us.'
+      : 'Our team will review your request and email you an <strong>official invoice</strong> for the ride when pricing is confirmed.'
+  } If you need anything sooner, call or text <strong>${escapeHtml(CONTACT_PHONE_DISPLAY)}</strong>.</p>
 <p>— Eagle Eye Chauffeur<br/><a href="mailto:${escapeHtml(CONTACT_EMAIL_BOOKINGS)}">${escapeHtml(CONTACT_EMAIL_BOOKINGS)}</a></p>`;
 
   const { error: guestError } = await resend.emails.send({
     from,
     to: [customerEmail],
     replyTo: to,
-    subject: 'Booking received — invoice to follow — Eagle Eye Chauffeur',
+    subject: isQuote
+      ? 'Quote request received — Eagle Eye Chauffeur'
+      : 'Booking received — invoice to follow — Eagle Eye Chauffeur',
     html: confirmHtml,
   });
 

@@ -14,6 +14,7 @@ declare global {
 export type LeadSource =
   | 'contact_form'
   | 'booking_request'
+  | 'quote_request'
   | 'booking_card_saved'
   | 'corporate_inquiry';
 

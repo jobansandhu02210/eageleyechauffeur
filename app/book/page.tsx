@@ -168,6 +168,7 @@ export default function BookPage() {
   const [customerEmail, setCustomerEmail] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [bookingSubmitted, setBookingSubmitted] = useState(false);
+  const [quoteRequested, setQuoteRequested] = useState(false);
   const [bookingStatus, setBookingStatus] = useState<'idle' | 'sending' | 'error'>('idle');
   const [bookingError, setBookingError] = useState<string | null>(null);
   const [paymentClientSecret, setPaymentClientSecret] = useState<string | null>(null);
@@ -365,7 +366,7 @@ export default function BookPage() {
 
   const estimateDisclaimer = (
     <p className="text-xs text-brand-silver mt-3">
-      Estimate updates as details change. Your card is saved securely now and charged the final fare only after your trip.
+      Estimate updates as details change. If you confirm with a card, it is saved securely and charged the final fare only after your trip.
     </p>
   );
 
@@ -443,7 +444,7 @@ export default function BookPage() {
       if (!res.ok || !data.clientSecret) {
         // Stripe not configured — fall back to email-only booking
         if (res.status === 503) {
-          await submitBookingEmailOnly();
+          await submitBookingEmailOnly(false);
           return;
         }
         setBookingError(typeof data.error === 'string' ? data.error : 'Could not set up payment.');
@@ -459,14 +460,16 @@ export default function BookPage() {
     }
   };
 
-  const submitBookingEmailOnly = async () => {
+  const submitBookingEmailOnly = async (asQuote = false) => {
     if (!bookingPayload) return;
+    setBookingStatus('sending');
+    setBookingError(null);
     try {
       const res = await fetch('/api/booking/notify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'same-origin',
-        body: JSON.stringify(bookingPayload),
+        body: JSON.stringify(asQuote ? { ...bookingPayload, requestType: 'quote' } : bookingPayload),
       });
       const data = (await res.json().catch(() => ({}))) as {
         error?: string;
@@ -498,7 +501,8 @@ export default function BookPage() {
           }),
         }).catch(() => {});
       }
-      trackLead('booking_request');
+      trackLead(asQuote ? 'quote_request' : 'booking_request');
+      setQuoteRequested(asQuote);
       setBookingSubmitted(true);
       setBookingStatus('idle');
     } catch {
@@ -533,7 +537,7 @@ export default function BookPage() {
             Book NYC Black Car Service | Eagle Eye Chauffeur
           </h1>
           <p className="mt-2 text-brand-grey">
-            Enter your trip details and save your card to confirm — you&apos;re not charged until after your trip.
+            Enter your trip details, then either save a card to confirm your booking (you&apos;re not charged until after your trip) or just request a quote — no card needed.
           </p>
         </div>
 
@@ -940,11 +944,13 @@ export default function BookPage() {
               {bookingSubmitted ? (
                 <div className="bg-brand-offwhite border border-brand-light p-6 text-center">
                   <h3 className="font-serif text-xl font-semibold text-brand-black mb-2">
-                    Booking confirmed
+                    {quoteRequested ? 'Quote request sent' : 'Booking confirmed'}
                   </h3>
                   <p className="text-brand-grey text-sm">
                     <>
-                      Your booking is confirmed. We&apos;ll be in touch with your driver details ahead of your trip. Questions?{' '}
+                      {quoteRequested
+                        ? 'Thank you — we received your request and will email you a quote shortly. Nothing has been booked or charged. Questions?'
+                        : 'Your booking is confirmed. We\u2019ll be in touch with your driver details ahead of your trip. Questions?'}{' '}
                       <a href={`mailto:${CONTACT_EMAIL_BOOKINGS}`} className="text-brand-black underline">
                         {CONTACT_EMAIL_BOOKINGS}
                       </a>
@@ -1043,7 +1049,7 @@ export default function BookPage() {
                       Your contact details
                     </h3>
                     <p className="text-brand-grey text-sm mb-4">
-                      Enter your details, then securely save your card to confirm. <strong className="text-brand-black">You won&apos;t be charged now</strong> — the final fare is charged after your trip. A confirmation email is sent immediately.
+                      Enter your details, then choose: <strong className="text-brand-black">confirm your booking</strong> by saving a card (you won&apos;t be charged now — the final fare is charged after your trip), or <strong className="text-brand-black">request a quote</strong> with no card.
                     </p>
                     <div className="space-y-4">
                       <div>
@@ -1095,6 +1101,26 @@ export default function BookPage() {
                       </p>
                     )}
                   </div>
+
+                  {/* Optional: quote only, no card */}
+                  {!paymentClientSecret && (
+                    <div className="border border-brand-light bg-brand-offwhite p-6">
+                      <h3 className="font-serif text-lg font-semibold text-brand-black mb-1">
+                        Just want a quote?
+                      </h3>
+                      <p className="text-brand-grey text-sm mb-4">
+                        No card needed. Send us your request and we&apos;ll email you a price. Nothing is booked or charged until you confirm.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => submitBookingEmailOnly(true)}
+                        disabled={bookingStatus === 'sending' || !customerName.trim() || !emailOk}
+                        className="w-full sm:w-auto py-3 px-8 border border-brand-black text-brand-black font-medium hover:bg-brand-black hover:text-brand-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        {bookingStatus === 'sending' ? 'Sending…' : 'Send quote request (no card)'}
+                      </button>
+                    </div>
+                  )}
 
                   {/* Stripe payment form — shown after "Proceed to Payment" */}
                   {paymentClientSecret && stripePromise && (
@@ -1154,7 +1180,7 @@ export default function BookPage() {
                 disabled={bookingStatus === 'sending' || !customerName.trim() || !emailOk}
                 className="py-3 px-8 bg-brand-black text-brand-white font-medium hover:bg-brand-charcoal transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {bookingStatus === 'sending' ? 'Preparing…' : 'Continue to secure card entry →'}
+                {bookingStatus === 'sending' ? 'Preparing…' : 'Confirm booking — enter card →'}
               </button>
             )}
           </div>
