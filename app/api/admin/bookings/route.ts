@@ -11,6 +11,8 @@ const SELECT = {
   service: true,
   vehicle: true,
   pickup: true,
+  stop: true,
+  flightNumber: true,
   dropoff: true,
   airport: true,
   date: true,
@@ -37,6 +39,10 @@ const SELECT = {
   rideStatus: true,
   confirmationSentAt: true,
   driverNotifiedAt: true,
+  jobSource: true,
+  affiliateCompany: true,
+  affiliateRef: true,
+  affiliateRate: true,
 } as const;
 
 function str(v: unknown, max = 500): string {
@@ -88,6 +94,8 @@ export async function POST(request: NextRequest) {
         customerPhone: str(body.customerPhone, 50) || null,
         service: str(body.service, 100) || 'point-to-point',
         pickup,
+        stop: str(body.stop, 500) || null,
+        flightNumber: str(body.flightNumber, 40) || null,
         dropoff: str(body.dropoff, 500) || null,
         airport: str(body.airport, 200) || null,
         date: str(body.date, 50) || null,
@@ -98,6 +106,10 @@ export async function POST(request: NextRequest) {
         specialRequests: str(body.specialRequests, 2000) || null,
         quoteAmount: numOrNull(body.quoteAmount),
         assignedDriver: str(body.assignedDriver, 120) || null,
+        jobSource: String(body.jobSource) === 'farm_in' ? 'farm_in' : 'direct',
+        affiliateCompany: str(body.affiliateCompany, 200) || null,
+        affiliateRef: str(body.affiliateRef, 100) || null,
+        affiliateRate: numOrNull(body.affiliateRate),
         rideStatus,
         paymentStatus: 'pending',
       },
@@ -126,7 +138,7 @@ export async function PATCH(request: NextRequest) {
   if (!id) return NextResponse.json({ error: 'Booking id is required.' }, { status: 400 });
 
   const data: Record<string, any> = {};
-  const strFields = ['customerName', 'customerEmail', 'customerPhone', 'service', 'pickup', 'dropoff', 'airport', 'date', 'time', 'vehicle', 'specialRequests', 'assignedDriver', 'assignedChauffeurId'];
+  const strFields = ['customerName', 'customerEmail', 'customerPhone', 'service', 'pickup', 'stop', 'flightNumber', 'dropoff', 'airport', 'date', 'time', 'vehicle', 'specialRequests', 'assignedDriver', 'assignedChauffeurId', 'affiliateCompany', 'affiliateRef'];
   for (const f of strFields) {
     if (f in body) data[f] = str(body[f], 2000) || null;
   }
@@ -135,6 +147,8 @@ export async function PATCH(request: NextRequest) {
   if ('passengers' in body) { const n = numOrNull(body.passengers); data.passengers = n != null ? Math.trunc(n) : null; }
   if ('hours' in body) { const n = numOrNull(body.hours); data.hours = n != null ? Math.trunc(n) : null; }
   if ('quoteAmount' in body) data.quoteAmount = numOrNull(body.quoteAmount);
+  if ('affiliateRate' in body) data.affiliateRate = numOrNull(body.affiliateRate);
+  if ('jobSource' in body) data.jobSource = String(body.jobSource) === 'farm_in' ? 'farm_in' : 'direct';
 
   if ('rideStatus' in body) {
     if (!RIDE_STATUSES.includes(String(body.rideStatus) as (typeof RIDE_STATUSES)[number])) {

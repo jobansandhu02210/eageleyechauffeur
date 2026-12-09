@@ -144,6 +144,8 @@ export default function BookPage() {
   const [service, setService] = useState<ServiceType>('point-to-point');
   const [pickup, setPickup] = useState('');
   const [dropoff, setDropoff] = useState('');
+  const [stop, setStop] = useState('');
+  const [flightNumber, setFlightNumber] = useState('');
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
 
@@ -391,8 +393,10 @@ export default function BookPage() {
     service: SERVICE_LABELS[service],
     vehicle: VEHICLE_LABELS[vehicle] + (vehicle === 'sprinter' && sprinterModel ? ` — ${sprinterModel}` : ''),
     pickup,
+    stop: stop.trim() || undefined,
     dropoff: service === 'point-to-point' || service === 'hourly' ? dropoff : '',
     airport: service === 'airport' ? airport : '',
+    flightNumber: flightNumber.trim() || undefined,
     date,
     time,
     passengers,
@@ -414,7 +418,7 @@ export default function BookPage() {
     customerEmail: customerEmail.trim(),
     customerPhone: customerPhone.trim(),
   } : null, [
-    vehicle, service, sprinterModel, pickup, dropoff, airport, date, time, passengers, luggage, hours,
+    vehicle, service, sprinterModel, pickup, stop, dropoff, airport, flightNumber, date, time, passengers, luggage, hours,
     specialRequests, promoResolved, promoCode, quoteAmount, quoteReady, quoteLabel, tipAmount, tipPercent,
     customerName, customerEmail, customerPhone,
   ]);
@@ -614,6 +618,16 @@ export default function BookPage() {
                   />
                 </div>
               )}
+              <div>
+                <GooglePlacesAutocomplete
+                  id="stop"
+                  label="Stop (optional)"
+                  value={stop}
+                  onChange={setStop}
+                  placeholder="Add an extra stop (optional)"
+                  serverProxyEnabled={placesServerEnabled}
+                />
+              </div>
               {service === 'airport' && (
                 <div>
                   <label className="block text-sm font-medium text-brand-black mb-2">
@@ -629,6 +643,20 @@ export default function BookPage() {
                       <option key={a} value={a}>{a}</option>
                     ))}
                   </select>
+                </div>
+              )}
+              {service === 'airport' && (
+                <div>
+                  <label className="block text-sm font-medium text-brand-black mb-2">
+                    Flight number <span className="text-brand-silver font-normal">(optional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    value={flightNumber}
+                    onChange={(e) => setFlightNumber(e.target.value)}
+                    placeholder="e.g. DL123"
+                    className="w-full px-4 py-3 border border-brand-light bg-brand-offwhite text-brand-black placeholder-brand-silver focus:outline-none focus:ring-2 focus:ring-brand-black"
+                  />
                 </div>
               )}
             </div>

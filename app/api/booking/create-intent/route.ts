@@ -32,6 +32,8 @@ export async function POST(request: NextRequest) {
   const service = str(body.service, 100);
   const vehicle = str(body.vehicle, 200);
   const pickup = str(body.pickup, MAX);
+  const stop = str(body.stop, MAX);
+  const flightNumber = str(body.flightNumber, 40);
   const dropoff = str(body.dropoff, MAX);
   const airport = str(body.airport, 200);
   const date = str(body.date, 50);
@@ -78,6 +80,8 @@ export async function POST(request: NextRequest) {
       data: {
         service,
         pickup,
+        stop: stop || null,
+        flightNumber: flightNumber || null,
         dropoff: dropoff || null,
         airport: airport || null,
         date,

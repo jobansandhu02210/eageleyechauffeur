@@ -88,6 +88,8 @@ model Booking {
 
   service         String
   pickup          String
+  stop            String?  // optional extra stop en route
+  flightNumber    String?  // optional flight number for airport pickups
   dropoff         String?
   airport         String?
   date            String?
@@ -120,6 +122,12 @@ model Booking {
 
   source          String?  @default("web")  // web | manual | whatsapp
   sourceMessage   String?  // raw inbound text (e.g. the original WhatsApp message)
+
+  // Affiliate / farm-in (a ride handed to us by another operator — we bill them, not the passenger)
+  jobSource        String?  @default("direct")  // direct | farm_in
+  affiliateCompany String?  // name of the operator who sent us the job
+  affiliateRef     String?  // their confirmation / reservation number
+  affiliateRate    Float?   // agreed amount they pay us for the ride
 
   // Dispatch / operations
   assignedDriver      String?          // name of the chauffeur assigned to this ride

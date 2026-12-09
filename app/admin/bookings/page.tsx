@@ -8,6 +8,8 @@ type Booking = {
   service: string;
   vehicle: string | null;
   pickup: string;
+  stop: string | null;
+  flightNumber: string | null;
   dropoff: string | null;
   airport: string | null;
   date: string | null;
@@ -34,6 +36,10 @@ type Booking = {
   rideStatus: string | null;
   confirmationSentAt: string | null;
   driverNotifiedAt: string | null;
+  jobSource: string | null;
+  affiliateCompany: string | null;
+  affiliateRef: string | null;
+  affiliateRate: number | null;
 };
 
 type Driver = { id: string; name: string; phone: string | null; email: string | null; notes: string | null; active: boolean };
@@ -79,6 +85,10 @@ function parseWhen(date?: string | null, time?: string | null): Date | null {
 function isSameDay(a: Date, b: Date) {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
+function startOfDay(d: Date) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function addDays(d: Date, n: number) { const x = startOfDay(d); x.setDate(x.getDate() + n); return x; }
+/** Local YYYY-MM-DD key (matches the <input type="date"> value, no timezone drift). */
+function dayKey(d: Date) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 function mapsUrl(pickup: string, dest: string) {
   return dest
     ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(pickup)}&destination=${encodeURIComponent(dest)}`
@@ -139,20 +149,23 @@ function ActionBtn({ href, onClick, children }: { href?: string; onClick?: () =>
 
 const EMPTY_FORM = {
   customerName: '', customerPhone: '', customerEmail: '', service: 'point-to-point',
-  pickup: '', dropoff: '', airport: '', date: '', time: '', vehicle: '',
+  pickup: '', stop: '', flightNumber: '', dropoff: '', airport: '', date: '', time: '', vehicle: '',
   passengers: '', hours: '', quoteAmount: '', assignedDriver: '', rideStatus: 'confirmed', specialRequests: '',
+  jobSource: 'direct', affiliateCompany: '', affiliateRef: '', affiliateRate: '',
 };
 type FormState = typeof EMPTY_FORM;
 
-function BookingForm({ initial, onClose, onSaved }: { initial: Booking | null; onClose: () => void; onSaved: () => void }) {
+function BookingForm({ initial, onClose, onSaved, defaultDate }: { initial: Booking | null; onClose: () => void; onSaved: () => void; defaultDate?: string }) {
   const [f, setF] = useState<FormState>(() => initial ? {
     customerName: initial.customerName ?? '', customerPhone: initial.customerPhone ?? '', customerEmail: initial.customerEmail ?? '',
-    service: initial.service ?? 'point-to-point', pickup: initial.pickup ?? '', dropoff: initial.dropoff ?? '', airport: initial.airport ?? '',
+    service: initial.service ?? 'point-to-point', pickup: initial.pickup ?? '', stop: initial.stop ?? '', flightNumber: initial.flightNumber ?? '', dropoff: initial.dropoff ?? '', airport: initial.airport ?? '',
     date: initial.date ?? '', time: initial.time ?? '', vehicle: initial.vehicle ?? '',
     passengers: initial.passengers != null ? String(initial.passengers) : '', hours: initial.hours != null ? String(initial.hours) : '',
     quoteAmount: initial.quoteAmount != null ? String(initial.quoteAmount) : '', assignedDriver: initial.assignedDriver ?? '',
     rideStatus: initial.rideStatus ?? 'confirmed', specialRequests: initial.specialRequests ?? '',
-  } : { ...EMPTY_FORM });
+    jobSource: initial.jobSource ?? 'direct', affiliateCompany: initial.affiliateCompany ?? '',
+    affiliateRef: initial.affiliateRef ?? '', affiliateRate: initial.affiliateRate != null ? String(initial.affiliateRate) : '',
+  } : { ...EMPTY_FORM, date: defaultDate ?? '' });
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const set = (k: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF((p) => ({ ...p, [k]: e.target.value }));
@@ -182,6 +195,20 @@ function BookingForm({ initial, onClose, onSaved }: { initial: Booking | null; o
         <h2 className="font-semibold text-gray-900 text-lg">{initial ? 'Edit booking' : 'New booking'}</h2>
         <button onClick={onClose} className="text-gray-400 hover:text-gray-700 text-xl leading-none">✕</button>
       </div>
+      <div className="mb-3 p-3 bg-gray-50 border border-gray-200 rounded-lg">
+        <span className={label}>Job source</span>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => setF((p) => ({ ...p, jobSource: 'direct' }))} className={`px-3 py-1.5 text-sm rounded-lg border ${f.jobSource !== 'farm_in' ? 'bg-black text-white border-black' : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-100'}`}>Direct booking</button>
+          <button type="button" onClick={() => setF((p) => ({ ...p, jobSource: 'farm_in' }))} className={`px-3 py-1.5 text-sm rounded-lg border ${f.jobSource === 'farm_in' ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-100'}`}>🤝 Farm-in (from affiliate)</button>
+        </div>
+        {f.jobSource === 'farm_in' && (
+          <div className="grid sm:grid-cols-3 gap-3 mt-3">
+            <label><span className={label}>Affiliate company</span><input className={input} value={f.affiliateCompany} onChange={set('affiliateCompany')} placeholder="Operator who sent the job" /></label>
+            <label><span className={label}>Their confirmation #</span><input className={input} value={f.affiliateRef} onChange={set('affiliateRef')} placeholder="Their res #" /></label>
+            <label><span className={label}>Rate they pay you ($)</span><input className={input} type="number" min="0" step="0.01" value={f.affiliateRate} onChange={set('affiliateRate')} /></label>
+          </div>
+        )}
+      </div>
       <div className="grid sm:grid-cols-2 gap-3">
         <label><span className={label}>Customer name *</span><input className={input} value={f.customerName} onChange={set('customerName')} /></label>
         <label><span className={label}>Phone</span><input className={input} value={f.customerPhone} onChange={set('customerPhone')} /></label>
@@ -194,8 +221,10 @@ function BookingForm({ initial, onClose, onSaved }: { initial: Booking | null; o
           </select>
         </label>
         <label className="sm:col-span-2"><span className={label}>Pick-up *</span><input className={input} value={f.pickup} onChange={set('pickup')} /></label>
+        <label className="sm:col-span-2"><span className={label}>Stop (optional)</span><input className={input} value={f.stop} onChange={set('stop')} placeholder="Extra stop en route" /></label>
         <label><span className={label}>Drop-off</span><input className={input} value={f.dropoff} onChange={set('dropoff')} /></label>
         <label><span className={label}>Airport (if any)</span><input className={input} value={f.airport} onChange={set('airport')} /></label>
+        <label><span className={label}>Flight number (optional)</span><input className={input} value={f.flightNumber} onChange={set('flightNumber')} placeholder="e.g. DL123" /></label>
         <label><span className={label}>Date</span><input className={input} type="date" value={f.date} onChange={set('date')} /></label>
         <label><span className={label}>Time</span><input className={input} value={f.time} onChange={set('time')} placeholder="e.g. 3:00 PM" /></label>
         <label><span className={label}>Vehicle</span>
@@ -323,6 +352,7 @@ function BookingCard({ booking, drivers, onUpdate, onCharged, onEdit, onDelete }
           {soon && active && <Pill cls="bg-orange-100 text-orange-800">Pickup soon</Pill>}
           {isPast && active && !isToday && <Pill cls="bg-gray-100 text-gray-500">Past</Pill>}
           {booking.source === 'whatsapp' && <Pill cls="bg-[#25D366]/15 text-[#075E54]">🟢 WhatsApp</Pill>}
+          {booking.jobSource === 'farm_in' && <Pill cls="bg-indigo-100 text-indigo-800">🤝 {booking.affiliateCompany || 'Affiliate'}</Pill>}
           <Pill cls={ride.cls}>{ride.label}</Pill>
           <Pill cls={assigned ? 'bg-teal-100 text-teal-800' : 'bg-red-100 text-red-700'}>{assigned ? `🧑‍✈️ ${booking.assignedDriver}` : 'Unassigned'}</Pill>
           <Pill cls={pay.cls}>{pay.label}</Pill>
@@ -331,9 +361,18 @@ function BookingCard({ booking, drivers, onUpdate, onCharged, onEdit, onDelete }
 
       <div className="grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm text-gray-700 mb-3">
         <div className="sm:col-span-2 font-medium text-gray-900">📅 {booking.date || '—'} {booking.time || ''} · {booking.service}{booking.vehicle ? ` · ${booking.vehicle}` : ''}</div>
+        {booking.jobSource === 'farm_in' && (
+          <div className="sm:col-span-2 bg-indigo-50 border border-indigo-100 rounded-md px-3 py-2 text-indigo-900">
+            🤝 <span className="font-semibold">Farm-in{booking.affiliateCompany ? ` · ${booking.affiliateCompany}` : ''}</span>
+            {booking.affiliateRef && <span className="ml-2 text-indigo-700">Conf# {booking.affiliateRef}</span>}
+            {booking.affiliateRate != null && <span className="ml-2 text-indigo-700">· They pay {money(booking.affiliateRate)}</span>}
+          </div>
+        )}
         <div className="sm:col-span-2"><span className="text-gray-400">Pick-up:</span> {booking.pickup}</div>
+        {booking.stop && <div className="sm:col-span-2"><span className="text-gray-400">Stop:</span> {booking.stop}</div>}
         {booking.dropoff && <div className="sm:col-span-2"><span className="text-gray-400">Drop-off:</span> {booking.dropoff}</div>}
         {booking.airport && <div><span className="text-gray-400">Airport:</span> {booking.airport}</div>}
+        {booking.flightNumber && <div><span className="text-gray-400">Flight:</span> {booking.flightNumber}</div>}
         {booking.hours && <div><span className="text-gray-400">Hours:</span> {booking.hours}</div>}
         {booking.passengers != null && <div><span className="text-gray-400">Passengers:</span> {booking.passengers}</div>}
         {booking.quoteAmount != null && <div><span className="text-gray-400">Quote:</span> {money(booking.quoteAmount)}</div>}
@@ -542,6 +581,8 @@ export default function AdminBookingsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>('today');
+  const [viewMode, setViewMode] = useState<'day' | 'list'>('day');
+  const [selectedDay, setSelectedDay] = useState<Date>(() => startOfDay(new Date()));
   const [search, setSearch] = useState('');
   const [lastLoaded, setLastLoaded] = useState<Date | null>(null);
   const [formOpen, setFormOpen] = useState(false);
@@ -635,6 +676,33 @@ export default function AdminBookingsPage() {
     });
   }, [bookings, filter, search]);
 
+  // --- Day view: ride counts per calendar day + the selected day's rides (time-sorted) ---
+  const countsByDay = useMemo(() => {
+    const m: Record<string, number> = {};
+    for (const b of bookings) {
+      if (b.rideStatus === 'cancelled') continue;
+      const when = parseWhen(b.date, b.time);
+      if (!when) continue;
+      const k = dayKey(when);
+      m[k] = (m[k] || 0) + 1;
+    }
+    return m;
+  }, [bookings]);
+
+  const dayBookings = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const key = dayKey(selectedDay);
+    const matchesSearch = (b: Booking) => !q || [b.customerName, b.customerEmail, b.customerPhone, b.pickup, b.dropoff, b.airport, b.assignedDriver, b.vehicle].some((v) => (v ?? '').toLowerCase().includes(q));
+    return bookings
+      .filter((b) => { const w = parseWhen(b.date, b.time); return w != null && dayKey(w) === key && matchesSearch(b); })
+      .sort((a, b) => (parseWhen(a.date, a.time)?.getTime() ?? 0) - (parseWhen(b.date, b.time)?.getTime() ?? 0));
+  }, [bookings, selectedDay, search]);
+
+  const weekDays = useMemo(() => Array.from({ length: 7 }, (_, i) => addDays(new Date(), i)), []);
+  const selectedKey = dayKey(selectedDay);
+  const todayKey = dayKey(new Date());
+  const listItems = viewMode === 'day' ? dayBookings : visible;
+
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
@@ -651,26 +719,67 @@ export default function AdminBookingsPage() {
         </div>
 
         {driversOpen && <DriversPanel drivers={drivers} onChange={loadDrivers} onClose={() => setDriversOpen(false)} />}
-        {formOpen && <BookingForm initial={editing} onClose={() => setFormOpen(false)} onSaved={load} />}
+        {formOpen && <BookingForm initial={editing} defaultDate={selectedKey} onClose={() => setFormOpen(false)} onSaved={load} />}
 
-        <div className="flex flex-wrap gap-3 mb-4">
-          <StatChip label="Today" count={counts.today} active={filter === 'today'} tone="text-gray-900" onClick={() => setFilter('today')} />
-          <StatChip label="Upcoming trips" count={counts.upcoming} active={filter === 'upcoming'} tone="text-blue-700" onClick={() => setFilter('upcoming')} />
-          <StatChip label="Trip history" count={counts.past} active={filter === 'past'} tone="text-gray-500" onClick={() => setFilter('past')} />
-          <StatChip label="Completed" count={counts.completed} active={filter === 'completed'} tone="text-green-700" onClick={() => setFilter('completed')} />
-          <StatChip label="Unassigned" count={counts.unassigned} active={filter === 'unassigned'} tone="text-red-600" onClick={() => setFilter('unassigned')} />
-          <StatChip label="Unpaid" count={counts.unpaid} active={filter === 'unpaid'} tone="text-amber-600" onClick={() => setFilter('unpaid')} />
-          <StatChip label="All" count={counts.all} active={filter === 'all'} tone="text-gray-900" onClick={() => setFilter('all')} />
+        {/* View toggle: day-centric dispatch vs the classic lists */}
+        <div className="inline-flex rounded-lg border border-gray-300 bg-white p-0.5 mb-4">
+          <button onClick={() => setViewMode('day')} className={`px-3 py-1.5 text-sm rounded-md ${viewMode === 'day' ? 'bg-black text-white' : 'text-gray-600 hover:bg-gray-100'}`}>📅 By day</button>
+          <button onClick={() => setViewMode('list')} className={`px-3 py-1.5 text-sm rounded-md ${viewMode === 'list' ? 'bg-black text-white' : 'text-gray-600 hover:bg-gray-100'}`}>📋 Lists</button>
         </div>
+
+        {viewMode === 'day' ? (
+          <>
+            <div className="flex flex-wrap items-center gap-3 mb-3">
+              <button onClick={() => setSelectedDay(addDays(selectedDay, -1))} aria-label="Previous day" className="w-9 h-9 flex items-center justify-center border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-100 text-lg leading-none">‹</button>
+              <div className="min-w-0">
+                <p className="text-lg font-semibold text-gray-900 leading-tight">
+                  {selectedDay.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
+                  {selectedKey === todayKey && <span className="ml-2 align-middle text-[11px] font-semibold bg-black text-white rounded-full px-2 py-0.5">Today</span>}
+                </p>
+                <p className="text-sm text-gray-500">{dayBookings.length} ride{dayBookings.length !== 1 ? 's' : ''} scheduled</p>
+              </div>
+              <button onClick={() => setSelectedDay(addDays(selectedDay, 1))} aria-label="Next day" className="w-9 h-9 flex items-center justify-center border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-100 text-lg leading-none">›</button>
+              <button onClick={() => setSelectedDay(startOfDay(new Date()))} className="px-3 py-1.5 text-sm border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-100">Today</button>
+              <input type="date" value={selectedKey} onChange={(e) => { const v = e.target.value; if (v) { const [y, m, d] = v.split('-').map(Number); setSelectedDay(new Date(y, m - 1, d)); } }} className="px-3 py-1.5 text-sm border border-gray-300 rounded-lg bg-white sm:ml-auto" />
+            </div>
+
+            <div className="grid grid-cols-7 gap-1.5 sm:gap-2 mb-5">
+              {weekDays.map((d) => {
+                const k = dayKey(d);
+                const c = countsByDay[k] || 0;
+                const sel = k === selectedKey;
+                return (
+                  <button key={k} onClick={() => setSelectedDay(d)} className={`rounded-lg border p-2 text-center transition-colors ${sel ? 'bg-black text-white border-black' : 'bg-white border-gray-200 hover:border-gray-400'}`}>
+                    <div className={`text-[11px] ${sel ? 'text-gray-300' : 'text-gray-400'}`}>{d.toLocaleDateString('en-US', { weekday: 'short' })}</div>
+                    <div className="text-base font-semibold leading-tight">{d.getDate()}</div>
+                    <div className={`text-[11px] mt-0.5 ${c ? (sel ? 'text-white' : 'text-gray-900 font-semibold') : (sel ? 'text-gray-400' : 'text-gray-300')}`}>{c ? `${c} ride${c !== 1 ? 's' : ''}` : '—'}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        ) : (
+          <div className="flex flex-wrap gap-3 mb-4">
+            <StatChip label="Today" count={counts.today} active={filter === 'today'} tone="text-gray-900" onClick={() => setFilter('today')} />
+            <StatChip label="Upcoming trips" count={counts.upcoming} active={filter === 'upcoming'} tone="text-blue-700" onClick={() => setFilter('upcoming')} />
+            <StatChip label="Trip history" count={counts.past} active={filter === 'past'} tone="text-gray-500" onClick={() => setFilter('past')} />
+            <StatChip label="Completed" count={counts.completed} active={filter === 'completed'} tone="text-green-700" onClick={() => setFilter('completed')} />
+            <StatChip label="Unassigned" count={counts.unassigned} active={filter === 'unassigned'} tone="text-red-600" onClick={() => setFilter('unassigned')} />
+            <StatChip label="Unpaid" count={counts.unpaid} active={filter === 'unpaid'} tone="text-amber-600" onClick={() => setFilter('unpaid')} />
+            <StatChip label="All" count={counts.all} active={filter === 'all'} tone="text-gray-900" onClick={() => setFilter('all')} />
+          </div>
+        )}
 
         <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, phone, email, pickup, driver…" className="w-full px-4 py-2.5 border border-gray-300 rounded-lg mb-5 bg-white" />
 
         {error && <div className="bg-red-50 border border-red-200 rounded p-4 text-sm text-red-700 mb-4">{error}</div>}
         {loading && <p className="text-gray-500">Loading…</p>}
-        {!loading && !error && visible.length === 0 && <p className="text-gray-500">No bookings match this view.</p>}
+        {!loading && !error && listItems.length === 0 && (
+          <p className="text-gray-500">{viewMode === 'day' ? `No rides scheduled for ${selectedDay.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}. Use ＋ Add booking to create one.` : 'No bookings match this view.'}</p>
+        )}
 
         <div className="space-y-4">
-          {visible.map((b) => <BookingCard key={b.id} booking={b} drivers={drivers} onUpdate={onUpdate} onCharged={load} onEdit={openEdit} onDelete={onDelete} />)}
+          {listItems.map((b) => <BookingCard key={b.id} booking={b} drivers={drivers} onUpdate={onUpdate} onCharged={load} onEdit={openEdit} onDelete={onDelete} />)}
         </div>
       </div>
     </div>
