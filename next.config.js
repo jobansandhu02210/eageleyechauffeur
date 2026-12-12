@@ -8,6 +8,32 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Past-event guides (World Cup 2026 / US Open 2026 ended): consolidate into the evergreen hubs
+      {
+        source: '/blog/world-cup-2026-nyc-metlife-stadium-transportation-guide',
+        destination: '/world-cup-2026',
+        permanent: true,
+      },
+      {
+        source: '/blog/best-way-to-get-from-jfk-to-metlife-stadium-world-cup-2026',
+        destination: '/world-cup-2026/jfk-to-metlife',
+        permanent: true,
+      },
+      {
+        source: '/blog/ewr-to-metlife-world-cup-2026-transportation',
+        destination: '/world-cup-2026/newark-to-metlife',
+        permanent: true,
+      },
+      {
+        source: '/blog/best-way-to-get-to-metlife-stadium-world-cup-2026',
+        destination: '/world-cup-2026',
+        permanent: true,
+      },
+      {
+        source: '/blog/us-open-tennis-nyc-transportation-guide-2026',
+        destination: '/us-open-2026',
+        permanent: true,
+      },
       {
         source: '/bookings',
         destination: '/book',

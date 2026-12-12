@@ -8,11 +8,11 @@ import { ogDefaults } from '@/lib/og';
 export const metadata: Metadata = {
   title: 'JFK to MetLife Stadium | Event Car Service',
   description:
-    'JFK to MetLife Stadium car service — ~28 miles, direct World Cup 2026, game & concert transfers. Meet & greet all terminals, flat-rate. No surge.',
+    'JFK to MetLife Stadium car service — ~28 miles, direct game & concert transfers. Meet & greet all terminals, flat-rate. No surge.',
   keywords: [
     'JFK to MetLife Stadium',
     'JFK airport MetLife Stadium car service',
-    'JFK to MetLife World Cup 2026',
+    'JFK to MetLife Stadium car service',
     'JFK airport to MetLife chauffeur',
     'JFK to New Jersey MetLife stadium',
     'international arrivals JFK MetLife Stadium',
@@ -23,14 +23,14 @@ export const metadata: Metadata = {
     url: `${getSiteUrl()}/world-cup-2026/jfk-to-metlife`,
     title: 'JFK to MetLife Stadium | Event Car Service | Eagle Eye',
     description:
-      'Direct flat-rate transfer from JFK to MetLife Stadium — ~28 miles, meet & greet at all terminals, flight tracked, post-event pickup. World Cup 2026, games & concerts.',
+      'Direct flat-rate transfer from JFK to MetLife Stadium — ~28 miles, meet & greet at all terminals, flight tracked, post-event pickup. games & concerts.',
   },
 };
 
 const faqs = [
   {
     q: 'How far is MetLife Stadium from JFK, and how long does the drive take?',
-    a: 'MetLife Stadium in East Rutherford, NJ is about 28 miles from JFK — typically a 45–60 minute drive, crossing the city to New Jersey. On event days and during the World Cup, allow extra time: plan to leave JFK at least 90 minutes before you need to be at the stadium, more for a World Cup match. Your chauffeur tracks your flight and live traffic and plans the route accordingly.',
+    a: 'MetLife Stadium in East Rutherford, NJ is about 28 miles from JFK — typically a 45–60 minute drive, crossing the city to New Jersey. On event days, allow extra time: plan to leave JFK at least 90 minutes before you need to be at the stadium, more for a World Cup match. Your chauffeur tracks your flight and live traffic and plans the route accordingly.',
   },
   {
     q: 'Do you provide JFK to MetLife Stadium car service for events?',
@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     q: 'Where does the car drop off and pick up at MetLife on event days?',
-    a: 'On major event and World Cup days there is a security perimeter and managed traffic around MetLife, and permitted drop-off points shift with the event plan. Your chauffeur uses the closest authorized drop to the gates and pre-arranges a specific post-event pickup point, then contacts you on WhatsApp when it is time to walk out.',
+    a: 'On major event days there is a security perimeter and managed traffic around MetLife, and permitted drop-off points shift with the event plan. Your chauffeur uses the closest authorized drop to the gates and pre-arranges a specific post-event pickup point, then contacts you on WhatsApp when it is time to walk out.',
   },
   {
     q: 'How much does JFK to MetLife car service cost?',
@@ -68,7 +68,7 @@ export default function JFKToMetLifePage() {
 
       <section className="bg-brand-black text-brand-white py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-brand-silver text-xs font-semibold tracking-widest uppercase mb-4">MetLife Stadium · International Arrivals · World Cup 2026</div>
+          <div className="text-brand-silver text-xs font-semibold tracking-widest uppercase mb-4">MetLife Stadium · International Arrivals</div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight max-w-4xl mb-6">
             JFK Airport to MetLife Stadium — Car Service
           </h1>
@@ -112,11 +112,11 @@ export default function JFKToMetLifePage() {
 
       <section className="bg-brand-black text-brand-white py-16 lg:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-3xl font-semibold mb-8">World Cup 2026 at MetLife Stadium</h2>
+          <h2 className="font-serif text-3xl font-semibold mb-8">MetLife Stadium at a Glance</h2>
           <div className="grid sm:grid-cols-2 gap-6 mb-8">
             {[
               { stat: '8 matches', label: 'Hosted at MetLife, group stage through the Final' },
-              { stat: 'July 19, 2026', label: 'The FIFA World Cup 26 Final' },
+              { stat: 'July 19, 2026', label: 'Date of the 2026 World Cup Final' },
               { stat: '~82,500', label: 'Stadium capacity' },
               { stat: '~28 miles', label: 'From JFK Airport' },
             ].map((s) => (
@@ -127,12 +127,11 @@ export default function JFKToMetLifePage() {
             ))}
           </div>
           <p className="text-brand-silver text-sm leading-relaxed">
-            MetLife Stadium — playing as &ldquo;New York New Jersey Stadium&rdquo; during the tournament — is the
-            centerpiece venue of FIFA World Cup 26, hosting matches through the Final on Sunday, July 19,
-            2026. As the region&apos;s primary international gateway, JFK will bring in fans from around the
-            world, and reliable ground transportation on match days will be at a premium. Eagle Eye is
-            booking World Cup transfers now — lock in a flat-rate, flight-tracked chauffeur from JFK to the
-            stadium or your hotel, with a pre-arranged pickup for the trip back.
+            MetLife Stadium — playing as &ldquo;New York New Jersey Stadium&rdquo; during the 2026 World Cup, which it
+            hosted through the Final on July 19, 2026 — is home to the NFL&apos;s Giants and Jets and one of the
+            region&apos;s biggest concert venues. Event-day traffic and security perimeters make pre-arranged ground
+            transportation worth it: book a flat-rate, chauffeur-driven transfer to the stadium with a
+            pre-arranged pickup for the trip back.
           </p>
         </div>
       </section>
@@ -201,7 +200,7 @@ export default function JFKToMetLifePage() {
       <section className="bg-brand-black text-white py-12">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-serif text-2xl font-semibold mb-3">Book JFK → MetLife Now</h2>
-          <p className="text-brand-silver text-sm mb-6">Meet &amp; greet · All terminals · Flat-rate · No surge · World Cup 2026</p>
+          <p className="text-brand-silver text-sm mb-6">Meet &amp; greet · All terminals · Flat-rate · No surge</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-4">
             <Link href="/contact" className="inline-block bg-brand-white text-brand-black font-semibold px-8 py-3 text-sm hover:bg-brand-offwhite transition-colors">Request a Quote</Link>
             <a href={`tel:${CONTACT_PHONE_E164}`} className="inline-block border border-brand-silver text-white font-semibold px-8 py-3 text-sm hover:border-brand-white transition-colors">Call {CONTACT_PHONE_DISPLAY}</a>

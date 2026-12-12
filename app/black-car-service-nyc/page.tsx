@@ -8,6 +8,7 @@ import {
   CONTACT_PHONE_E164,
 } from '@/lib/contact';
 import { ogDefaults } from '@/lib/og';
+import { FAQ_PRICE_FINAL, FAQ_CANCELLATION, FAQ_PAYMENT, FAQ_QUOTE_ONLY, FAQ_VS_UBER_TAXI } from '@/lib/faq-shared';
 
 export const metadata: Metadata = {
   title: 'Black Car Service NYC | Luxury Chauffeur & Transfers',
@@ -52,6 +53,11 @@ const faqs = [
     q: 'Can I book a black car for corporate travel?',
     a: 'Yes. We offer corporate accounts with monthly invoicing, executive sedans and SUVs, and consistent professional service for roadshows, client pickups, and daily commutes. Contact us to set up a corporate account.',
   },
+  FAQ_PRICE_FINAL,
+  FAQ_VS_UBER_TAXI,
+  FAQ_PAYMENT,
+  FAQ_QUOTE_ONLY,
+  FAQ_CANCELLATION,
 ];
 
 const services = [
@@ -200,6 +206,81 @@ export default function BlackCarServiceNYCPage() {
               </tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+      {/* WHAT IS BLACK CAR SERVICE */}
+      <section className="bg-brand-offwhite py-20 lg:py-24">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-serif text-3xl lg:text-4xl font-semibold text-brand-black mb-6">
+            What Is Black Car Service in New York City?
+          </h2>
+          <div className="space-y-4 text-brand-grey leading-relaxed">
+            <p>
+              Black car service is pre-arranged, chauffeur-driven ground transportation in a luxury sedan or SUV. In New York City these are licensed for-hire vehicles regulated by the Taxi &amp; Limousine Commission (TLC). Unlike a yellow taxi, a black car can&apos;t be hailed on the street — you reserve it in advance, so your driver, vehicle and pickup time are set before you travel.
+            </p>
+            <p>
+              That makes it the usual choice when timing matters: airport transfers where a flight may be delayed, client pickups, early-morning departures, events, and any trip where you want a professional driver who handles the luggage and the route. Eagle Eye Chauffeur provides black car service in Manhattan, Brooklyn, Queens, the Bronx and Staten Island, to JFK, LaGuardia, Newark and Westchester airports, and to Long Island, New Jersey, Connecticut and the Hamptons.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section className="bg-brand-white py-20 lg:py-24">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-serif text-3xl lg:text-4xl font-semibold text-brand-black text-center mb-12">
+            How Booking a Black Car Works
+          </h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              { n: '1', t: 'Get your quote', b: 'Enter your pickup, drop-off, date, time and vehicle on the booking page for an instant quote. Prefer to ask first? Send a quote request with no card, or call, text or WhatsApp us.' },
+              { n: '2', t: 'Confirm your ride', b: 'Save a card securely to confirm. You are not charged when you book — the final fare is charged after your trip. You receive a confirmation email straight away.' },
+              { n: '3', t: 'Ride with a chauffeur', b: 'Your chauffeur arrives at the agreed time. For airport pickups we track your flight and meet you at arrivals with a name sign, so delays do not leave you stranded.' },
+            ].map((x) => (
+              <div key={x.n} className="border border-brand-light p-6">
+                <div className="font-serif text-3xl font-semibold text-brand-black mb-3">{x.n}</div>
+                <h3 className="font-semibold text-brand-black mb-2">{x.t}</h3>
+                <p className="text-sm text-brand-grey leading-relaxed">{x.b}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WHEN TO CHOOSE */}
+      <section className="bg-brand-offwhite py-20 lg:py-24">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-serif text-3xl lg:text-4xl font-semibold text-brand-black mb-8">
+            When a Black Car Is the Better Choice
+          </h2>
+          <ul className="space-y-4 text-brand-grey leading-relaxed">
+            <li><strong className="text-brand-black">Airport arrivals and departures.</strong> Flight tracking and a waiting driver matter most after a long flight or a late landing. See <Link href="/services/airport" className="underline hover:no-underline">airport car service</Link>.</li>
+            <li><strong className="text-brand-black">Business travel.</strong> Consistent vehicles, professional drivers and one monthly invoice through a <Link href="/corporate-accounts" className="underline hover:no-underline">corporate account</Link>.</li>
+            <li><strong className="text-brand-black">Events and occasions.</strong> Weddings, galas, concerts and stadium nights, with a pre-arranged pickup so you are not hunting for a ride in the crowd.</li>
+            <li><strong className="text-brand-black">A full day of stops.</strong> <Link href="/services/hourly" className="underline hover:no-underline">Hourly chauffeur hire</Link> keeps one driver and one vehicle with you between meetings.</li>
+            <li><strong className="text-brand-black">Groups and luggage.</strong> SUVs carry up to 6 passengers with 6 bags; Sprinter vans carry larger groups. See the <Link href="/fleet" className="underline hover:no-underline">fleet</Link>.</li>
+            <li><strong className="text-brand-black">Longer trips.</strong> Door-to-door to Long Island, the Hamptons, New Jersey, Connecticut or beyond without a train or parking.</li>
+          </ul>
+        </div>
+      </section>
+
+      {/* HOW TO CHOOSE A COMPANY */}
+      <section className="bg-brand-white py-20 lg:py-24">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-serif text-3xl lg:text-4xl font-semibold text-brand-black mb-6">
+            How to Choose a Black Car Company in NYC
+          </h2>
+          <p className="text-brand-grey leading-relaxed mb-6">
+            Whichever company you book, check these before you confirm:
+          </p>
+          <ul className="list-disc pl-6 space-y-3 text-brand-grey leading-relaxed">
+            <li>Drivers and vehicles are licensed by the NYC Taxi &amp; Limousine Commission and the company carries commercial insurance.</li>
+            <li>The price is stated up front, including tolls, and you know what can change it (extra stops, waiting time, a new route).</li>
+            <li>The cancellation policy is written down — ours is free up to 3 hours before a ride, or 24 hours for hourly and event bookings.</li>
+            <li>Airport pickups include flight tracking and a clear meeting point.</li>
+            <li>A real person answers by phone or WhatsApp at any hour if plans change.</li>
+          </ul>
         </div>
       </section>
 

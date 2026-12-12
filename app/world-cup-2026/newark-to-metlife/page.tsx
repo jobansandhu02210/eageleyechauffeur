@@ -8,11 +8,11 @@ import { ogDefaults } from '@/lib/og';
 export const metadata: Metadata = {
   title: 'Newark to MetLife Stadium Car Service',
   description:
-    'Newark Airport (EWR) to MetLife Stadium — the closest airport, ~10 miles / 15 min. Flat-rate World Cup 2026, game & concert transfers. Meet & greet, no surge.',
+    'Newark Airport (EWR) to MetLife Stadium — the closest airport, ~10 miles / 15 min. Flat-rate game & concert transfers. Meet & greet, no surge.',
   keywords: [
     'Newark Airport to MetLife Stadium',
     'EWR to MetLife Stadium',
-    'EWR to MetLife World Cup 2026',
+    'EWR to MetLife Stadium car service',
     'Newark airport MetLife car service',
     'closest airport to MetLife Stadium',
     'Newark to MetLife chauffeur',
@@ -23,14 +23,14 @@ export const metadata: Metadata = {
     url: `${getSiteUrl()}/world-cup-2026/newark-to-metlife`,
     title: 'Newark to MetLife Stadium Car Service | Eagle Eye',
     description:
-      'EWR is the closest airport to MetLife — ~10 miles, ~15 minutes. Flat-rate, flight-tracked transfers for World Cup 2026, games & concerts, with post-event pickup.',
+      'EWR is the closest airport to MetLife — ~10 miles, ~15 minutes. Flat-rate, flight-tracked transfers for games & concerts, with post-event pickup.',
   },
 };
 
 const faqs = [
   {
     q: 'How far is Newark Airport from MetLife Stadium, and how long is the drive?',
-    a: 'Newark Liberty International Airport (EWR) is approximately 10 miles from MetLife Stadium — the closest major airport. The drive is typically 15–25 minutes up the New Jersey Turnpike to NJ Route 3. On event days and during the World Cup, allow extra time for stadium traffic, but EWR remains the fastest airport option for MetLife.',
+    a: 'Newark Liberty International Airport (EWR) is approximately 10 miles from MetLife Stadium — the closest major airport. The drive is typically 15–25 minutes up the New Jersey Turnpike to NJ Route 3. On event days, allow extra time for stadium traffic, but EWR remains the fastest airport option for MetLife.',
   },
   {
     q: 'Do you provide EWR to MetLife Stadium car service for events?',
@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     q: 'Where does the car drop off and pick up at MetLife on event days?',
-    a: 'On major event and World Cup days there is a security perimeter and managed traffic around MetLife, and permitted drop-off points shift with the event plan. Your chauffeur uses the closest authorized drop to the gates and pre-arranges a specific post-event pickup point, then contacts you on WhatsApp when it is time to walk out.',
+    a: 'On major event days there is a security perimeter and managed traffic around MetLife, and permitted drop-off points shift with the event plan. Your chauffeur uses the closest authorized drop to the gates and pre-arranges a specific post-event pickup point, then contacts you on WhatsApp when it is time to walk out.',
   },
   {
     q: 'Can you take me from EWR to my hotel first, then to MetLife?',
@@ -68,14 +68,14 @@ export default function NewarkToMetLifePage() {
 
       <section className="bg-brand-black text-brand-white py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-brand-silver text-xs font-semibold tracking-widest uppercase mb-4">MetLife Stadium · Closest Airport · World Cup 2026</div>
+          <div className="text-brand-silver text-xs font-semibold tracking-widest uppercase mb-4">MetLife Stadium · Closest Airport</div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight max-w-4xl mb-6">
             Newark Airport (EWR) to MetLife Stadium — Transfer
           </h1>
           <p className="text-brand-silver text-lg max-w-2xl leading-relaxed mb-3">
             EWR is the closest major airport to MetLife Stadium — just 10 miles, about 15 minutes up the
             NJ Turnpike. The fastest airport-to-stadium transfer for any World Cup match, game, or concert.
-            Meet &amp; greet at arrivals, flat-rate pricing, no surge. Host of the World Cup Final on July 19, 2026.
+            Meet &amp; greet at arrivals, flat-rate pricing, no surge. Host of the 2026 World Cup Final.
           </p>
           <div className="flex flex-wrap gap-6 text-sm text-brand-silver mb-8">
             <span>📍 ~10 miles to MetLife</span>
@@ -112,11 +112,11 @@ export default function NewarkToMetLifePage() {
 
       <section className="bg-brand-black text-brand-white py-16 lg:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-3xl font-semibold mb-8">World Cup 2026 at MetLife Stadium</h2>
+          <h2 className="font-serif text-3xl font-semibold mb-8">MetLife Stadium at a Glance</h2>
           <div className="grid sm:grid-cols-2 gap-6 mb-8">
             {[
               { stat: '8 matches', label: 'Hosted at MetLife, group stage through the Final' },
-              { stat: 'July 19, 2026', label: 'The FIFA World Cup 26 Final' },
+              { stat: 'July 19, 2026', label: 'Date of the 2026 World Cup Final' },
               { stat: '~82,500', label: 'Stadium capacity' },
               { stat: '~10 miles', label: 'From Newark (EWR) — the closest airport' },
             ].map((s) => (
@@ -127,11 +127,10 @@ export default function NewarkToMetLifePage() {
             ))}
           </div>
           <p className="text-brand-silver text-sm leading-relaxed">
-            MetLife Stadium — playing as &ldquo;New York New Jersey Stadium&rdquo; during the tournament — is the
-            centerpiece venue of FIFA World Cup 26, hosting matches through the Final on Sunday, July 19,
-            2026. Newark&apos;s proximity makes it the smartest arrival airport for match days, and reliable
-            ground transportation will still be at a premium. Eagle Eye is booking World Cup transfers now —
-            lock in a flat-rate, flight-tracked chauffeur from EWR to the stadium or your hotel, with a
+            MetLife Stadium — playing as &ldquo;New York New Jersey Stadium&rdquo; during the 2026 World Cup, which it
+            hosted through the Final on July 19, 2026 — is home to the NFL&apos;s Giants and Jets and one of the
+            region&apos;s biggest concert venues. Event-day traffic and security perimeters make pre-arranged ground
+            transportation worth it: book a flat-rate, chauffeur-driven transfer to the stadium with a
             pre-arranged pickup for the trip back.
           </p>
         </div>
@@ -200,7 +199,7 @@ export default function NewarkToMetLifePage() {
       <section className="bg-brand-black text-white py-12">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-serif text-2xl font-semibold mb-3">Book EWR → MetLife Now</h2>
-          <p className="text-brand-silver text-sm mb-6">Meet &amp; greet · Flat-rate · Direct to stadium · No surge · World Cup 2026</p>
+          <p className="text-brand-silver text-sm mb-6">Meet &amp; greet · Flat-rate · Direct to stadium · No surge</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-4">
             <Link href="/contact" className="inline-block bg-brand-white text-brand-black font-semibold px-8 py-3 text-sm hover:bg-brand-offwhite transition-colors">Request a Quote</Link>
             <a href={`tel:${CONTACT_PHONE_E164}`} className="inline-block border border-brand-silver text-white font-semibold px-8 py-3 text-sm hover:border-brand-white transition-colors">Call {CONTACT_PHONE_DISPLAY}</a>

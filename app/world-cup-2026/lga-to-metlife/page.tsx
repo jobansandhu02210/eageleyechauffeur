@@ -8,11 +8,11 @@ import { ogDefaults } from '@/lib/og';
 export const metadata: Metadata = {
   title: 'LaGuardia to MetLife Stadium Car Service',
   description:
-    'LaGuardia (LGA) to MetLife Stadium — ~18 miles, direct World Cup 2026, game & concert transfers. Meet & greet at Terminal B & C, flat-rate. No surge.',
+    'LaGuardia (LGA) to MetLife Stadium — ~18 miles, direct game & concert transfers. Meet & greet at Terminal B & C, flat-rate. No surge.',
   keywords: [
     'LaGuardia to MetLife Stadium',
     'LGA to MetLife Stadium',
-    'LGA to MetLife World Cup 2026',
+    'LGA to MetLife Stadium car service',
     'LaGuardia airport MetLife car service',
     'LGA to New Jersey MetLife',
     'LaGuardia to MetLife chauffeur',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     url: `${getSiteUrl()}/world-cup-2026/lga-to-metlife`,
     title: 'LaGuardia to MetLife Stadium Car Service | Eagle Eye',
     description:
-      'Direct flat-rate transfer from LGA to MetLife Stadium — ~18 miles, meet & greet at Terminal B & C, flight tracked, post-event pickup. World Cup 2026, games & concerts.',
+      'Direct flat-rate transfer from LGA to MetLife Stadium — ~18 miles, meet & greet at Terminal B & C, flight tracked, post-event pickup. games & concerts.',
   },
 };
 
@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     q: 'Where does the car drop off and pick up at MetLife on event days?',
-    a: 'On major event and World Cup days there is a security perimeter and managed traffic around MetLife, and permitted drop-off points shift with the event plan. Your chauffeur uses the closest authorized drop to the gates and pre-arranges a specific post-event pickup point, then contacts you on WhatsApp when it is time to walk out.',
+    a: 'On major event days there is a security perimeter and managed traffic around MetLife, and permitted drop-off points shift with the event plan. Your chauffeur uses the closest authorized drop to the gates and pre-arranges a specific post-event pickup point, then contacts you on WhatsApp when it is time to walk out.',
   },
   {
     q: 'How much does LGA to MetLife car service cost?',
@@ -68,14 +68,14 @@ export default function LGAToMetLifePage() {
 
       <section className="bg-brand-black text-brand-white py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-brand-silver text-xs font-semibold tracking-widest uppercase mb-4">MetLife Stadium · LaGuardia Airport Transfer · World Cup 2026</div>
+          <div className="text-brand-silver text-xs font-semibold tracking-widest uppercase mb-4">MetLife Stadium · LaGuardia Airport Transfer</div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight max-w-4xl mb-6">
             LaGuardia (LGA) to MetLife Stadium — Transfer
           </h1>
           <p className="text-brand-silver text-lg max-w-2xl leading-relaxed mb-3">
             Direct, no-connection transfer from LaGuardia to MetLife Stadium — about 18 miles, roughly
             35 minutes on a normal day. Meet &amp; greet at the rebuilt Terminal B or C, flat-rate pricing,
-            no surge ever. Host of the 2026 World Cup Final on July 19, 2026.
+            no surge ever. Host of the 2026 World Cup Final.
           </p>
           <div className="flex flex-wrap gap-6 text-sm text-brand-silver mb-8">
             <span>📍 ~18 miles to MetLife</span>
@@ -112,11 +112,11 @@ export default function LGAToMetLifePage() {
 
       <section className="bg-brand-black text-brand-white py-16 lg:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-3xl font-semibold mb-8">World Cup 2026 at MetLife Stadium</h2>
+          <h2 className="font-serif text-3xl font-semibold mb-8">MetLife Stadium at a Glance</h2>
           <div className="grid sm:grid-cols-2 gap-6 mb-8">
             {[
               { stat: '8 matches', label: 'Hosted at MetLife, group stage through the Final' },
-              { stat: 'July 19, 2026', label: 'The FIFA World Cup 26 Final' },
+              { stat: 'July 19, 2026', label: 'Date of the 2026 World Cup Final' },
               { stat: '~82,500', label: 'Stadium capacity' },
               { stat: '~18 miles', label: 'From LaGuardia (LGA)' },
             ].map((s) => (
@@ -127,12 +127,11 @@ export default function LGAToMetLifePage() {
             ))}
           </div>
           <p className="text-brand-silver text-sm leading-relaxed">
-            MetLife Stadium — playing as &ldquo;New York New Jersey Stadium&rdquo; during the tournament — is the
-            centerpiece venue of FIFA World Cup 26, hosting matches through the Final on Sunday, July 19,
-            2026. LaGuardia is an easy domestic gateway for fans flying in from around North America, and
-            reliable ground transportation on match days will be at a premium. Eagle Eye is booking World
-            Cup transfers now — lock in a flat-rate, flight-tracked chauffeur from LGA to the stadium or your
-            hotel, with a pre-arranged pickup for the trip back.
+            MetLife Stadium — playing as &ldquo;New York New Jersey Stadium&rdquo; during the 2026 World Cup, which it
+            hosted through the Final on July 19, 2026 — is home to the NFL&apos;s Giants and Jets and one of the
+            region&apos;s biggest concert venues. Event-day traffic and security perimeters make pre-arranged ground
+            transportation worth it: book a flat-rate, chauffeur-driven transfer to the stadium with a
+            pre-arranged pickup for the trip back.
           </p>
         </div>
       </section>
@@ -195,7 +194,7 @@ export default function LGAToMetLifePage() {
       <section className="bg-brand-black text-white py-12">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-serif text-2xl font-semibold mb-3">Book LGA → MetLife Now</h2>
-          <p className="text-brand-silver text-sm mb-6">Meet &amp; greet · Direct transfer · Flat-rate · No surge · World Cup 2026</p>
+          <p className="text-brand-silver text-sm mb-6">Meet &amp; greet · Direct transfer · Flat-rate · No surge</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-4">
             <Link href="/contact" className="inline-block bg-brand-white text-brand-black font-semibold px-8 py-3 text-sm hover:bg-brand-offwhite transition-colors">Request a Quote</Link>
             <a href={`tel:${CONTACT_PHONE_E164}`} className="inline-block border border-brand-silver text-white font-semibold px-8 py-3 text-sm hover:border-brand-white transition-colors">Call {CONTACT_PHONE_DISPLAY}</a>

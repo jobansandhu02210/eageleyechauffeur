@@ -7,7 +7,7 @@ import { ogDefaults } from '@/lib/og';
 import UsOpenRelatedRoutes from '@/components/UsOpenRelatedRoutes';
 
 export const metadata: Metadata = {
-  title: 'NYC Hotel to US Open 2026 | Chauffeur Service',
+  title: 'NYC Hotel to US Open | Chauffeur Service',
   description:
     'NYC hotel to US Open chauffeur service. Concierge pickup from any Manhattan hotel — Times Square, Midtown, Tribeca, UES. Flat-rate, post-match return.',
   keywords: [
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     'hotel shuttle US Open tennis',
     'Times Square to US Open',
     'Midtown hotel to Billie Jean King Tennis Center',
-    'NYC hotel chauffeur US Open 2026',
+    'NYC hotel chauffeur US Open',
   ],
   alternates: { canonical: `${getSiteUrl()}/us-open-2026/nyc-hotel-to-us-open` },
   openGraph: { ...ogDefaults, url: `${getSiteUrl()}/us-open-2026/nyc-hotel-to-us-open` },
@@ -48,7 +48,7 @@ export default function NYCHotelToUSOpenPage() {
 
       <section className="bg-brand-black text-brand-white py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-brand-silver text-xs font-semibold tracking-widest uppercase mb-4">US Open 2026 · Concierge Hotel Pickup</div>
+          <div className="text-brand-silver text-xs font-semibold tracking-widest uppercase mb-4">US Open · Concierge Hotel Pickup</div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight max-w-4xl mb-6">
             NYC Hotel to the US Open — Chauffeur Service
           </h1>
@@ -70,7 +70,7 @@ export default function NYCHotelToUSOpenPage() {
 
       <section className="bg-brand-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl font-semibold text-brand-black mb-6">Hotels We Serve for US Open 2026</h2>
+          <h2 className="font-serif text-2xl font-semibold text-brand-black mb-6">Hotels We Serve for the US Open</h2>
           <div className="grid md:grid-cols-2 gap-5">
             {hotels.map((h) => (
               <div key={h.area} className="border border-brand-light bg-brand-offwhite p-5">

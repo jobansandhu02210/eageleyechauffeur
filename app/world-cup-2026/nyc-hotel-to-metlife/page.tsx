@@ -8,7 +8,7 @@ import { ogDefaults } from '@/lib/og';
 export const metadata: Metadata = {
   title: 'NYC Hotel to MetLife Stadium | Chauffeur Service',
   description:
-    'NYC hotel to MetLife Stadium chauffeur service for World Cup 2026, games & concerts. Concierge pickup from any Manhattan hotel. Flat-rate, post-event pickup.',
+    'NYC hotel to MetLife Stadium chauffeur service for games & concerts. Concierge pickup from any Manhattan hotel. Flat-rate, post-event pickup.',
   keywords: [
     'NYC hotel to MetLife Stadium',
     'Manhattan hotel to MetLife Stadium',

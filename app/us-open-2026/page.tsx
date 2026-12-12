@@ -7,7 +7,7 @@ import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'US Open Car Service 2026 | Flushing Meadows | Eagle Eye',
+    absolute: 'US Open Car Service | Flushing Meadows | Eagle Eye',
   },
   description:
     'US Open car service to the Billie Jean King National Tennis Center, Flushing Meadows. Flat-rate chauffeur from Manhattan, JFK, LGA & EWR. No surge, ever.',
@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     'US Open shuttle NYC',
     'how to get to the US Open tennis',
     'US Open black car service',
-    'US Open 2026 transportation',
+    'US Open transportation',
   ],
   alternates: { canonical: `${getSiteUrl()}/us-open-2026` },
   openGraph: {
     ...ogDefaults,
     url: `${getSiteUrl()}/us-open-2026`,
-    title: 'US Open Car Service 2026 | Eagle Eye Chauffeur',
+    title: 'US Open Car Service | Eagle Eye Chauffeur',
     description:
       'Flat-rate chauffeur service to the US Open at the Billie Jean King National Tennis Center. Manhattan, JFK, LGA, EWR & Long Island pickups. No surge, pre-arranged post-match pickup.',
     images: [{ url: `${getSiteUrl()}/og-image.jpg`, width: 1200, height: 630, alt: 'US Open Car Service' }],
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 const eventTypes = [
   { title: 'Day Sessions', note: 'Matches from ~11am', desc: 'Beat the morning rush into Flushing Meadows — arrive relaxed, not stressed about parking or the 7 train.' },
   { title: 'Night Sessions', note: 'Prime-time matches, ~7pm start', desc: 'The biggest matches of the tournament. Sessions run late — we pre-arrange your pickup so you are not stuck in the exit crowd at midnight.' },
-  { title: 'Fan Week & Qualifying', note: 'Aug 23–29, 2026', desc: 'Lower-cost tickets, same great tennis. We serve every day of the tournament, not just the finals.' },
+  { title: 'Fan Week & Qualifying', note: 'Late August', desc: 'Lower-cost tickets, same great tennis. We serve every day of the tournament, not just the finals.' },
   { title: 'Suites & Corporate Hospitality', note: 'SUVs & Sprinter vans', desc: 'Client entertainment and group outings to the US Open. Keep your group together in one vehicle, one flat rate.' },
 ];
 
@@ -146,13 +146,13 @@ export default function USOpenPage() {
         <div className="absolute inset-0 bg-gradient-to-br from-brand-black via-brand-charcoal to-brand-black opacity-90" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="inline-flex items-center gap-2 bg-brand-charcoal/80 border border-brand-dark text-brand-silver text-xs font-semibold px-4 py-2 mb-6 tracking-wide uppercase">
-            US Open 2026 · Aug 23 – Sept 13 · Flushing Meadows, Queens
+            US Open · Late Aug – Mid Sept · Flushing Meadows, Queens
           </div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight max-w-4xl mb-6">
             US Open Car Service
           </h1>
           <p className="text-brand-silver text-lg max-w-2xl leading-relaxed mb-4">
-            Flat-rate chauffeur service to the USTA Billie Jean King National Tennis Center for every session of the 2026 US Open. No surge pricing, no parking-lot gridlock, no fighting the crowd for the LIRR. Just a professional driver waiting at your door.
+            Flat-rate chauffeur service to the USTA Billie Jean King National Tennis Center for every session of the US Open. No surge pricing, no parking-lot gridlock, no fighting the crowd for the LIRR. Just a professional driver waiting at your door.
           </p>
           <p className="text-brand-silver text-sm mb-10 max-w-xl">
             Serving Manhattan, JFK, LaGuardia (LGA), Newark (EWR), Long Island, and all NYC hotels.
@@ -175,7 +175,7 @@ export default function USOpenPage() {
       <section className="bg-brand-charcoal border-y border-brand-dark text-brand-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-sm">
-            <div><div className="text-2xl font-bold">Aug 23 – Sept 13</div><div className="text-brand-silver mt-1">2026 Tournament Dates</div></div>
+            <div><div className="text-2xl font-bold">Late Aug – Mid Sept</div><div className="text-brand-silver mt-1">Annual Tournament Dates</div></div>
             <div><div className="text-2xl font-bold">~15 min</div><div className="text-brand-silver mt-1">From LaGuardia (LGA)</div></div>
             <div><div className="text-2xl font-bold">Flat Rate</div><div className="text-brand-silver mt-1">No Surge, Ever</div></div>
             <div><div className="text-2xl font-bold">24/7</div><div className="text-brand-silver mt-1">Booking Available</div></div>

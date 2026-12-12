@@ -40,7 +40,7 @@ export default function EWRToUSOpenPage() {
 
       <section className="bg-brand-black text-brand-white py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-brand-silver text-xs font-semibold tracking-widest uppercase mb-4">US Open 2026 · International Arrivals</div>
+          <div className="text-brand-silver text-xs font-semibold tracking-widest uppercase mb-4">US Open · International Arrivals</div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight max-w-4xl mb-6">
             Newark Airport to the US Open — Car Service
           </h1>

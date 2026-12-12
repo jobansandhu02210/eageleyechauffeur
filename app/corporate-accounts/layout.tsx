@@ -3,29 +3,14 @@ import { getSiteUrl } from '@/lib/site';
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: {
-    absolute:
-      'Corporate Car Service Account | Monthly Billing | Eagle Eye',
-  },
+  title: 'Corporate Car Service NYC | Business Accounts',
   description:
-    'Set up a corporate car service account with Eagle Eye Chauffeur. Monthly invoicing, dedicated coordinator, executive black car for NYC companies.',
-  keywords: [
-    'corporate car service account NYC',
-    'monthly billing black car Manhattan',
-    'fleet car service for companies NYC',
-    'executive assistant car service NYC',
-    'corporate chauffeur account',
-  ],
+    'Corporate black car accounts for NYC businesses: monthly invoicing, a dedicated coordinator, executive roadshows, and flat-rate airport transfers. 24/7.',
   alternates: { canonical: `${getSiteUrl()}/corporate-accounts` },
-  openGraph: {
-    ...ogDefaults,
-    url: `${getSiteUrl()}/corporate-accounts`,
-    title: 'Corporate Car Service Account | Monthly Billing | Eagle Eye',
-    description:
-      'Set up a corporate car service account with Eagle Eye Chauffeur. Monthly invoicing, dedicated coordinator, executive black car for NYC companies.',
-  },
+  openGraph: { ...ogDefaults, url: `${getSiteUrl()}/corporate-accounts` },
+  robots: { index: true, follow: true },
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+export default function CorporateAccountsLayout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
 }

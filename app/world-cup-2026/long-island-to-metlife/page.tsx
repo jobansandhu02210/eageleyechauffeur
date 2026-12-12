@@ -89,7 +89,7 @@ export default function LongIslandToMetLifePage() {
             Long Island fan, that means the trip crosses the entire city: down the Long Island Expressway, through Queens,
             and either across Manhattan via the Queens-Midtown and Lincoln Tunnels or over the Throgs Neck/Whitestone
             Bridge to the Cross Bronx Expressway and George Washington Bridge. It is one of the more traffic-sensitive
-            drives in the region — and on a World Cup match day, every one of those crossings is under pressure.
+            drives in the region — and on a big event day, every one of those crossings is under pressure.
           </p>
           <p className="text-brand-grey leading-relaxed mb-4">
             That is exactly why a pre-booked chauffeur beats driving yourself for this route. Your driver monitors both
@@ -98,9 +98,9 @@ export default function LongIslandToMetLifePage() {
             tournament.
           </p>
           <p className="text-brand-grey leading-relaxed">
-            <strong className="text-brand-black">World Cup 2026 note:</strong> MetLife Stadium hosts 8 matches, including
-            the <strong className="text-brand-black">Final on Sunday, July 19, 2026</strong>. Demand for cars and parking
-            across the NY/NJ area will peak on match days, so Long Island fans should book their transportation as early
+            <strong className="text-brand-black">Event-day note:</strong> MetLife Stadium hosted eight 2026 World Cup matches and
+            continues to host Giants and Jets games and major concerts. Demand for cars and parking
+            across the NY/NJ area peaks on event days, so Long Island fans should book their transportation as early
             as possible.
           </p>
         </div>
