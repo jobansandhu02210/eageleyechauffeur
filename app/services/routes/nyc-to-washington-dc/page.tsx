@@ -6,7 +6,7 @@ import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, WHATSAPP_BOOKING_URL } from 
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'NYC to Washington DC Car Service | Private Chauffeur',
+  title: 'NYC to Washington DC Car Service | Chauffeur',
   description:
     'NYC to Washington DC car service — flat-rate private chauffeur from Manhattan, Brooklyn, JFK, LGA, or EWR to Washington DC. ~4–5 hours.',
   alternates: {

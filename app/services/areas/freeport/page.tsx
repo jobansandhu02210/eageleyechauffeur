@@ -6,13 +6,13 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Freeport Car Service | JFK & LGA Transfers Nassau',
+  title: 'Freeport Car Service | JFK & LGA Transfers',
   description:
     'Freeport NY black car service — flat-rate JFK, LGA & EWR airport transfers, Nautical Mile nights & Jones Beach runs. South Shore Nassau. No surge pricing.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/freeport` },
   openGraph: {
     ...ogDefaults,
-    title: 'Freeport Car Service | JFK & LGA Transfers Nassau | Eagle Eye',
+    title: 'Freeport Car Service | JFK & LGA Transfers | Eagle Eye',
     description:
       'Freeport NY black car service — flat-rate airport transfers plus Nautical Mile and Jones Beach runs. No surge pricing. Book Eagle Eye 24/7.',
     url: `${getSiteUrl()}/services/areas/freeport`,

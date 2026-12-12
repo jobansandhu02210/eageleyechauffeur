@@ -6,13 +6,13 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Ronkonkoma Car Service | MacArthur (ISP), JFK & LIRR',
+  title: 'Ronkonkoma Car Service | MacArthur ISP & JFK',
   description:
     'Ronkonkoma NY black car service — flat-rate MacArthur (ISP), JFK, LGA & EWR transfers and LIRR-hub connections in central Suffolk. No surge pricing.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/ronkonkoma` },
   openGraph: {
     ...ogDefaults,
-    title: 'Ronkonkoma Car Service | MacArthur (ISP), JFK & LIRR | Eagle Eye',
+    title: 'Ronkonkoma Car Service | MacArthur ISP & JFK | Eagle Eye',
     description:
       'Ronkonkoma NY black car service — MacArthur (ISP) minutes away, plus flat-rate JFK, LGA & EWR transfers and LIRR-hub connections. No surge. Book Eagle Eye 24/7.',
     url: `${getSiteUrl()}/services/areas/ronkonkoma`,

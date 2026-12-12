@@ -6,7 +6,7 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Bronx to JFK Airport Car Service | Eagle Eye NYC',
+  title: 'Bronx to JFK Airport Car Service',
   description:
     'Bronx to JFK Airport black car service — flat rates, professional chauffeur, door-to-door from Riverdale, Fordham, Co-op City, Parkchester & all.',
   alternates: {

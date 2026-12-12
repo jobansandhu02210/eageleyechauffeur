@@ -6,13 +6,13 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Morristown NJ Car Service | Airport & NYC Transfers',
+  title: 'Morristown NJ Car Service | NYC & Airport Rides',
   description:
     'Morristown NJ black car service — airport transfers to EWR & JFK, NYC rides, Morris County corporate travel. TLC-licensed chauffeurs, flat rates.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/morristown-nj` },
   openGraph: {
     ...ogDefaults,
-    title: 'Morristown NJ Car Service | Airport & NYC Transfers | Eagle Eye',
+    title: 'Morristown NJ Car Service | NYC & Airport Rides | Eagle Eye',
     description:
       'Morristown NJ black car service — airport transfers to EWR & JFK, NYC rides, Morris County corporate travel. TLC-licensed chauffeurs, flat rates.',
     url: `${getSiteUrl()}/services/areas/morristown-nj`,

@@ -6,13 +6,13 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Summit NJ Black Car Service | NYC & Airport Transfers',
+  title: 'Summit NJ Car Service | NYC & Airport Rides',
   description:
     'Summit NJ black car service — airport transfers to EWR & JFK, door-to-door Manhattan rides. Union County luxury chauffeur, flat rates, TLC-licensed.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/summit-nj` },
   openGraph: {
     ...ogDefaults,
-    title: 'Summit NJ Black Car Service | NYC & Airport Transfers | Eagle Eye',
+    title: 'Summit NJ Car Service | NYC & Airport Rides | Eagle Eye',
     description:
       'Summit NJ black car service — airport transfers to EWR & JFK, door-to-door Manhattan rides. Union County luxury chauffeur, flat rates, TLC-licensed.',
     url: `${getSiteUrl()}/services/areas/summit-nj`,

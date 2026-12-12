@@ -24,8 +24,9 @@ const company = [
   { href: '/contact', label: 'Contact' },
   { href: '/book', label: 'Book Now' },
   { href: '/pricing', label: 'Pricing & Rates' },
+  { href: '/corporate-accounts', label: 'Corporate Accounts' },
   { href: '/world-cup-2026', label: 'MetLife Stadium' },
-  { href: '/us-open-2026', label: 'US Open 2026' },
+  { href: '/us-open-2026', label: 'US Open Transfers' },
   { href: '/referrals', label: 'Refer & Earn $50' },
   { href: '/blog', label: 'Blog' },
 ];

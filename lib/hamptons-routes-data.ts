@@ -460,7 +460,7 @@ export function buildHamptonsRouteMeta(route: HamptonsRouteData): { title: strin
     `${o} to ${d} Car Service | Hamptons Transfer | Eagle Eye`,
     `${o} to ${d} Car Service | Eagle Eye`,
   ];
-  const title = titleOptions.find((t) => t.length <= 65) ?? titleOptions[1];
+  const title = titleOptions.find((t) => t.length <= 60) ?? titleOptions[1];
   const descOptions = [
     `${o} to ${d} car service — flat-rate Hamptons chauffeur, door-to-door pickup, no surge. Drive time ${route.driveTimeLabel}. Book Eagle Eye.`,
     `${o} to ${d} car service — flat-rate chauffeur, door-to-door, no surge. Drive time ${route.driveTimeLabel}. Book Eagle Eye.`,

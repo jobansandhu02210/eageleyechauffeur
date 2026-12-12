@@ -11,7 +11,7 @@ import {
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Wedding Car Service NYC | Luxury Bridal Chauffeur',
+  title: 'Wedding Car Service NYC | Bridal Chauffeur',
   description:
     'Wedding car service NYC — luxury black car and chauffeur for the bride, groom, bridal party, and guests. Flat-rate pricing, TLC licensed, available.',
   keywords: [
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...ogDefaults,
     url: `${getSiteUrl()}/services/wedding`,
-    title: 'Wedding Car Service NYC | Luxury Bridal Chauffeur | Eagle Eye',
+    title: 'Wedding Car Service NYC | Bridal Chauffeur | Eagle Eye',
     description:
       'Luxury wedding car service in NYC — bride, groom, bridal party, and guest transportation. Flat-rate, TLC licensed, 24/7. Book Eagle Eye Chauffeur.',
   },

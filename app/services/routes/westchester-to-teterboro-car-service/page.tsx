@@ -6,14 +6,14 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Westchester to Teterboro Airport Car Service | TEB',
+  title: 'Westchester to Teterboro Car Service | TEB',
   description:
     'Westchester to Teterboro Airport (TEB) car service — White Plains, Scarsdale, Yonkers, New Rochelle & all Westchester. Flat-rate private jet.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/westchester-to-teterboro-car-service` },
   openGraph: {
     ...ogDefaults,
     url: `${getSiteUrl()}/services/routes/westchester-to-teterboro-car-service`,
-    title: 'Westchester to Teterboro Airport Car Service | TEB | Eagle Eye',
+    title: 'Westchester to Teterboro Car Service | TEB | Eagle Eye',
     description:
       'Westchester to Teterboro Airport (TEB) car service — White Plains, Scarsdale, Yonkers, New Rochelle & all Westchester. Flat-rate private jet.',
   },

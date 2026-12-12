@@ -6,7 +6,7 @@ import { WHATSAPP_BOOKING_URL } from '@/lib/contact';
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Upstate New York Car Service | NYC Airport Transfers',
+  title: 'Upstate NY Car Service | NYC Airport Transfers',
   description:
     'Upstate New York car service to JFK, LGA & EWR — flat-rate airport transfers from the Hudson Valley, Catskills, Poughkeepsie & Albany. No surge, 24/7.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/upstate-ny` },

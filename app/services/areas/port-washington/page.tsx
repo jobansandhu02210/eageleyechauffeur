@@ -6,13 +6,13 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Port Washington Car Service | LGA & JFK North Shore',
+  title: 'Port Washington Car Service | LGA & JFK Rides',
   description:
     'Port Washington NY black car service — flat-rate LGA, JFK & EWR airport transfers from Nassau’s North Shore. Manhasset Bay & Sands Point area. No surge pricing.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/port-washington` },
   openGraph: {
     ...ogDefaults,
-    title: 'Port Washington Car Service | LGA & JFK North Shore | Eagle Eye',
+    title: 'Port Washington Car Service | LGA & JFK Rides | Eagle Eye',
     description:
       'Port Washington NY black car service — flat-rate airport transfers plus Manhasset Bay and Sands Point runs from the North Shore. No surge. Book Eagle Eye 24/7.',
     url: `${getSiteUrl()}/services/areas/port-washington`,

@@ -6,7 +6,7 @@ import { WHATSAPP_BOOKING_URL } from '@/lib/contact';
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Connecticut Black Car Service | NYC Airport Transfers',
+  title: 'Connecticut Car Service | NYC Airport Transfers',
   description:
     'Connecticut black car service — NYC airport transfers from Greenwich, Stamford, Westport, Fairfield, New Haven, Hartford. Flat rates. Professional.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/connecticut` },

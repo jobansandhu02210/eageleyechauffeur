@@ -6,13 +6,13 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Hempstead Car Service | JFK & LGA Transfers Nassau',
+  title: 'Hempstead Car Service | JFK & LGA Transfers',
   description:
     'Hempstead NY black car service — flat-rate JFK, LGA & EWR airport transfers, Hofstra University & Nassau Coliseum runs. Central Nassau County. No surge pricing.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/hempstead` },
   openGraph: {
     ...ogDefaults,
-    title: 'Hempstead Car Service | JFK & LGA Transfers Nassau | Eagle Eye',
+    title: 'Hempstead Car Service | JFK & LGA Transfers | Eagle Eye',
     description:
       'Hempstead NY black car service — flat-rate airport transfers plus Hofstra University and Nassau Coliseum event runs. No surge pricing. Book Eagle Eye 24/7.',
     url: `${getSiteUrl()}/services/areas/hempstead`,

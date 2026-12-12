@@ -6,13 +6,13 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Patchogue Car Service | JFK, ISP & Fire Island Ferry',
+  title: 'Patchogue Car Service | JFK, ISP & Fire Island',
   description:
     'Patchogue NY black car service — flat-rate JFK, LGA & ISP airport transfers, Fire Island ferry runs & Patchogue Theatre nights. South Shore Suffolk. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/patchogue` },
   openGraph: {
     ...ogDefaults,
-    title: 'Patchogue Car Service | JFK, ISP & Fire Island Ferry | Eagle Eye',
+    title: 'Patchogue Car Service | JFK, ISP & Fire Island | Eagle Eye',
     description:
       'Patchogue NY black car service — flat-rate airport transfers, Fire Island ferry connections, and Patchogue Theatre event rides. No surge. Book Eagle Eye 24/7.',
     url: `${getSiteUrl()}/services/areas/patchogue`,

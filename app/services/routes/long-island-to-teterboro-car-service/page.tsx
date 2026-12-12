@@ -6,14 +6,14 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Long Island to Teterboro Airport Car Service | TEB',
+  title: 'Long Island to Teterboro Car Service | TEB',
   description:
     'Long Island to Teterboro Airport (TEB) car service — Garden City, Great Neck, Huntington, Hamptons & all LI communities. Flat-rate private jet.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/long-island-to-teterboro-car-service` },
   openGraph: {
     ...ogDefaults,
     url: `${getSiteUrl()}/services/routes/long-island-to-teterboro-car-service`,
-    title: 'Long Island to Teterboro Airport Car Service | TEB | Eagle Eye',
+    title: 'Long Island to Teterboro Car Service | TEB | Eagle Eye',
     description:
       'Long Island to Teterboro Airport (TEB) car service — Garden City, Great Neck, Huntington, Hamptons & all LI communities. Flat-rate private jet.',
   },

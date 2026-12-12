@@ -7,7 +7,7 @@ import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Executive VIP Car Service NYC | Private Chauffeur | Eagle Eye',
+    absolute: 'Executive VIP Car Service | Private Chauffeur | Eagle Eye',
   },
   description:
     'Executive VIP chauffeur service NYC — discreet black car for C-suite executives, celebrities & private clients. NDA available. 24/7.',
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...ogDefaults,
     url: `${getSiteUrl()}/services/executive-vip`,
-    title: 'Executive VIP Car Service NYC | Private Chauffeur | Eagle Eye',
+    title: 'Executive VIP Car Service | Private Chauffeur | Eagle Eye',
     description:
       'Executive VIP chauffeur service NYC — discreet black car for C-suite executives, celebrities & private clients. NDA available. 24/7.',
   },

@@ -6,7 +6,7 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'NYC to Westchester Car Service | Airport Transfers',
+  title: 'NYC to Westchester Car Service | Transfers',
   description:
     'NYC to Westchester car service — flat-rate black car, professional chauffeur, door-to-door from Manhattan, Brooklyn, Queens or the Bronx. White.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/nyc-to-westchester-car-service` },

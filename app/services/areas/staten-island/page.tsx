@@ -6,7 +6,7 @@ import { WHATSAPP_BOOKING_URL } from '@/lib/contact';
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Staten Island Car Service | JFK EWR Airport Transfers',
+  title: 'Staten Island Car Service | JFK & EWR Transfers',
   description:
     'Staten Island black car service — airport transfers to JFK, LGA & EWR. Flat rates, no surge pricing. Professional chauffeur 24/7. Book Eagle Eye for.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/staten-island` },

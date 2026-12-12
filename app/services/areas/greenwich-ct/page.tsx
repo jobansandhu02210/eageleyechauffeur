@@ -6,13 +6,13 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Greenwich CT Car Service | NYC & Airport Transfers',
+  title: 'Greenwich CT Car Service | NYC & Airport Rides',
   description:
     'Greenwich CT black car service — flat-rate transfers to JFK, LGA, EWR & HPN. Greenwich to NYC Midtown, door-to-door. TLC-licensed chauffeur for hedge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/greenwich-ct` },
   openGraph: {
     ...ogDefaults,
-    title: 'Greenwich CT Car Service | NYC & Airport Transfers | Eagle Eye',
+    title: 'Greenwich CT Car Service | NYC & Airport Rides | Eagle Eye',
     description:
       'Greenwich CT black car service — flat-rate transfers to JFK, LGA, EWR & HPN. Greenwich to NYC Midtown, door-to-door. TLC-licensed chauffeur for hedge.',
     url: `${getSiteUrl()}/services/areas/greenwich-ct`,

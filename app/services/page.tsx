@@ -9,7 +9,7 @@ import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'NYC Black Car Services | Airport, Corporate & Hourly | Eagle Eye',
+    absolute: 'NYC Black Car Services | Airport & Hourly | Eagle Eye',
   },
   description:
     "Eagle Eye Chauffeur's NYC black car services: airport transfers (JFK, LGA, EWR), corporate, hourly hire & events. Flat rates, no surge. Book 24/7.",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...ogDefaults,
     url: `${getSiteUrl()}/services`,
-    title: 'NYC Black Car Services | Airport, Corporate & Hourly | Eagle Eye',
+    title: 'NYC Black Car Services | Airport & Hourly | Eagle Eye',
     description:
       "Eagle Eye Chauffeur's full range of NYC black car services: airport transfers (JFK, LGA, EWR), corporate chauffeur, hourly hire, point-to-point, and special events. Book 24/7.",
   },

@@ -6,7 +6,7 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Park Avenue to JFK Car Service | Midtown East Car',
+  title: 'Park Avenue to JFK Car Service | Midtown East',
   description:
     'Park Avenue to JFK black car service — flat rate from Midtown East, Grand Central area & Park Ave corridor. Door-to-door executive chauffeur. Eagle.',
   alternates: {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...ogDefaults,
     url: `${getSiteUrl()}/services/routes/park-avenue-to-jfk-car-service`,
-    title: 'Park Avenue to JFK Car Service | Midtown East Car | Eagle Eye',
+    title: 'Park Avenue to JFK Car Service | Midtown East | Eagle Eye',
     description: 'Flat-rate black car service from Park Avenue and Midtown East to JFK Airport. Door-to-door, no surge pricing, executive chauffeur 24/7. Eagle Eye.',
   },
 };

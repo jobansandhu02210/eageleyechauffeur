@@ -6,7 +6,7 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'JFK to Westchester Car Service | Airport Transfer',
+  title: 'JFK to Westchester Car Service | Transfers',
   description:
     'JFK Airport to Westchester car service — flat rates, real-time flight tracking, 60-min free wait, meet & greet at arrivals. White Plains.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/jfk-to-westchester-car-service` },

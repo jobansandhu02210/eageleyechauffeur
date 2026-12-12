@@ -13,7 +13,7 @@ import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'About Eagle Eye Chauffeur | TLC Licensed NYC Luxury Car Service',
+    absolute: 'About Eagle Eye Chauffeur | TLC-Licensed NYC Car Service',
   },
   description:
     'Eagle Eye Chauffeur — NYC\'s TLC-licensed black car service. JFK, LGA, EWR & HPN airport transfers, all 5 boroughs. Professional chauffeurs, flat rates, 24/7.',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...ogDefaults,
     url: `${getSiteUrl()}/about`,
-    title: 'About Eagle Eye Chauffeur | TLC Licensed NYC Luxury Car Service',
+    title: 'About Eagle Eye Chauffeur | TLC-Licensed NYC Car Service',
     description:
       'Eagle Eye Chauffeur — NYC\'s TLC-licensed black car service. JFK, LGA, EWR & HPN airport transfers, all 5 boroughs. Professional chauffeurs, flat rates, 24/7.',
   },

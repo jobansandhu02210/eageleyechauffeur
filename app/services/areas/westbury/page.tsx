@@ -6,13 +6,13 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Westbury Car Service | LGA & JFK Transfers Nassau',
+  title: 'Westbury Car Service | JFK & LGA Transfers',
   description:
     'Westbury NY black car service — flat-rate LGA, JFK & EWR airport transfers from central Nassau. NYCB Theatre at Westbury & Old Westbury Gardens. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/westbury` },
   openGraph: {
     ...ogDefaults,
-    title: 'Westbury Car Service | LGA & JFK Transfers Nassau | Eagle Eye',
+    title: 'Westbury Car Service | JFK & LGA Transfers | Eagle Eye',
     description:
       'Westbury NY black car service — flat-rate airport transfers plus NYCB Theatre at Westbury and Old Westbury Gardens event runs. No surge. Book Eagle Eye 24/7.',
     url: `${getSiteUrl()}/services/areas/westbury`,

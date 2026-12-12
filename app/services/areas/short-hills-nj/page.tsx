@@ -6,13 +6,13 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Short Hills NJ Car Service | NYC & Airport Transfers',
+  title: 'Short Hills Car Service | NYC & Airport Rides',
   description:
     'Short Hills NJ black car service — EWR airport transfers (very close), JFK & NYC rides. Millburn luxury car service, flat rates, TLC-licensed.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/short-hills-nj` },
   openGraph: {
     ...ogDefaults,
-    title: 'Short Hills NJ Car Service | NYC & Airport Transfers | Eagle Eye',
+    title: 'Short Hills Car Service | NYC & Airport Rides | Eagle Eye',
     description:
       'Short Hills NJ black car service — EWR airport transfers (very close), JFK & NYC rides. Millburn luxury car service, flat rates, TLC-licensed.',
     url: `${getSiteUrl()}/services/areas/short-hills-nj`,

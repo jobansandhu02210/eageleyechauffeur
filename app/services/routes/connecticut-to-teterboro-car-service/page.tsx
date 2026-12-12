@@ -6,14 +6,14 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Connecticut to Teterboro Airport Car Service | TEB',
+  title: 'Connecticut to Teterboro Car Service | TEB',
   description:
     'Connecticut to Teterboro Airport (TEB) car service — Greenwich, Stamford, Westport, Norwalk, Darien & all CT. Flat-rate private jet transfers to.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/connecticut-to-teterboro-car-service` },
   openGraph: {
     ...ogDefaults,
     url: `${getSiteUrl()}/services/routes/connecticut-to-teterboro-car-service`,
-    title: 'Connecticut to Teterboro Airport Car Service | TEB | Eagle Eye',
+    title: 'Connecticut to Teterboro Car Service | TEB | Eagle Eye',
     description:
       'Connecticut to Teterboro Airport (TEB) car service — Greenwich, Stamford, Westport, Norwalk, Darien & all CT. Flat-rate private jet transfers to.',
   },

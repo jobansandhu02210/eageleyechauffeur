@@ -7,7 +7,7 @@ import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'NYC Black Car Service Areas | Boroughs, LI, NJ & CT | Eagle Eye',
+    absolute: 'NYC Car Service Areas | Boroughs, LI, NJ & CT | Eagle Eye',
   },
   description:
     'Eagle Eye Chauffeur serves NYC boroughs, Long Island, Westchester, NJ, Connecticut & the Hamptons. Flat-rate black car & airport transfers, 24/7.',

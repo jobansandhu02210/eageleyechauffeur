@@ -7,7 +7,7 @@ import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Blog | Eagle Eye Chauffeur — NYC Travel & Transportation Tips',
+    absolute: 'Blog | NYC Travel & Transportation Tips | Eagle Eye',
   },
   description:
     'Expert guides and tips on NYC chauffeur services, airport transfers, luxury travel & tri-state transportation from Eagle Eye Chauffeur.',
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...ogDefaults,
     url: `${getSiteUrl()}/blog`,
-    title: 'Blog | Eagle Eye Chauffeur — NYC Travel & Transportation Tips',
+    title: 'Blog | NYC Travel & Transportation Tips | Eagle Eye',
     description:
       'Expert guides and tips on NYC chauffeur services, airport transfers, luxury travel & tri-state transportation from Eagle Eye Chauffeur.',
   },

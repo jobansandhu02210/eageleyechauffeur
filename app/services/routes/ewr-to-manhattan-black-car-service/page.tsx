@@ -5,7 +5,7 @@ import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd'
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Newark Airport to Manhattan Car Service | EWR Tolls',
+  title: 'Newark Airport to Manhattan Car Service | EWR',
   description:
     'Newark Airport (EWR) to Manhattan car service — flat rates, all tolls included, real-time flight tracking, meet & greet at arrivals. Professional.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/ewr-to-manhattan-black-car-service` },

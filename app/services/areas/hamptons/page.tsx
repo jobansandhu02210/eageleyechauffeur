@@ -13,7 +13,7 @@ import {
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Hamptons Car Service | NYC & JFK Airport Transfers',
+  title: 'Hamptons Car Service | NYC & JFK Transfers',
   description:
     'Hamptons black car service — NYC & JFK airport transfers from East Hampton, Southampton, Bridgehampton, Sag Harbor, Montauk. Flat rates. Professional.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/hamptons` },

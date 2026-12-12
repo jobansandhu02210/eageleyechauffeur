@@ -6,7 +6,7 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Manhattan to Teterboro Airport Car Service | TEB Car',
+  title: 'Manhattan to Teterboro Car Service | TEB',
   description:
     'Manhattan to Teterboro Airport (TEB) black car service — flat rate, door-to-door, FBO meet & greet. Private jet transfers from all Manhattan.',
   alternates: { canonical: `${getSiteUrl()}/services/routes/manhattan-to-teterboro-black-car-service` },

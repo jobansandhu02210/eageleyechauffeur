@@ -10,7 +10,7 @@ import { ogDefaults } from '@/lib/og';
 export const metadata: Metadata = {
   title: {
     absolute:
-      'NYC Luxury Fleet | Black Cars, SUVs & Sprinter Vans | Eagle Eye',
+      'NYC Luxury Fleet | Black Cars, SUVs & Vans | Eagle Eye',
   },
   description:
     "Eagle Eye Chauffeur's NYC fleet — Cadillac, Mercedes & Lincoln sedans, Suburban, Escalade & Sprinter vans. Professional chauffeurs. Book now.",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     ...ogDefaults,
     url: `${getSiteUrl()}/fleet`,
     title:
-      'NYC Luxury Fleet | Black Cars, SUVs & Sprinter Vans | Eagle Eye',
+      'NYC Luxury Fleet | Black Cars, SUVs & Vans | Eagle Eye',
     description:
       "Eagle Eye Chauffeur's luxury fleet — Business Class Cadillac & Mercedes Sedans, Chevrolet Suburban & GMC Yukon XL, First Class Cadillac Escalade & Lincoln Navigator, Mercedes-Benz S-Class & BMW 7 Series. Professional chauffeurs. Book NYC's finest black car service.",
     images: [{ url: `${getSiteUrl()}/og-image.jpg`, width: 1200, height: 630, alt: 'Eagle Eye Chauffeur NYC luxury fleet — black cars, SUVs & Sprinter vans' }],

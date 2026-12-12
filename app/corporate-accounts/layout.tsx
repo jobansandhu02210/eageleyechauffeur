@@ -5,7 +5,7 @@ import { ogDefaults } from '@/lib/og';
 export const metadata: Metadata = {
   title: {
     absolute:
-      'Corporate Car Service Account NYC | Monthly Billing | Eagle Eye',
+      'Corporate Car Service Account | Monthly Billing | Eagle Eye',
   },
   description:
     'Set up a corporate car service account with Eagle Eye Chauffeur. Monthly invoicing, dedicated coordinator, executive black car for NYC companies.',
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...ogDefaults,
     url: `${getSiteUrl()}/corporate-accounts`,
-    title: 'Corporate Car Service Account NYC | Monthly Billing | Eagle Eye',
+    title: 'Corporate Car Service Account | Monthly Billing | Eagle Eye',
     description:
       'Set up a corporate car service account with Eagle Eye Chauffeur. Monthly invoicing, dedicated coordinator, executive black car for NYC companies.',
   },

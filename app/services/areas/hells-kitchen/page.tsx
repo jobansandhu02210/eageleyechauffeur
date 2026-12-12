@@ -6,7 +6,7 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: "Hell's Kitchen Black Car Service NYC | Eagle Eye",
+  title: "Hell's Kitchen Black Car Service NYC",
   description:
     "Hell's Kitchen black car — Broadway pickups, Javits Center, Penn Station, JFK & LGA airport runs. Flat rates, TLC-licensed. Book Eagle Eye 24/7.",
   alternates: { canonical: `${getSiteUrl()}/services/areas/hells-kitchen` },

@@ -6,7 +6,7 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164 } from 
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Garden City Car Service | JFK Airport Transfers NYC',
+  title: 'Garden City Car Service | JFK & LGA Transfers',
   description:
     'Garden City black car and chauffeur service — flat-rate JFK, LGA & EWR airport transfers, corporate travel, and events. TLC-licensed driver. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/garden-city` },

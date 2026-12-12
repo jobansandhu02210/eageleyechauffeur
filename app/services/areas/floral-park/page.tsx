@@ -6,13 +6,13 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Floral Park Car Service | JFK & LGA Transfers Nassau',
+  title: 'Floral Park Car Service | JFK & LGA Transfers',
   description:
     'Floral Park NY black car service — flat-rate JFK, LGA & EWR airport transfers from western Nassau. Tulip Ave, Covert Ave & Bellerose area. No surge.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/floral-park` },
   openGraph: {
     ...ogDefaults,
-    title: 'Floral Park Car Service | JFK & LGA Transfers Nassau | Eagle Eye',
+    title: 'Floral Park Car Service | JFK & LGA Transfers | Eagle Eye',
     description:
       'Floral Park NY black car service — flat-rate JFK, LGA & EWR airport transfers from western Nassau County. No surge pricing. Book Eagle Eye 24/7.',
     url: `${getSiteUrl()}/services/areas/floral-park`,

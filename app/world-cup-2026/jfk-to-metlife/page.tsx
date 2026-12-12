@@ -6,7 +6,7 @@ import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, WHATSAPP_BOOKING_URL } from 
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'JFK to MetLife Stadium | World Cup 2026 Car Service',
+  title: 'JFK to MetLife Stadium | Event Car Service',
   description:
     'JFK to MetLife Stadium car service — ~28 miles, direct World Cup 2026, game & concert transfers. Meet & greet all terminals, flat-rate. No surge.',
   keywords: [
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...ogDefaults,
     url: `${getSiteUrl()}/world-cup-2026/jfk-to-metlife`,
-    title: 'JFK to MetLife Stadium | World Cup 2026 Car Service | Eagle Eye',
+    title: 'JFK to MetLife Stadium | Event Car Service | Eagle Eye',
     description:
       'Direct flat-rate transfer from JFK to MetLife Stadium — ~28 miles, meet & greet at all terminals, flight tracked, post-event pickup. World Cup 2026, games & concerts.',
   },

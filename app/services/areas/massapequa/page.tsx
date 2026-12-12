@@ -6,13 +6,13 @@ import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTAC
 import { ogDefaults } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Massapequa Car Service | JFK & LGA Transfers Nassau',
+  title: 'Massapequa Car Service | JFK & LGA Transfers',
   description:
     'Massapequa NY black car service — flat-rate JFK, LGA & EWR airport transfers from the South Shore. Massapequa Preserve & Tobay Beach area. No surge pricing.',
   alternates: { canonical: `${getSiteUrl()}/services/areas/massapequa` },
   openGraph: {
     ...ogDefaults,
-    title: 'Massapequa Car Service | JFK & LGA Transfers Nassau | Eagle Eye',
+    title: 'Massapequa Car Service | JFK & LGA Transfers | Eagle Eye',
     description:
       'Massapequa NY black car service — flat-rate airport transfers to JFK, LGA & EWR from the South Shore, plus Tobay Beach runs. No surge. Book Eagle Eye 24/7.',
     url: `${getSiteUrl()}/services/areas/massapequa`,

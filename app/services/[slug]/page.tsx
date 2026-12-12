@@ -29,7 +29,7 @@ const services: Record<string, ServiceEntry> = {
   'point-to-point': {
     title: 'Point-to-Point Transfers',
     h1: 'Point-to-Point Black Car Service NYC',
-    seoTitle: 'Point-to-Point Car Service NYC | Direct Transfers | Eagle Eye',
+    seoTitle: 'Point-to-Point Car Service NYC | Transfers | Eagle Eye',
     description: 'Direct, luxurious black car transportation within NYC and surrounding areas.',
     metaDescription:
       'Direct luxury point-to-point transfers in NYC. Door-to-door black car across all 5 boroughs, Long Island, NJ & CT. Flat rates, no surge. Book 24/7.',
@@ -94,7 +94,7 @@ const services: Record<string, ServiceEntry> = {
   hourly: {
     title: 'Hourly Chauffeur Service',
     h1: 'Hourly Chauffeur Service NYC | Black Car Hire by the Hour',
-    seoTitle: 'Hourly Chauffeur Service NYC | Car Hire by the Hour | Eagle Eye',
+    seoTitle: 'Hourly Chauffeur Service NYC | Hire by Hour | Eagle Eye',
     description: 'Flexible hourly black car hire for meetings, events, roadshows, and city tours in NYC.',
     metaDescription:
       'Hire a NYC black car chauffeur by the hour — executive meetings, roadshows, events & city tours. Luxury sedan or SUV. Flexible scheduling. Book 24/7.',
@@ -159,7 +159,7 @@ const services: Record<string, ServiceEntry> = {
   airport: {
     title: 'NYC Airport Transfers',
     h1: 'NYC Airport Car Service | JFK, LGA, EWR & HPN Black Car Transfers',
-    seoTitle: 'NYC Airport Transfer | JFK, LGA & EWR Car Service | Eagle Eye',
+    seoTitle: 'NYC Airport Transfers | JFK, LGA & EWR | Eagle Eye',
     description: 'Premium airport car service to JFK, LGA, EWR & HPN — meet-and-greet, real-time flight tracking, flat rates.',
     metaDescription:
       'NYC airport transfers to JFK, LGA, EWR & HPN. Real-time tracking, meet & greet, flat rates — no surge. Professional chauffeur at arrivals. 24/7.',
@@ -556,7 +556,7 @@ const services: Record<string, ServiceEntry> = {
   'sprinter-van-service': {
     title: 'Sprinter Van Service',
     h1: 'NYC Sprinter Van Service | Luxury Group Transportation New York',
-    seoTitle: 'NYC Sprinter Van Service | Luxury Group Transport | Eagle Eye',
+    seoTitle: 'NYC Sprinter Van Service | Group Transport | Eagle Eye',
     description: 'Luxury Mercedes-Benz Sprinter van service in NYC for corporate groups, airport shuttles, events, and VIP group transportation.',
     metaDescription:
       'NYC Sprinter van service — luxury group transport for up to 14 passengers. Corporate shuttles, airport groups & conference transfers. TLC-licensed. 24/7.',
