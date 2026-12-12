@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'How much is a black car from LGA to Manhattan?',
-    a: 'All rates are flat and confirmed at booking — no surge pricing, ever. Your price is locked the moment you book, regardless of traffic or time of day. Get an instant quote at /book by entering your pickup and drop-off.',
+    a: 'An LGA to Manhattan transfer is a flat rate from $150 for a business sedan or $180 for a luxury SUV, confirmed at booking — tolls included, no surge pricing, ever. Your price is locked the moment you book, regardless of traffic or time of day. Get an instant quote at /book by entering your pickup and drop-off.',
   },
   {
     q: 'Where do I meet my chauffeur at LaGuardia?',
@@ -227,8 +227,12 @@ export default function LGAPage() {
           <h2 className="font-serif text-3xl lg:text-4xl font-semibold text-brand-black mb-3">
             Popular LGA Routes
           </h2>
-          <p className="text-brand-grey mb-10 max-w-xl">
+          <p className="text-brand-grey mb-4 max-w-xl">
             We run these routes every day. Flat rates, no surge, no meter surprises.
+          </p>
+          {/* Indicative "from" fares — update if PRICING_ env rates change */}
+          <p className="text-base text-brand-black font-medium mb-10">
+            LGA ↔ Manhattan — from <span className="font-semibold">$150</span> (sedan) · <span className="font-semibold">$180</span> (SUV), tolls included.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[

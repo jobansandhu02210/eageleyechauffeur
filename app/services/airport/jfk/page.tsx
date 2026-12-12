@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const jfkFaqs = [
   {
     q: 'How much is a black car service from JFK to Manhattan?',
-    a: 'All rates are flat and confirmed at booking — no surge pricing, ever. Get an instant quote on our booking page by entering your pickup and drop-off.',
+    a: 'A JFK to Manhattan transfer is a flat rate from $190 for a business sedan or $228 for a luxury SUV, confirmed at booking — tolls included, no surge pricing, ever. Your exact flat price appears instantly when you enter your pickup and drop-off on our booking page.',
   },
   {
     q: 'How is JFK black car service different from other options?',
@@ -309,8 +309,12 @@ export default function JFKPage() {
               </Link>
             ))}
           </div>
-          <p className="text-sm text-brand-grey mt-6">
-            All rates are flat. Tolls included. No surge pricing.{' '}
+          {/* Indicative "from" fares — update if PRICING_ env rates change */}
+          <p className="text-base text-brand-black font-medium mt-8">
+            JFK ↔ Manhattan — from <span className="font-semibold">$190</span> (sedan) · <span className="font-semibold">$228</span> (SUV)
+          </p>
+          <p className="text-sm text-brand-grey mt-2">
+            Flat rate, tolls included, no surge pricing. Final flat price confirmed at booking.{' '}
             <Link href="/book" className="underline text-brand-black">
               Get an instant quote →
             </Link>
