@@ -1,3 +1,4 @@
+import { FAQ_PRICE_FINAL, FAQ_VS_UBER_TAXI, FAQ_PAYMENT, FAQ_QUOTE_ONLY, FAQ_CANCELLATION } from '@/lib/faq-shared';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'Are there any hidden fees in your pricing?',
-    a: 'No. Your quoted price includes the ride and all tolls. There are no hidden fees, no airport surcharges, and no fuel surcharges added at the end. What you see at booking is what you pay. Gratuity is optional and appreciated but never required.',
+    a: 'No. Your quoted price includes the ride and all tolls, with no airport surcharges and no fuel surcharges added at the end. Gratuity is optional and appreciated but never required. The fare only changes if you change the trip — extra stops, added hours, extended waiting or a new route — and we confirm that with you before it applies.',
   },
   {
     q: 'Do you charge surge pricing?',
@@ -52,6 +53,11 @@ const faqs = [
     q: 'Do you charge extra for early morning or late night rides?',
     a: 'No. Eagle Eye Chauffeur operates 24/7 at the same flat rate regardless of time. A 4 AM airport pickup costs the same as a midday ride.',
   },
+  FAQ_PRICE_FINAL,
+  FAQ_VS_UBER_TAXI,
+  FAQ_PAYMENT,
+  FAQ_QUOTE_ONLY,
+  FAQ_CANCELLATION,
 ];
 
 const routes = [

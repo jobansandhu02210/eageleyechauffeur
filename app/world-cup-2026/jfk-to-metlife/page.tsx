@@ -33,8 +33,8 @@ const faqs = [
     a: 'MetLife Stadium in East Rutherford, NJ is about 28 miles from JFK — typically a 45–60 minute drive, crossing the city to New Jersey. On event days and during the World Cup, allow extra time: plan to leave JFK at least 90 minutes before you need to be at the stadium, more for a World Cup match. Your chauffeur tracks your flight and live traffic and plans the route accordingly.',
   },
   {
-    q: 'Do you provide JFK to MetLife transfers for the 2026 World Cup?',
-    a: 'Yes. MetLife Stadium hosts eight FIFA World Cup 26 matches, including the Final on Sunday, July 19, 2026, and JFK is the region\'s main international gateway for arriving fans. We meet you at baggage claim, handle your luggage, and take you directly to the stadium or your Manhattan hotel — flat rate, flight tracked, with a pre-arranged post-match pickup. Book early; World Cup demand will be extreme.',
+    q: 'Do you provide JFK to MetLife Stadium car service for events?',
+    a: 'Yes. MetLife Stadium in East Rutherford, NJ hosts NFL games, major concerts and large events throughout the year, and it hosted the 2026 FIFA World Cup, which ended with the Final on July 19, 2026. We meet arriving guests at baggage claim, handle luggage, and take you to the stadium or your Manhattan hotel, with flights tracked. Eagle Eye runs flat-rate, door-to-door transfers to MetLife year-round for Giants and Jets games, concerts and other events, with a pre-arranged post-event pickup so you are not stuck in the crowd or the parking-lot exit.',
   },
   {
     q: 'Do you offer meet and greet at JFK?',
@@ -54,7 +54,7 @@ const faqs = [
   },
   {
     q: 'How much does JFK to MetLife car service cost?',
-    a: 'Eagle Eye uses flat-rate pricing confirmed at booking with no surge. The fare depends on your vehicle class (sedan, SUV, or Sprinter for groups) and any added stops. Get an instant quote on our booking page — the price is locked, even on a World Cup Final night.',
+    a: 'Eagle Eye uses flat-rate pricing confirmed at booking with no surge. The fare depends on your vehicle class (sedan, SUV, or Sprinter for groups) and any added stops. Get an instant quote on our booking page — there is no surge pricing, even on a sold-out event night.',
   },
 ];
 

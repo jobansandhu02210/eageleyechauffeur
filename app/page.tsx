@@ -1,3 +1,4 @@
+import { FAQ_PAYMENT, FAQ_QUOTE_ONLY, FAQ_CANCELLATION, FAQ_VS_UBER_TAXI, FAQ_LEAD_TIME } from '@/lib/faq-shared';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -94,11 +95,11 @@ const faqs = [
   },
   {
     q: 'What is included in the flat-rate price?',
-    a: 'Your quoted price includes the ride, tolls, and meet-and-greet service. No surge pricing, no hidden fees. Gratuity is optional and appreciated. Your final invoice is always transparent before you pay.',
+    a: 'Your quoted price includes the ride, tolls, and meet-and-greet service at airport pickups, with no surge pricing. Gratuity is optional and appreciated. The fare only changes if the trip changes — extra stops, added hours, extended waiting or a new route — and we confirm any change with you first.',
   },
   {
-    q: 'How far in advance should I book?',
-    a: 'We recommend at least 24 hours for standard rides. For corporate events, weddings, or group travel, 48–72 hours is preferred. Last-minute bookings are accepted based on availability — contact us directly for urgent requests.',
+    q: FAQ_LEAD_TIME.q,
+    a: FAQ_LEAD_TIME.a,
   },
   {
     q: 'What areas do you serve beyond Manhattan?',
@@ -114,7 +115,7 @@ const faqs = [
   },
   {
     q: 'What vehicles are available for large groups?',
-    a: 'Our First Class SUVs accommodate up to 6 passengers with luggage, and our Sprinter vans seat up to 14. For larger groups or multi-vehicle events, contact us for a custom quote and coordination plan.',
+    a: 'Our First Class SUVs accommodate up to 6 passengers with luggage, and our Sprinter vans seat 13 to 18 depending on the cabin. For larger groups or multi-vehicle events, contact us for a custom quote and coordination plan.',
   },
   {
     q: 'What is the difference between a black car service and a chauffeur service?',
@@ -124,6 +125,10 @@ const faqs = [
     q: 'Do you offer hourly chauffeur service in NYC?',
     a: 'Yes. Hourly chauffeur hire is available for half-day and full-day bookings — ideal for executives with multiple stops, roadshows, corporate events, or clients who want a dedicated driver available throughout the day. Book by the hour with a professional chauffeur and a luxury vehicle of your choice.',
   },
+  FAQ_PAYMENT,
+  FAQ_QUOTE_ONLY,
+  FAQ_CANCELLATION,
+  FAQ_VS_UBER_TAXI,
 ];
 
 const testimonials = [

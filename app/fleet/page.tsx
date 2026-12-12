@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { SafeFleetImage } from '@/components/SafeFleetImage';
 import { getSiteUrl } from '@/lib/site';
-import { BreadcrumbJsonLd } from '@/components/JsonLd';
+import { BreadcrumbJsonLd, FaqJsonLd } from '@/components/JsonLd';
 import { WHATSAPP_BOOKING_URL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164 } from '@/lib/contact';
 import { ogDefaults } from '@/lib/og';
 
@@ -257,7 +257,7 @@ const faqs = [
   {
     question: 'How many passengers fit in each vehicle?',
     answer:
-      'Sedans comfortably hold up to 3 passengers with 3 bags. SUVs accommodate 5 to 7 passengers with 5 or more bags. If you have an unusually large group or oversized luggage, contact us before booking and we will advise the right vehicle.',
+      'Sedans comfortably hold up to 3 passengers with 3 bags. SUVs accommodate up to 6 passengers with 6 bags. If you have an unusually large group or oversized luggage, contact us before booking and we will advise the right vehicle.',
   },
   {
     question: 'Can I request a specific vehicle?',
@@ -279,6 +279,7 @@ const faqs = [
 export default function FleetPage() {
   return (
     <>
+      <FaqJsonLd faqs={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
       <BreadcrumbJsonLd
         items={[
           { name: 'Home', url: getSiteUrl() },

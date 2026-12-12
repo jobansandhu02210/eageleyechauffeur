@@ -7,6 +7,7 @@ import {
   CONTACT_PHONE_E164,
 } from '@/lib/contact';
 import { trackLead } from '@/lib/analytics';
+import { FaqJsonLd } from '@/components/JsonLd';
 
 const benefits = [
   {
@@ -194,6 +195,7 @@ export default function CorporateAccountsPage() {
 
   return (
     <div className="bg-brand-offwhite">
+      <FaqJsonLd faqs={faqs} />
 
       {/* Hero */}
       <section className="py-16 lg:py-24 bg-brand-black text-brand-white">

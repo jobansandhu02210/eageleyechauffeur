@@ -33,8 +33,8 @@ const faqs = [
     a: 'MetLife Stadium in East Rutherford, NJ is about 18 miles from LaGuardia (LGA) — typically a 30–45 minute drive over the George Washington Bridge or through the Lincoln Tunnel. On event days, allow 60+ minutes and depart early; for a World Cup match, plan even more. Your chauffeur watches live traffic and picks the fastest crossing.',
   },
   {
-    q: 'Do you provide LGA to MetLife transfers for the 2026 World Cup?',
-    a: 'Yes. MetLife Stadium hosts eight FIFA World Cup 26 matches, including the Final on Sunday, July 19, 2026. LaGuardia is a convenient domestic gateway for fans arriving from within North America, and we run flat-rate, flight-tracked transfers from LGA straight to the stadium or your Manhattan hotel, with a pre-arranged post-match pickup. Book early — World Cup demand will be intense.',
+    q: 'Do you provide LGA to MetLife Stadium car service for events?',
+    a: 'Yes. MetLife Stadium in East Rutherford, NJ hosts NFL games, major concerts and large events throughout the year, and it hosted the 2026 FIFA World Cup, which ended with the Final on July 19, 2026. LaGuardia is a convenient domestic gateway; we track your flight and take you straight to the stadium or your Manhattan hotel. Eagle Eye runs flat-rate, door-to-door transfers to MetLife year-round for Giants and Jets games, concerts and other events, with a pre-arranged post-event pickup so you are not stuck in the crowd or the parking-lot exit.',
   },
   {
     q: 'Is there a direct transfer from LGA to MetLife?',
@@ -54,7 +54,7 @@ const faqs = [
   },
   {
     q: 'How much does LGA to MetLife car service cost?',
-    a: 'Eagle Eye uses flat-rate pricing confirmed at booking with no surge. The fare depends on your vehicle class (sedan, SUV, or Sprinter for groups) and any added stops. Get an instant quote on our booking page — the price is locked, even on a World Cup Final night.',
+    a: 'Eagle Eye uses flat-rate pricing confirmed at booking with no surge. The fare depends on your vehicle class (sedan, SUV, or Sprinter for groups) and any added stops. Get an instant quote on our booking page — there is no surge pricing, even on a sold-out event night.',
   },
 ];
 

@@ -34,8 +34,8 @@ const faqs = [
     a: 'MetLife Stadium in East Rutherford, NJ is roughly 10 miles from Midtown Manhattan via the Lincoln Tunnel and NJ Route 3. On a normal day the drive is about 20–30 minutes; on event days — and especially for the World Cup — allow 45–75 minutes and plan to arrive early. Your chauffeur monitors live traffic and plans the departure time and route (Lincoln Tunnel or George Washington Bridge) accordingly.',
   },
   {
-    q: 'Do you provide car service to MetLife for the 2026 World Cup?',
-    a: 'Yes. MetLife Stadium hosts eight FIFA World Cup 26 matches, culminating in the Final on Sunday, July 19, 2026. We provide flat-rate, door-to-door transfers from any Manhattan hotel or address to the stadium for every match, with a pre-arranged post-match pickup so you are not stranded in the crowd afterward. Book early — demand around the Final and the New York/New Jersey matches will be extreme.',
+    q: 'Do you provide car service from Manhattan to MetLife Stadium for events?',
+    a: 'Yes. MetLife Stadium hosts NFL games, major concerts and large events throughout the year, and it hosted the 2026 FIFA World Cup, which ended with the Final on July 19, 2026. We provide flat-rate, door-to-door transfers from any Manhattan hotel or address to the stadium, with a pre-arranged post-event pickup so you are not stranded in the crowd afterward. Book early for sold-out events.',
   },
   {
     q: 'What is the best way to get from Manhattan to MetLife?',
@@ -43,7 +43,7 @@ const faqs = [
   },
   {
     q: 'How much does car service from Manhattan to MetLife cost?',
-    a: 'Eagle Eye uses flat-rate pricing confirmed at booking with no surge. The fare depends on your exact Manhattan pickup location and vehicle class (sedan, SUV, or Sprinter for groups). Get an instant quote on our booking page — the price you see is locked, even on a World Cup Final night.',
+    a: 'Eagle Eye uses flat-rate pricing confirmed at booking with no surge. The fare depends on your exact Manhattan pickup location and vehicle class (sedan, SUV, or Sprinter for groups). Get an instant quote on our booking page — there is no surge pricing, even on a sold-out event night.',
   },
   {
     q: 'Where does the car drop off and pick up at MetLife on event days?',

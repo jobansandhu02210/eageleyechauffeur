@@ -33,8 +33,8 @@ const faqs = [
     a: 'Newark Liberty International Airport (EWR) is approximately 10 miles from MetLife Stadium — the closest major airport. The drive is typically 15–25 minutes up the New Jersey Turnpike to NJ Route 3. On event days and during the World Cup, allow extra time for stadium traffic, but EWR remains the fastest airport option for MetLife.',
   },
   {
-    q: 'Do you provide EWR to MetLife transfers for the 2026 World Cup?',
-    a: 'Yes. MetLife Stadium hosts eight FIFA World Cup 26 matches, including the Final on Sunday, July 19, 2026, and Newark is the closest airport to the stadium — a major advantage on match days. We run flat-rate, flight-tracked transfers from EWR straight to the gates or your hotel, with a pre-arranged post-match pickup. Book early; World Cup demand will be extreme.',
+    q: 'Do you provide EWR to MetLife Stadium car service for events?',
+    a: 'Yes. MetLife Stadium in East Rutherford, NJ hosts NFL games, major concerts and large events throughout the year, and it hosted the 2026 FIFA World Cup, which ended with the Final on July 19, 2026. Newark is the closest airport to the stadium; we track your flight and run you straight to the gates or your hotel. Eagle Eye runs flat-rate, door-to-door transfers to MetLife year-round for Giants and Jets games, concerts and other events, with a pre-arranged post-event pickup so you are not stuck in the crowd or the parking-lot exit.',
   },
   {
     q: 'Should I fly into Newark for a MetLife event?',

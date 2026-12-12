@@ -1,3 +1,4 @@
+import { FAQ_LEAD_TIME, FAQ_VS_UBER_TAXI, FAQ_CANCELLATION, FAQ_PAYMENT } from '@/lib/faq-shared';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site';
@@ -63,8 +64,15 @@ const faqs = [
   },
   {
     q: 'How far in advance should I book an airport transfer?',
-    a: 'We recommend at least 24 hours in advance to guarantee your preferred vehicle. Same-day bookings are accepted subject to availability — call or WhatsApp us directly for urgent requests.',
+    a: FAQ_LEAD_TIME.a,
   },
+  {
+    q: 'Where will my driver meet me at the airport?',
+    a: 'Your chauffeur tracks your flight and waits at arrivals with a name sign, helps with your luggage, and you receive a WhatsApp message with the exact meeting spot before you land. Walk out, spot your name and go.',
+  },
+  FAQ_VS_UBER_TAXI,
+  FAQ_CANCELLATION,
+  FAQ_PAYMENT,
 ];
 
 export default function AirportHubPage() {

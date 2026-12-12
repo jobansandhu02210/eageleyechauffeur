@@ -90,8 +90,8 @@ const routePages = [
 
 const faqs = [
   {
-    q: 'When is the US Open 2026?',
-    a: 'The 2026 US Open runs from Sunday, August 23 through Sunday, September 13, at the USTA Billie Jean King National Tennis Center in Flushing Meadows, Queens. Fan Week and qualifying run August 23–29, with the main draw beginning Sunday, August 30.',
+    q: 'When is the US Open held?',
+    a: 'The US Open tennis championships are held every year in late August and early September at the USTA Billie Jean King National Tennis Center in Flushing Meadows, Queens. The 2026 tournament ran August 23 through September 13. Eagle Eye runs transfers to the tennis center for every edition — book ahead, as rides are scarce when sessions end.',
   },
   {
     q: 'How far is the US Open from Manhattan?',
