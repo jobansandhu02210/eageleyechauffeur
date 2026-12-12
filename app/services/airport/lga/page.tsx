@@ -46,6 +46,18 @@ const faqs = [
     q: 'What is the best airport transfer service at LaGuardia?',
     a: 'The best airport transfer service at LGA is one that offers a flat rate confirmed at booking, real-time flight tracking, and a professional chauffeur waiting inside the terminal. Eagle Eye provides all three — no surge pricing, no meter surprises, and no waiting at the curb for a driver to show up.',
   },
+  {
+    q: 'Is LGA car service cheaper than JFK car service?',
+    a: 'Yes. Because LaGuardia is closer to Manhattan (about 9 miles versus 15 for JFK), an LGA transfer is our lowest airport flat rate — from $150 for a business sedan or $180 for a luxury SUV, compared to $190 / $228 from JFK. Both rates include all tolls and are confirmed at booking.',
+  },
+  {
+    q: 'Do you provide LGA car service to Brooklyn, Queens, or Long Island?',
+    a: 'Yes. Eagle Eye runs flat-rate LaGuardia transfers to all five boroughs — Manhattan, Brooklyn, Queens, the Bronx, and Staten Island — plus Long Island, Westchester, New Jersey, and Connecticut. Enter your LGA terminal and your drop-off address at /book for an instant price to any destination.',
+  },
+  {
+    q: 'What is included in the LGA flat rate?',
+    a: 'Your LaGuardia flat rate includes a professional TLC-licensed chauffeur, meet & greet inside the terminal with a name sign, real-time flight tracking, luggage assistance, and all tolls and airport fees. There is no charge for normal arrival delays and no surge pricing at any hour.',
+  },
 ];
 
 

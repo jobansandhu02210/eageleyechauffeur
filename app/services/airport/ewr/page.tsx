@@ -46,6 +46,18 @@ const faqs = [
     q: 'Can I book a car service from JFK to Newark Airport?',
     a: 'Yes. We run direct JFK to Newark (EWR) transfers — a common route for travelers with connections at different airports. Flat rate, one pickup, door-to-door. JFK to Newark takes approximately 40–60 minutes depending on traffic and which terminals you are using.',
   },
+  {
+    q: 'Which Newark Airport terminals do you serve?',
+    a: 'We serve all three Newark Liberty terminals — Terminal A, Terminal B, and Terminal C. Your chauffeur is matched to the correct terminal from your flight details and meets you at the arrivals level with a name sign.',
+  },
+  {
+    q: 'How far in advance should I book EWR car service?',
+    a: 'We recommend booking at least 24 hours ahead to guarantee your preferred vehicle. Same-day and last-minute EWR transfers are often available — call or WhatsApp us directly and we will confirm a car and a flat rate right away.',
+  },
+  {
+    q: 'Can you handle groups or extra luggage from Newark Airport?',
+    a: 'Yes. Business sedans seat up to 3 passengers with luggage, and luxury SUVs seat 5–7 with room for larger bags, golf clubs, or ski equipment. For bigger groups we can dispatch multiple vehicles or a Sprinter van — just tell us your passenger and bag count at booking.',
+  },
 ];
 
 

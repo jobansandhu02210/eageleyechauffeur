@@ -280,6 +280,22 @@ const services: Record<string, ServiceEntry> = {
         q: 'What notice do you need for corporate bookings?',
         a: 'Standard corporate rides: 24 hours. Roadshows, multi-vehicle events, or complex itineraries: 48–72 hours or more. For recurring accounts, we handle the scheduling directly.',
       },
+      {
+        q: 'How much does corporate car service in NYC cost?',
+        a: 'Corporate transfers use the same transparent flat-rate pricing as our standard service — for example, JFK from $190, LGA from $150, and EWR from $180, all tolls included. Hourly executive hire for meetings and roadshows runs on a 2-hour minimum. Corporate accounts receive consolidated monthly invoicing instead of paying per ride.',
+      },
+      {
+        q: 'Do you provide corporate airport transfers for executives and clients?',
+        a: 'Yes. We handle executive and client pickups at all four NYC-area airports — JFK, LGA, EWR, and HPN (Westchester) — with meet & greet at arrivals, a name sign, and real-time flight tracking. It is one of the most common requests on our corporate accounts.',
+      },
+      {
+        q: 'Do you offer hourly chauffeur hire for meetings and roadshows?',
+        a: 'Yes. For back-to-back meetings, investor roadshows, or a full business day, we offer hourly executive hire with a 2-hour minimum. Your dedicated chauffeur stays with you and waits at every stop — no re-booking a car between appointments.',
+      },
+      {
+        q: 'Can you handle same-day or last-minute corporate bookings?',
+        a: 'Yes. While 24 hours is ideal for standard corporate rides, we accommodate same-day and last-minute requests whenever a vehicle is available. Recurring account holders get priority — call or WhatsApp us and we will confirm a car and a flat rate immediately.',
+      },
     ],
     relatedLinks: [
       { label: 'Hourly Chauffeur', href: '/services/hourly', sub: 'By the hour — driver stays all day' },
@@ -410,6 +426,22 @@ const services: Record<string, ServiceEntry> = {
       {
         q: 'How far in advance should I book a chauffeur?',
         a: 'We recommend at least 4–6 hours in advance for standard rides, and 24 hours for peak times, airport transfers, or recurring bookings. Last-minute bookings are accepted based on availability.',
+      },
+      {
+        q: 'How much does a private chauffeur cost in NYC?',
+        a: 'It depends on the trip type. Airport and point-to-point transfers are flat-rate and confirmed at booking — for example, LGA from $150, EWR from $180, and JFK from $190, all tolls included. Hourly chauffeur hire for meetings, events, or a full day runs on a 2-hour minimum. You always see the exact price before you ride — no meter, no surge.',
+      },
+      {
+        q: 'Does your NYC chauffeur service include airport transfers?',
+        a: 'Yes. We provide chauffeured airport service to and from all four NYC-area airports — JFK, LGA, EWR, and HPN — with meet & greet at arrivals, a name sign, and real-time flight tracking. Your chauffeur adjusts pickup to your actual landing time at no extra charge for delays.',
+      },
+      {
+        q: 'What areas does your chauffeur service cover?',
+        a: 'Our chauffeurs serve all five NYC boroughs — Manhattan, Brooklyn, Queens, the Bronx, and Staten Island — plus Long Island and the Hamptons, Westchester, New Jersey, and Connecticut. Enter any pickup and destination at /book for an instant flat rate.',
+      },
+      {
+        q: 'Are your chauffeur rates flat or metered, and is gratuity included?',
+        a: 'Every rate is a flat, all-in price confirmed at booking — never metered and never subject to surge. Gratuity is optional and can be added when you book or afterward; it is never applied automatically without your choice.',
       },
     ],
     relatedLinks: [
