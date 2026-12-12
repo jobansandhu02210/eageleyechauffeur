@@ -8,6 +8,7 @@ import { GtagLeadEvents } from '@/components/GtagLeadEvents';
 import { LeadCaptureStrip } from '@/components/LeadCaptureStrip';
 import { LocalBusinessJsonLd } from '@/components/JsonLd';
 import { WebSiteJsonLd } from '@/components/JsonLd';
+import MainServiceLinks from '@/components/MainServiceLinks';
 import MobileBottomBar from '@/components/MobileBottomBar';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { getSiteUrl } from '@/lib/site';
@@ -94,7 +95,10 @@ export default function RootLayout({
         <Header />
         <LeadCaptureStrip />
         {gaMeasurementId ? <GtagLeadEvents /> : null}
-        <main className="flex-1 pb-16 lg:pb-0">{children}</main>
+        <main className="flex-1 pb-16 lg:pb-0">
+          {children}
+          <MainServiceLinks />
+        </main>
         <Footer />
         <WhatsAppButton />
         <MobileBottomBar />

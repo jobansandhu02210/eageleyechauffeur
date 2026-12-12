@@ -688,8 +688,12 @@ const services: Record<string, ServiceEntry> = {
 
 const slugs = Object.keys(services);
 
+// /services/airport has its own page (app/services/airport). Prerendering it here too
+// writes the same output file, and whichever build step finishes last wins.
+const hasOwnPage = new Set(['airport']);
+
 export async function generateStaticParams() {
-  return slugs.map((slug) => ({ slug }));
+  return slugs.filter((slug) => !hasOwnPage.has(slug)).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {

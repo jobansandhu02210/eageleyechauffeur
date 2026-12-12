@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getSiteUrl } from '@/lib/site';
 import { blogPosts } from '@/lib/blog-data';
+import { adjacentPosts, relatedPosts, topicLinks } from '@/lib/blog-links';
 import { CONTACT_PHONE_E164, CONTACT_PHONE_DISPLAY, WHATSAPP_BOOKING_URL } from '@/lib/contact';
 import { BlogPostingJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { ogDefaults } from '@/lib/og';
@@ -174,47 +175,68 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </section>
 
-        {/* Related Articles */}
-        {(() => {
-          const related = blogPosts
-            .filter((p) => p.slug !== post.slug)
-            .map((p) => ({
-              post: p,
-              score: p.keywords.filter((k) => post.keywords.includes(k)).length,
-            }))
-            .sort((a, b) => b.score - a.score || blogPosts.indexOf(a.post) - blogPosts.indexOf(b.post))
-            .slice(0, 3)
-            .map((r) => r.post);
-          return (
-            <section className="py-12 lg:py-16 bg-brand-white border-t border-brand-light">
-              <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="font-serif text-xl font-semibold text-brand-black mb-8 text-center">
-                  Related Articles
-                </h2>
-                <div className="grid sm:grid-cols-3 gap-6">
-                  {related.map((r) => (
-                    <Link
-                      key={r.slug}
-                      href={`/blog/${r.slug}`}
-                      className="group border border-brand-light hover:border-brand-black transition-colors p-5"
-                    >
-                      <div className="text-xs text-brand-silver mb-2">{r.readTime}</div>
-                      <h3 className="font-serif text-sm font-semibold text-brand-black group-hover:underline leading-snug">
-                        {r.title}
-                      </h3>
-                      <p className="mt-2 text-xs text-brand-grey line-clamp-2">{r.description}</p>
-                    </Link>
-                  ))}
-                </div>
-                <div className="text-center mt-8">
-                  <Link href="/blog" className="text-sm font-medium text-brand-black hover:underline">
-                    View All Articles &rarr;
+        {/* Services & routes this article is about */}
+        <section className="pb-12 lg:pb-16">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="font-serif text-xl font-semibold text-brand-black mb-4">Book This Ride</h2>
+            <ul className="grid sm:grid-cols-2 gap-3">
+              {topicLinks(post).map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="block h-full bg-brand-white border border-brand-light hover:border-brand-black transition-colors p-4 text-sm font-medium text-brand-black"
+                  >
+                    {l.title} &rarr;
                   </Link>
-                </div>
-              </div>
-            </section>
-          );
-        })()}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Related Articles */}
+        <section className="py-12 lg:py-16 bg-brand-white border-t border-brand-light">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="font-serif text-xl font-semibold text-brand-black mb-8 text-center">
+              Related Articles
+            </h2>
+            <div className="grid sm:grid-cols-3 gap-6">
+              {relatedPosts(post).map((r) => (
+                <Link
+                  key={r.slug}
+                  href={`/blog/${r.slug}`}
+                  className="group border border-brand-light hover:border-brand-black transition-colors p-5"
+                >
+                  <div className="text-xs text-brand-silver mb-2">{r.readTime}</div>
+                  <h3 className="font-serif text-sm font-semibold text-brand-black group-hover:underline leading-snug">
+                    {r.title}
+                  </h3>
+                  <p className="mt-2 text-xs text-brand-grey line-clamp-2">{r.description}</p>
+                </Link>
+              ))}
+            </div>
+            {(() => {
+              const { previous, next } = adjacentPosts(post);
+              return (
+                <nav aria-label="More articles" className="mt-10 grid sm:grid-cols-2 gap-4 text-sm">
+                  <Link href={`/blog/${previous.slug}`} className="group border border-brand-light hover:border-brand-black transition-colors p-4">
+                    <span className="block text-xs text-brand-silver mb-1">&larr; Previous article</span>
+                    <span className="font-medium text-brand-black group-hover:underline">{previous.title}</span>
+                  </Link>
+                  <Link href={`/blog/${next.slug}`} className="group border border-brand-light hover:border-brand-black transition-colors p-4 sm:text-right">
+                    <span className="block text-xs text-brand-silver mb-1">Next article &rarr;</span>
+                    <span className="font-medium text-brand-black group-hover:underline">{next.title}</span>
+                  </Link>
+                </nav>
+              );
+            })()}
+            <div className="text-center mt-8">
+              <Link href="/blog" className="text-sm font-medium text-brand-black hover:underline">
+                View All Articles &rarr;
+              </Link>
+            </div>
+          </div>
+        </section>
       </article>
     </>
   );
